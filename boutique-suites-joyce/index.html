@@ -1,0 +1,676 @@
+<!DOCTYPE html>
+<html lang="hr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Boutique Suites Joyce, Pula (design concept)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Old+Standard+TT:ital,wght@0,400;0,700;1,400&family=Instrument+Sans:wght@400;600;700&family=Caveat:wght@500;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #1F3A6B;
+    --ink-2: #172C52;
+    --paper: #FBF7EC;
+    --paper-2: #F3ECDA;
+    --rule: #A9BEDD;
+    --red: #B8412F;
+    --ochre: #B98A3E;
+    --text: #1E2433;
+    --soft: #5A6072;
+    --line: #DCD3BE;
+    --lh: 32px;
+    --serif: "Old Standard TT", "Times New Roman", serif;
+    --sans: "Instrument Sans", "Helvetica Neue", Arial, sans-serif;
+    --hand: "Caveat", "Segoe Print", cursive;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+  body { margin: 0; background: var(--paper); color: var(--text); font-family: var(--sans); font-size: 1.05rem; line-height: 1.6; }
+  a { color: inherit; }
+  :focus-visible { outline: 3px solid var(--ochre); outline-offset: 3px; }
+  .wrap { width: min(1120px, 100% - 2.5rem); margin-inline: auto; }
+  .hand { font-family: var(--hand); font-weight: 500; }
+
+  .concept { background: var(--ink-2); color: #E9EDF5; font-size: .86rem; }
+  .concept .wrap { display: flex; gap: 1rem; align-items: center; justify-content: space-between; padding-block: .5rem; flex-wrap: wrap; }
+  .langs { display: flex; gap: .3rem; }
+  .langs button { display: inline-flex; align-items: center; gap: .4rem; font: inherit; font-weight: 700; color: inherit; background: transparent; border: 1px solid transparent; border-radius: 4px; padding: .25rem .6rem; cursor: pointer; }
+  .langs button svg { width: 22px; height: 15px; border-radius: 2px; box-shadow: 0 0 0 1px rgba(255,255,255,.35); flex: none; }
+  .langs button[aria-pressed="true"] { border-color: #E9EDF5; background: rgba(255,255,255,.1); }
+
+  .hero { background: var(--ink); color: var(--paper); padding-bottom: 3.5rem; }
+  .hero header .wrap { display: flex; align-items: center; justify-content: space-between; gap: 1.5rem; padding-block: 1.1rem; flex-wrap: wrap; }
+  .mark { text-decoration: none; display: grid; line-height: 1; }
+  .mark strong { font-family: var(--serif); font-weight: 400; font-size: 2rem; letter-spacing: .08em; }
+  .mark small { font-family: var(--serif); font-style: italic; font-size: .95rem; color: #C9D3E6; margin-top: .25rem; }
+  nav.main { display: flex; gap: 1.4rem; align-items: center; flex-wrap: wrap; font-weight: 600; }
+  nav.main a { text-decoration: none; }
+  nav.main a:hover { text-decoration: underline; text-underline-offset: .25em; }
+  nav.main a.book { background: var(--paper); color: var(--ink); padding: .45rem 1.1rem; border-radius: 4px; }
+  nav.main a.book:hover { background: #fff; text-decoration: none; }
+
+  /* The exercise-book page */
+  .page {
+    position: relative; margin-top: 1rem; color: var(--text);
+    background-color: var(--paper);
+    background-image: repeating-linear-gradient(to bottom, transparent 0 calc(var(--lh) - 1px), var(--rule) calc(var(--lh) - 1px) var(--lh));
+    background-position: 0 24px;
+    border-radius: 3px;
+    box-shadow: 0 1px 0 #E6DDC6, 0 18px 40px rgba(6, 14, 32, .45);
+    padding: 24px 2.5rem 2rem 170px;
+    min-height: 520px;
+  }
+  .page::before { content: ""; position: absolute; top: 0; bottom: 0; left: 140px; width: 2px; background: rgba(184, 65, 47, .55); }
+  .page .date { position: absolute; top: 24px; right: 2.5rem; margin: 0; font-size: 1.45rem; line-height: var(--lh); color: var(--ink); }
+  .stamp { position: absolute; top: 70px; right: 2.2rem; width: 132px; height: 132px; transform: rotate(-11deg); opacity: .82; }
+  .stamp text { font-family: var(--sans); font-weight: 700; fill: var(--red); }
+  h1, h2, h3 { font-family: var(--serif); font-weight: 400; margin: 0; }
+  h1 { font-size: clamp(2rem, 4vw, 3.15rem); line-height: calc(var(--lh) * 2); max-width: 17ch; margin-top: var(--lh); text-wrap: balance; color: var(--ink); }
+  .lede { margin: 0; max-width: 34rem; font-size: 1.15rem; line-height: var(--lh); padding-top: var(--lh); }
+  .note { position: absolute; left: -158px; width: 130px; margin: 0; color: var(--red); font-size: 1.3rem; line-height: 1.15; transform: rotate(-4deg); }
+  .rel { position: relative; }
+
+  form.exercise { margin-top: var(--lh); max-width: 52rem; }
+  .blanks { display: grid; grid-template-columns: 1fr 1fr .8fr auto; gap: 1rem 1.4rem; align-items: start; padding-top: 8px; }
+  .blank { display: grid; gap: .15rem; }
+  .blank input, .blank select { font: inherit; font-size: 1.05rem; font-weight: 600; color: var(--ink); background: transparent; border: 0; border-bottom: 2px solid var(--ink); border-radius: 0; padding: 0 .2rem; height: 46px; width: 100%; min-width: 0; }
+  .blank span { font-family: var(--hand); font-size: 1.25rem; line-height: 1.2; color: var(--red); }
+  form.exercise button { font: inherit; font-size: 1rem; font-weight: 700; color: var(--paper); background: var(--ink); border: 0; border-radius: 4px; padding: 0 1.3rem; height: 46px; cursor: pointer; white-space: nowrap; }
+  form.exercise button:hover { background: var(--ink-2); }
+  form.exercise button:disabled { opacity: .4; cursor: not-allowed; }
+  .form-note { margin: .9rem 0 0; font-size: .95rem; color: var(--soft); line-height: 1.5; }
+  .form-result { margin: 1rem 0 0; padding: .75rem .9rem; border-left: 3px solid var(--red); background: #fff; font-size: .98rem; line-height: 1.5; max-width: 40rem; }
+  .results { margin-top: 1.4rem; background: #fff; border: 1px solid var(--line); border-top: 3px solid var(--ink); border-radius: 4px; padding: 1.2rem 1.3rem 1.3rem; line-height: 1.5; }
+  .res-head { margin: 0; font-family: var(--serif); font-size: 1.35rem; color: var(--ink); }
+  .res-note { margin: .3rem 0 0; font-size: .9rem; color: var(--soft); }
+  .rooms-list { list-style: none; padding: 0; margin: 1rem 0 0; }
+  .room { display: grid; grid-template-columns: 1fr auto; gap: .5rem 1rem; align-items: center; padding: .9rem 0; border-top: 1px solid var(--line); }
+  .room h4 { margin: 0; font-family: var(--serif); font-weight: 400; font-size: 1.2rem; color: var(--ink); }
+  .room .meta { font-size: .92rem; color: var(--soft); }
+  .room.soldout h4, .room.soldout .meta { color: #9A9DA8; }
+  .stepper { display: inline-flex; align-items: center; gap: .4rem; }
+  form.exercise .stepper button { width: 2.2rem; height: 2.2rem; padding: 0; border-radius: 50%; border: 1.5px solid var(--ink); background: transparent; color: var(--ink); font-size: 1.15rem; line-height: 1; }
+  form.exercise .stepper button:hover:not(:disabled) { background: var(--ink); color: var(--paper); }
+  .stepper output { min-width: 4.6rem; text-align: center; font-weight: 700; }
+  .occ { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: .5rem .8rem; }
+  .occ:empty { display: none; }
+  .occ label { display: inline-flex; gap: .4rem; align-items: center; font-size: .95rem; background: var(--paper); border: 1px solid var(--line); border-radius: 4px; padding: .25rem .6rem; }
+  .occ select { font: inherit; font-weight: 600; color: var(--ink); border: 0; background: transparent; }
+  .res-sum { display: flex; flex-wrap: wrap; gap: .8rem 1.2rem; align-items: center; justify-content: space-between; border-top: 2px solid var(--ink); padding-top: 1rem; margin-top: .2rem; }
+  .status { font-weight: 700; color: var(--ink); }
+  .status.warn { color: var(--red); }
+
+  .facts { border-bottom: 1px solid var(--line); background: var(--paper-2); }
+  .facts ul { list-style: none; margin: 0 auto; padding: 0; display: grid; grid-template-columns: repeat(4, 1fr); }
+  .facts li { padding: 1.15rem 1.15rem 1.15rem 0; font-weight: 600; }
+  .facts li + li { padding-left: 1.15rem; border-left: 1px solid var(--line); }
+  .facts a { text-underline-offset: .25em; }
+
+  section.block { padding-block: 5rem; }
+  h2 { font-size: clamp(1.9rem, 3.2vw, 2.6rem); line-height: 1.15; color: var(--ink); text-wrap: balance; }
+  .two { display: grid; grid-template-columns: 140px minmax(0, 1fr); gap: 0 2rem; }
+  .two .side { color: var(--red); font-size: 1.35rem; line-height: 1.15; padding-top: .4rem; }
+  .story p { max-width: 38rem; font-size: 1.12rem; }
+
+  .vocab { background: #fff; border-block: 1px solid var(--line); }
+  .vocab .intro { color: var(--soft); max-width: 40rem; margin: 1rem 0 0; }
+  table.words { width: 100%; border-collapse: collapse; margin-top: 2rem; }
+  table.words th { text-align: left; font-family: var(--serif); font-style: italic; font-weight: 400; color: var(--soft); font-size: 1rem; padding: .5rem .8rem .5rem 0; border-bottom: 2px solid var(--ink); }
+  table.words td { padding: .9rem .8rem .9rem 0; border-bottom: 1px solid var(--rule); vertical-align: top; }
+  table.words td.en { font-family: var(--serif); font-size: 1.3rem; color: var(--ink); }
+  table.words td.note-cell { color: var(--red); font-family: var(--hand); font-size: 1.3rem; line-height: 1.2; }
+  table.words td.note-cell.pending { font-family: var(--sans); font-size: .9rem; color: var(--soft); }
+  .equip { margin-top: 2.2rem; }
+  .equip h3 { font-size: 1.25rem; color: var(--ink); }
+  .equip ul { list-style: none; padding: 0; margin: .8rem 0 0; display: flex; flex-wrap: wrap; gap: .5rem; }
+  .equip li { border: 1px solid var(--line); background: var(--paper); border-radius: 4px; padding: .3rem .8rem; font-size: .95rem; }
+  .photos { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; margin-top: 2.2rem; }
+  .photo { display: grid; place-items: center; text-align: center; padding: 1rem; height: 11rem; color: var(--soft); font-size: .9rem; background: var(--paper-2); border: 1px dashed #C9BC9C; border-radius: 4px; }
+  .todo { display: inline-block; margin-top: 1rem; border: 1.5px dashed var(--red); color: var(--soft); padding: .45rem .75rem; border-radius: 4px; font-size: .95rem; }
+
+  .direct ul { list-style: none; padding: 0; margin: 1.6rem 0 0; display: grid; gap: 1rem; max-width: 40rem; }
+  .direct li { display: grid; grid-template-columns: 2rem 1fr; gap: .4rem; font-size: 1.08rem; }
+  .direct li::before { content: "✓"; font-family: var(--hand); font-size: 1.8rem; line-height: 1; color: var(--red); }
+  .direct li.todo-item { color: var(--soft); }
+  .direct li.todo-item::before { content: "?"; }
+
+  .where { background: var(--paper-2); border-top: 1px solid var(--line); }
+  .where .wrap { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 3.5rem; }
+  .addr { font-size: 1.12rem; margin: 1.2rem 0; }
+  .btn-line { display: inline-block; font: inherit; font-weight: 700; color: var(--ink); text-decoration: none; background: transparent; border: 1.5px solid var(--ink); border-radius: 4px; padding: .5rem 1.1rem; margin: .3rem .5rem .3rem 0; cursor: pointer; }
+  .btn-line:hover { background: var(--ink); color: var(--paper); }
+  .map-note { font-size: .86rem; color: var(--soft); margin: .4rem 0 0; max-width: 30rem; }
+  #mapBox iframe { width: 100%; height: 320px; border: 1px solid var(--line); border-radius: 4px; margin-top: 1rem; display: block; }
+  dl.dist { margin: 1.6rem 0 0; display: grid; grid-template-columns: auto 1fr; column-gap: 1.5rem; }
+  dl.dist dt, dl.dist dd { padding-block: .6rem; border-bottom: 1px solid var(--line); margin: 0; }
+  dl.dist dt { font-weight: 700; }
+  .know { list-style: none; padding: 0; margin: 1.6rem 0 0; }
+  .know li { padding: .55rem 0; border-bottom: 1px solid var(--line); }
+
+  footer.site { background: var(--ink-2); color: #C9D3E6; font-size: .9rem; }
+  footer.site .wrap { padding-block: 2.2rem; display: flex; justify-content: space-between; gap: 1.5rem; flex-wrap: wrap; }
+  footer.site strong { font-family: var(--serif); font-weight: 400; font-size: 1.4rem; color: #fff; letter-spacing: .08em; }
+
+  @media (max-width: 900px) {
+    .where .wrap { grid-template-columns: 1fr; }
+    .facts ul { grid-template-columns: 1fr 1fr; }
+    .facts li:nth-child(3) { border-left: 0; padding-left: 0; }
+    .facts li:nth-child(n+3) { border-top: 1px solid var(--line); }
+    .stamp { width: 104px; height: 104px; top: 64px; right: 1.2rem; }
+  }
+  @media (max-width: 720px) {
+    .page { padding: 24px 1.1rem 1.6rem 2.2rem; }
+    .page::before { left: 1.3rem; }
+    .page .date { position: static; text-align: right; font-size: 1.3rem; padding-right: 0; }
+    .stamp { width: 82px; height: 82px; top: 62px; right: .7rem; }
+    h1 { margin-top: calc(var(--lh) * 1); max-width: 12ch; font-size: 1.85rem; line-height: 40px; padding-top: 4px; }
+    .note { position: static; width: auto; max-width: calc(100% - 96px); transform: rotate(-2deg); margin-top: .5rem; display: block; font-size: 1.25rem; }
+    .blanks { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 1rem; }
+    .blanks .search { grid-column: 1 / -1; }
+    .room { grid-template-columns: 1fr; }
+    .two { grid-template-columns: 1fr; }
+    .two .side { padding-top: 0; margin-bottom: .6rem; }
+    .photos { grid-template-columns: 1fr; }
+    table.words thead { display: none; }
+    table.words tr { display: grid; grid-template-columns: 1fr 1fr; gap: .1rem .8rem; padding: .8rem 0; border-bottom: 1px solid var(--rule); }
+    table.words td { border: 0; padding: 0; }
+    table.words td.en { grid-column: 1 / -1; }
+    table.words td.note-cell { grid-column: 1 / -1; }
+  }
+  @media (max-width: 620px) {
+    dl.dist { grid-template-columns: 1fr; }
+    dl.dist dt { border-bottom: 0; padding-bottom: 0; }
+    section.block { padding-block: 3.5rem; }
+    nav.main { gap: 1rem; }
+  }
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <!-- Flags -->
+    <symbol id="fl-hr" viewBox="0 0 30 20"><rect width="30" height="20" fill="#171796"/><rect width="30" height="13.33" fill="#fff"/><rect width="30" height="6.67" fill="#FF0000"/><g transform="translate(12 4.5)"><path d="M0 0 H6 V5 Q6 8.5 3 9.5 Q0 8.5 0 5 Z" fill="#fff" stroke="#FF0000" stroke-width=".4"/><g fill="#FF0000"><rect x="0" y="0" width="1.5" height="1.5"/><rect x="3" y="0" width="1.5" height="1.5"/><rect x="1.5" y="1.5" width="1.5" height="1.5"/><rect x="4.5" y="1.5" width="1.5" height="1.5"/><rect x="0" y="3" width="1.5" height="1.5"/><rect x="3" y="3" width="1.5" height="1.5"/><rect x="1.5" y="4.5" width="1.5" height="1.5"/><rect x="4.5" y="4.5" width="1.5" height="1.5"/><rect x="0" y="6" width="1.5" height="1.5"/><rect x="3" y="6" width="1.5" height="1.5"/><rect x="1.5" y="7.5" width="1.5" height="1.5"/></g></g></symbol>
+    <symbol id="fl-gb" viewBox="0 0 60 30"><clipPath id="gbc"><path d="M0 0 V30 H60 V0 Z"/></clipPath><clipPath id="gbt"><path d="M30 15 H60 V30 Z V30 H0 Z H0 V0 Z V0 H60 Z"/></clipPath><g clip-path="url(#gbc)"><path d="M0 0 V30 H60 V0 Z" fill="#012169"/><path d="M0 0 L60 30 M60 0 L0 30" stroke="#fff" stroke-width="6"/><path d="M0 0 L60 30 M60 0 L0 30" clip-path="url(#gbt)" stroke="#C8102E" stroke-width="4"/><path d="M30 0 V30 M0 15 H60" stroke="#fff" stroke-width="10"/><path d="M30 0 V30 M0 15 H60" stroke="#C8102E" stroke-width="6"/></g></symbol>
+    <symbol id="fl-de" viewBox="0 0 5 3"><rect width="5" height="3" fill="#FFCE00"/><rect width="5" height="2" fill="#DD0000"/><rect width="5" height="1" fill="#000"/></symbol>
+
+  </defs>
+</svg>
+
+<div class="concept" role="note">
+  <div class="wrap">
+    <span data-i18n="concept"></span>
+    <div class="langs" role="group" aria-label="Jezik / Language / Sprache">
+      <button type="button" data-lang="hr" aria-pressed="true"><svg aria-hidden="true"><use href="#fl-hr"/></svg>HR</button>
+      <button type="button" data-lang="en" aria-pressed="false"><svg aria-hidden="true" viewBox="0 0 60 30" preserveAspectRatio="none"><use href="#fl-gb"/></svg>EN</button>
+      <button type="button" data-lang="de" aria-pressed="false"><svg aria-hidden="true"><use href="#fl-de"/></svg>DE</button>
+    </div>
+  </div>
+</div>
+
+<div class="hero">
+  <header>
+    <div class="wrap">
+      <a class="mark" href="#top" id="top"><strong>JOYCE</strong><small>Boutique Suites, Pula</small></a>
+      <nav class="main" aria-label="Main">
+        <a href="#rooms" data-i18n="navRooms"></a>
+        <a href="#where" data-i18n="navWhere"></a>
+        <a href="#book" class="book" data-i18n="navBook"></a>
+      </nav>
+    </div>
+  </header>
+  <div class="wrap">
+    <div class="page">
+      <p class="date hand" id="today"></p>
+      <svg class="stamp" viewBox="0 0 140 140" aria-hidden="true">
+        <defs><path id="ring" d="M70 70 m-50 0 a50 50 0 1 1 100 0 a50 50 0 1 1 -100 0"/></defs>
+        <circle cx="70" cy="70" r="64" fill="none" stroke="#B8412F" stroke-width="3"/>
+        <circle cx="70" cy="70" r="38" fill="none" stroke="#B8412F" stroke-width="1.5"/>
+        <text font-size="12.5" letter-spacing="2.4"><textPath href="#ring">JOYCE ★ TRG PORTARATA 2 ★ PULA ★</textPath></text>
+        <text x="70" y="66" text-anchor="middle" font-size="13" letter-spacing="1">SUITES</text>
+        <text x="70" y="84" text-anchor="middle" font-size="11" letter-spacing="1">HR 52100</text>
+      </svg>
+      <div class="rel">
+        <p class="note hand" data-i18n="note1"></p>
+        <h1 data-i18n="heroTitle"></h1>
+      </div>
+      <p class="lede" data-i18n="heroText"></p>
+      <form class="exercise rel" id="book" novalidate>
+        <p class="note hand" data-i18n="note2"></p>
+        <div class="blanks">
+          <label class="blank"><input type="date" id="arrive"><span data-i18n="arrivalL"></span></label>
+          <label class="blank"><input type="date" id="depart"><span data-i18n="departureL"></span></label>
+          <label class="blank"><select id="guests"></select><span data-i18n="guestsL"></span></label>
+          <button type="submit" class="search" data-i18n="checkBtn"></button>
+        </div>
+        <p class="form-note" data-i18n="formNote"></p>
+        <p class="form-result" id="result" hidden aria-live="polite"></p>
+        <div class="results" id="results" hidden aria-live="polite">
+          <p class="res-head" id="resHead"></p>
+          <p class="res-note" data-i18n="resNote"></p>
+          <ul class="rooms-list" id="roomsList"></ul>
+          <div class="res-sum">
+            <span class="status" id="status"></span>
+            <button type="button" id="cont" data-i18n="contBtn" disabled></button>
+          </div>
+          <p class="form-result" id="final" hidden data-i18n="final"></p>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>
+
+<main>
+  <div class="facts">
+    <ul class="wrap">
+      <li data-i18n="f1"></li>
+      <li data-i18n="f2"></li>
+      <li data-i18n="f3"></li>
+      <li><a id="reviewsLink" href="#" target="_blank" rel="noopener" data-i18n="f4"></a></li>
+    </ul>
+  </div>
+
+  <section class="block story">
+    <div class="wrap two">
+      <p class="side hand" data-i18n="storySide"></p>
+      <div>
+        <h2>Pula, 1904.</h2>
+        <p data-i18n="story1"></p>
+        <p data-i18n="story2"></p>
+      </div>
+    </div>
+  </section>
+
+  <section class="block vocab" id="rooms">
+    <div class="wrap">
+      <h2 data-i18n="roomsTitle"></h2>
+      <p class="intro" data-i18n="roomsText"></p>
+      <table class="words">
+        <thead><tr><th>English</th><th>Hrvatski</th><th>Deutsch</th><th data-i18n="noteCol"></th></tr></thead>
+        <tbody>
+          <tr><td class="en">Double Room</td><td>Dvokrevetna soba</td><td>Doppelzimmer</td><td class="note-cell" data-i18n="r1"></td></tr>
+          <tr><td class="en">Attic Room</td><td>Soba u potkrovlju</td><td>Dachzimmer</td><td class="note-cell" data-i18n="r2"></td></tr>
+          <tr><td class="en">Deluxe Suite</td><td>Deluxe suite</td><td>Deluxe-Suite</td><td class="note-cell pending" data-i18n="rTodo"></td></tr>
+          <tr><td class="en">Superior Suite</td><td>Superior suite</td><td>Superior-Suite</td><td class="note-cell pending" data-i18n="rTodo"></td></tr>
+          <tr><td class="en">Joyce Suite</td><td>Suite Joyce</td><td>Joyce-Suite</td><td class="note-cell pending" data-i18n="rTodo"></td></tr>
+        </tbody>
+      </table>
+      <div class="equip">
+        <h3 data-i18n="equipTitle"></h3>
+        <ul>
+          <li data-i18n="e1"></li><li data-i18n="e2"></li><li data-i18n="e3"></li><li data-i18n="e4"></li>
+          <li data-i18n="e5"></li><li data-i18n="e6"></li><li data-i18n="e7"></li><li data-i18n="e8"></li>
+        </ul>
+      </div>
+      <div class="photos">
+        <div class="photo" data-i18n="ph1"></div><div class="photo" data-i18n="ph2"></div><div class="photo" data-i18n="ph3"></div>
+      </div>
+      <span class="todo" data-i18n="roomsTodo"></span>
+    </div>
+  </section>
+
+  <section class="block direct">
+    <div class="wrap two">
+      <p class="side hand" data-i18n="directSide"></p>
+      <div>
+        <h2 data-i18n="directTitle"></h2>
+        <ul>
+          <li data-i18n="d1"></li>
+          <li data-i18n="d2"></li>
+          <li class="todo-item" data-i18n="d3"></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="block where" id="where">
+    <div class="wrap">
+      <div>
+        <h2 data-i18n="whereTitle"></h2>
+        <p class="addr">Trg Portarata 2<br>52100 Pula, Hrvatska</p>
+        <button type="button" class="btn-line" id="mapBtn" data-i18n="mapsBtn"></button>
+        <a class="btn-line" href="https://wa.me/385993242224" target="_blank" rel="noopener" data-i18n="waBtn"></a>
+        <p class="map-note" data-i18n="gNote"></p>
+        <div id="mapBox"></div>
+        <dl class="dist">
+          <dt data-i18n="w1t"></dt><dd data-i18n="w1"></dd>
+          <dt data-i18n="w2t"></dt><dd data-i18n="w2"></dd>
+          <dt data-i18n="w3t"></dt><dd data-i18n="w3"></dd>
+        </dl>
+      </div>
+      <div>
+        <h2 data-i18n="knowTitle"></h2>
+        <ul class="know">
+          <li data-i18n="k1"></li><li data-i18n="k2"></li><li data-i18n="k3"></li><li data-i18n="k4"></li>
+          <li data-i18n="k5"></li><li data-i18n="k6"></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site">
+  <div class="wrap">
+    <div><strong>JOYCE</strong><br>Boutique Suites, Trg Portarata 2, 52100 Pula<br>+385 99 324 2224</div>
+    <div data-i18n="concept"></div>
+  </div>
+</footer>
+
+<script>
+const AUTHOR = "Mauro Nicolau Rossi, Rossi Tech";
+// Google place ID of the property (may be stored indefinitely under Google's terms)
+const PLACE_ID = "ChIJ--Dk6h_TfEcR6Dtxum8kTKE";
+const MAPS_URL = `https://www.google.com/maps/search/?api=1&query=Joyce+Trg+Portarata+2+Pula&query_place_id=${PLACE_ID}`;
+// Free Maps Embed API key (restricted to the site's domain). Empty = the map button opens Google Maps instead.
+const MAPS_EMBED_KEY = "";
+// Concept previews open in the country's official language; the final site will open in English.
+const DEFAULT_LANG = "hr";
+
+const T = {
+  hr: {
+    concept: `Dizajnerski koncept za Boutique Suites Joyce. Autor koncepta: ${AUTHOR}. Ovo nije službena web stranica Boutique Suites Joyce.`,
+    navRooms: "Sobe", navWhere: "Kako do nas", navBook: "Rezerviraj",
+    heroTitle: "Spavajte u zgradi u kojoj je James Joyce predavao engleski",
+    heroText: "18 obnovljenih soba i suita uz Slavoluk Sergijevaca, u srcu stare Pule. Do Arene je oko osam minuta pješice.",
+    note1: "odmah uz Slavoluk Sergijevaca",
+    note2: "ispunite i provjerite",
+    arrivalL: "dolazak", departureL: "odlazak", guestsL: "broj gostiju",
+    checkBtn: "Provjeri dostupnost", formNote: "Rezervirajte izravno kod nas. Za grupe veće od 10 osoba pišite nam na WhatsApp.",
+    needDates: "Odaberite datum dolaska i datum odlaska.",
+    resHead: (a, b, n) => `Slobodne sobe, ${a} – ${b} (${n} ${pl(n, "noć", "noći", "noći")})`,
+    resNote: "Primjer: kapaciteti i broj slobodnih soba ovdje su izmišljeni. Na pravoj stranici sobe, cijene i dostupnost dolaze izravno iz sustava za rezervacije.",
+    upTo: n => `do ${n} ${pl(n, "osobe", "osobe", "osoba")}`, freeN: n => `slobodno: ${n}`, price: "[cijena za cijeli boravak]",
+    soldOut: "Nije slobodno za ove datume", roomsN: n => `${n} ${pl(n, "soba", "sobe", "soba")}`,
+    guestsN: n => `${n} ${pl(n, "gost", "gosta", "gostiju")}`, peopleN: n => `${n} ${pl(n, "osoba", "osobe", "osoba")}`,
+    roomI: i => `Soba ${i}:`, less: "Jedna soba manje", more: "Jedna soba više",
+    placed: (a, g) => `Raspoređeno gostiju: ${a} od ${g}`, ready: "Sve je spremno.",
+    contBtn: "Nastavi na podatke gosta",
+    final: "Pregled koncepta: u ovom koraku gost upisuje svoje podatke i potvrđuje rezervaciju. Ništa nije poslano.",
+    f1: "18 soba i suita", f2: "Stara Pula, uz Slavoluk Sergijevaca", f3: "Lift, klima i besplatan Wi-Fi", f4: "Recenzije gostiju na Googleu",
+    storySide: "James Joyce, 22 godine",
+    story1: "Krajem 1904. mladi James Joyce stigao je u Pulu i počeo predavati engleski u školi jezika Berlitz, u ovoj zgradi. Danas su ovdje sobe i suite, a njegov kip sjedi pred kafićem odmah do ulaza.",
+    story2: "Kad izađete, na korak ste od Slavoluka Sergijevaca, starog grada i Arene.",
+    roomsTitle: "Rječnik: naše sobe",
+    roomsText: "Pet vrsta smještaja, na tri jezika. U zgradi je 18 potpuno obnovljenih jedinica.",
+    noteCol: "bilješka",
+    r1: "za dvoje ili za jednog putnika", r2: "pod krovom",
+    rTodo: "[opis i veličina: potvrđuju vlasnici]",
+    equipTitle: "U dvokrevetnoj sobi",
+    e1: "Klima-uređaj", e2: "TV ravnog ekrana", e3: "Mini hladnjak", e4: "Sef", e5: "Besplatan Wi-Fi", e6: "Vlastita kupaonica", e7: "Ekološka kozmetika", e8: "Antialergijski madrac",
+    ph1: "Fotografija dvokrevetne sobe", ph2: "Fotografija sobe u potkrovlju", ph3: "Fotografija suite Joyce",
+    roomsTodo: "[Broj soba (18 na stranici, 21 na nekim portalima), cijene i fotografije: potvrđuju vlasnici]",
+    directSide: "domaća zadaća",
+    directTitle: "Zašto rezervirati izravno",
+    d1: "Odmah vidite slobodne sobe i cijene i potvrdite boravak, bez čekanja na odgovor na upit.",
+    d2: "Imate pitanja prije rezervacije? Pišite nam na WhatsApp: +385 99 324 2224.",
+    d3: "[Pogodnost za izravne rezervacije koju odabiru vlasnici, na primjer popust na parking]",
+    whereTitle: "Kako do nas", mapsBtn: "Prikaži kartu i Google recenzije", waBtn: "Pišite na WhatsApp",
+    gNote: "Karta se učitava s Googlea, koji pritom može postaviti kolačiće.",
+    w1t: "Slavoluk Sergijevaca", w1: "Odmah uz zgradu",
+    w2t: "Arena", w2: "Oko 8 minuta pješice",
+    w3t: "Zračna luka Pula", w3: "Prijevoz 20 € u jednom smjeru",
+    knowTitle: "Dobro je znati",
+    k1: "Prijava od 15:00 do 21:00; za kasniji dolazak šaljemo kodove za ulaz porukom", k2: "Odjava do 11:00", k3: "Zgrada ima lift",
+    k4: "Privatni parking 5–6 minuta pješice, 15 € dnevno, uz prethodnu rezervaciju", k5: "Kućni ljubimci nisu dopušteni", k6: "[Sezona rada: potvrđuju vlasnici]",
+    dateLocale: "hr-HR"
+  },
+  en: {
+    concept: `Design concept for Boutique Suites Joyce, prepared by ${AUTHOR}. This is not the official website of Boutique Suites Joyce.`,
+    navRooms: "Rooms", navWhere: "Find us", navBook: "Book",
+    heroTitle: "Stay in the building where James Joyce taught English",
+    heroText: "18 renovated rooms and suites beside the Arch of the Sergii, in the heart of old Pula. The Arena is about eight minutes away on foot.",
+    note1: "right by the Arch of the Sergii",
+    note2: "fill in and check",
+    arrivalL: "arrival", departureL: "departure", guestsL: "guests",
+    checkBtn: "Check availability", formNote: "Book directly with us. For groups of more than 10, message us on WhatsApp.",
+    needDates: "Please choose an arrival date and a departure date.",
+    resHead: (a, b, n) => `Free rooms, ${a} – ${b} (${n} ${n === 1 ? "night" : "nights"})`,
+    resNote: "Example: the capacities and number of free rooms here are made up. On the live site, rooms, prices and availability come straight from the booking system.",
+    upTo: n => `up to ${n} ${n === 1 ? "guest" : "guests"}`, freeN: n => `${n} left`, price: "[price for the whole stay]",
+    soldOut: "Not available for these dates", roomsN: n => `${n} ${n === 1 ? "room" : "rooms"}`,
+    guestsN: n => `${n} ${n === 1 ? "guest" : "guests"}`, peopleN: n => `${n} ${n === 1 ? "guest" : "guests"}`,
+    roomI: i => `Room ${i}:`, less: "One room fewer", more: "One more room",
+    placed: (a, g) => `Guests placed: ${a} of ${g}`, ready: "All set.",
+    contBtn: "Continue to guest details",
+    final: "Concept preview: at this step the guest enters their details and confirms the booking. Nothing was sent.",
+    f1: "18 rooms and suites", f2: "Old Pula, by the Arch of the Sergii", f3: "Lift, air conditioning and free Wi-Fi", f4: "Guest reviews on Google",
+    storySide: "James Joyce, aged 22",
+    story1: "In late 1904 a young James Joyce arrived in Pula and began teaching English at the Berlitz language school, in this building. Today it holds our rooms and suites, and his statue sits outside the café next to the entrance.",
+    story2: "Step outside and you are moments from the Arch of the Sergii, the old town and the Arena.",
+    roomsTitle: "Vocabulary: our rooms",
+    roomsText: "Five kinds of room, in three languages. The building has 18 fully renovated units.",
+    noteCol: "note",
+    r1: "for couples or solo travellers", r2: "under the roof",
+    rTodo: "[description and size: to be confirmed by the owners]",
+    equipTitle: "In the Double Room",
+    e1: "Air conditioning", e2: "Flat-screen TV", e3: "Mini-fridge", e4: "Safe", e5: "Free Wi-Fi", e6: "Private bathroom", e7: "Eco toiletries", e8: "Anti-allergic mattress",
+    ph1: "Photo of a Double Room", ph2: "Photo of an Attic Room", ph3: "Photo of the Joyce Suite",
+    roomsTodo: "[Number of rooms (18 on the website, 21 on some portals), prices and photos: to be confirmed by the owners]",
+    directSide: "homework",
+    directTitle: "Why book direct",
+    d1: "See free rooms and prices straight away and confirm your stay, with no waiting for a reply to a request.",
+    d2: "Questions before you book? Message us on WhatsApp: +385 99 324 2224.",
+    d3: "[Direct-booking perk chosen by the owners, for example a parking discount]",
+    whereTitle: "Find us", mapsBtn: "Show map and Google reviews", waBtn: "Message on WhatsApp",
+    gNote: "The map loads from Google, which may set cookies.",
+    w1t: "Arch of the Sergii", w1: "Right next to the building",
+    w2t: "Arena", w2: "About 8 minutes on foot",
+    w3t: "Pula Airport", w3: "Transfer €20 each way",
+    knowTitle: "Good to know",
+    k1: "Check-in from 15:00 to 21:00; for later arrivals we send entry codes by message", k2: "Check-out by 11:00", k3: "The building has a lift",
+    k4: "Private parking 5–6 minutes on foot, €15 a day, booked in advance", k5: "No pets", k6: "[Opening season: to be confirmed by the owners]",
+    dateLocale: "en-GB"
+  },
+  de: {
+    concept: `Designkonzept für Boutique Suites Joyce, erstellt von ${AUTHOR}. Dies ist nicht die offizielle Website von Boutique Suites Joyce.`,
+    navRooms: "Zimmer", navWhere: "Anfahrt", navBook: "Buchen",
+    heroTitle: "Übernachten Sie im Haus, in dem James Joyce Englisch unterrichtete",
+    heroText: "18 renovierte Zimmer und Suiten neben dem Sergierbogen, mitten in der Altstadt von Pula. Zur Arena sind es etwa acht Minuten zu Fuß.",
+    note1: "direkt am Sergierbogen",
+    note2: "ausfüllen und prüfen",
+    arrivalL: "Anreise", departureL: "Abreise", guestsL: "Gäste",
+    checkBtn: "Verfügbarkeit prüfen", formNote: "Direkt bei uns buchen. Gruppen mit mehr als 10 Personen schreiben uns bitte auf WhatsApp.",
+    needDates: "Bitte wählen Sie ein Anreise- und ein Abreisedatum.",
+    resHead: (a, b, n) => `Freie Zimmer, ${a} – ${b} (${n} ${n === 1 ? "Nacht" : "Nächte"})`,
+    resNote: "Beispiel: Kapazitäten und Anzahl freier Zimmer sind hier erfunden. Auf der fertigen Website kommen Zimmer, Preise und Verfügbarkeit direkt aus dem Buchungssystem.",
+    upTo: n => `bis ${n} ${n === 1 ? "Person" : "Personen"}`, freeN: n => `noch ${n} frei`, price: "[Preis für den ganzen Aufenthalt]",
+    soldOut: "Für diese Daten nicht verfügbar", roomsN: n => `${n} Zimmer`,
+    guestsN: n => `${n} ${n === 1 ? "Gast" : "Gäste"}`, peopleN: n => `${n} ${n === 1 ? "Person" : "Personen"}`,
+    roomI: i => `Zimmer ${i}:`, less: "Ein Zimmer weniger", more: "Ein Zimmer mehr",
+    placed: (a, g) => `Gäste verteilt: ${a} von ${g}`, ready: "Alles bereit.",
+    contBtn: "Weiter zu den Gästedaten",
+    final: "Konzeptvorschau: In diesem Schritt gibt der Gast seine Daten ein und bestätigt die Buchung. Es wurde nichts gesendet.",
+    f1: "18 Zimmer und Suiten", f2: "Altstadt, am Sergierbogen", f3: "Aufzug, Klimaanlage, kostenloses WLAN", f4: "Gästebewertungen auf Google",
+    storySide: "James Joyce, 22 Jahre alt",
+    story1: "Ende 1904 kam der junge James Joyce nach Pula und unterrichtete Englisch an der Sprachschule Berlitz, in diesem Haus. Heute sind hier unsere Zimmer und Suiten, und seine Statue sitzt vor dem Café neben dem Eingang.",
+    story2: "Draußen sind Sie wenige Schritte vom Sergierbogen, der Altstadt und der Arena entfernt.",
+    roomsTitle: "Vokabeln: unsere Zimmer",
+    roomsText: "Fünf Zimmerarten, in drei Sprachen. Das Haus hat 18 komplett renovierte Einheiten.",
+    noteCol: "Notiz",
+    r1: "für Paare oder Alleinreisende", r2: "unter dem Dach",
+    rTodo: "[Beschreibung und Größe: von den Eigentümern zu bestätigen]",
+    equipTitle: "Im Doppelzimmer",
+    e1: "Klimaanlage", e2: "Flachbild-TV", e3: "Minikühlschrank", e4: "Safe", e5: "Kostenloses WLAN", e6: "Eigenes Bad", e7: "Öko-Pflegeprodukte", e8: "Antiallergische Matratze",
+    ph1: "Foto eines Doppelzimmers", ph2: "Foto eines Dachzimmers", ph3: "Foto der Joyce-Suite",
+    roomsTodo: "[Zimmeranzahl (18 auf der Website, 21 auf einigen Portalen), Preise und Fotos: von den Eigentümern zu bestätigen]",
+    directSide: "Hausaufgabe",
+    directTitle: "Warum direkt buchen",
+    d1: "Freie Zimmer und Preise sofort sehen und den Aufenthalt bestätigen, ohne auf die Antwort auf eine Anfrage zu warten.",
+    d2: "Fragen vor der Buchung? Schreiben Sie uns auf WhatsApp: +385 99 324 2224.",
+    d3: "[Vorteil für Direktbucher, von den Eigentümern festgelegt, zum Beispiel Rabatt aufs Parken]",
+    whereTitle: "Anfahrt", mapsBtn: "Karte und Google-Bewertungen anzeigen", waBtn: "Auf WhatsApp schreiben",
+    gNote: "Die Karte wird von Google geladen, das dabei Cookies setzen kann.",
+    w1t: "Sergierbogen", w1: "Direkt neben dem Haus",
+    w2t: "Arena", w2: "Etwa 8 Minuten zu Fuß",
+    w3t: "Flughafen Pula", w3: "Transfer 20 € pro Strecke",
+    knowTitle: "Gut zu wissen",
+    k1: "Check-in von 15:00 bis 21:00 Uhr; bei späterer Ankunft senden wir Ihnen die Zugangscodes per Nachricht", k2: "Check-out bis 11:00 Uhr", k3: "Das Haus hat einen Aufzug",
+    k4: "Privatparkplatz 5–6 Minuten zu Fuß, 15 € pro Tag, nach Vorreservierung", k5: "Keine Haustiere", k6: "[Saison: von den Eigentümern zu bestätigen]",
+    dateLocale: "de-DE"
+  }
+};
+
+let lang = DEFAULT_LANG;
+
+// Croatian plural: 1 / 2–4 / 5+ (with the 11–14 exception)
+function pl(n, one, few, many) {
+  const a = n % 10, b = n % 100;
+  if (a === 1 && b !== 11) return one;
+  if (a >= 2 && a <= 4 && (b < 12 || b > 14)) return few;
+  return many;
+}
+
+// Example room types. Capacity and free counts are made up for the concept.
+const ROOMS = [
+  { id: "double", name: { hr: "Dvokrevetna soba", en: "Double Room", de: "Doppelzimmer" }, cap: 2, free: 3 },
+  { id: "attic", name: { hr: "Soba u potkrovlju", en: "Attic Room", de: "Dachzimmer" }, cap: 2, free: 2 },
+  { id: "deluxe", name: { hr: "Deluxe suite", en: "Deluxe Suite", de: "Deluxe-Suite" }, cap: 3, free: 2 },
+  { id: "superior", name: { hr: "Superior suite", en: "Superior Suite", de: "Superior-Suite" }, cap: 4, free: 1 },
+  { id: "joyce", name: { hr: "Suite Joyce", en: "Joyce Suite", de: "Joyce-Suite" }, cap: 4, free: 0 }
+];
+let picks = {};   // room id -> array of guests per room
+
+function fillGuests() {
+  const sel = document.getElementById("guests");
+  const cur = Number(sel.value) || 2;
+  sel.innerHTML = "";
+  for (let n = 1; n <= 10; n++) {
+    const o = document.createElement("option");
+    o.value = n; o.textContent = T[lang].guestsN(n);
+    if (n === cur) o.selected = true;
+    sel.appendChild(o);
+  }
+}
+
+function fmt(iso) {
+  return new Date(iso + "T12:00:00").toLocaleDateString(T[lang].dateLocale, { day: "numeric", month: "long" });
+}
+
+function renderResults() {
+  const L = T[lang];
+  const a = document.getElementById("arrive").value, b = document.getElementById("depart").value;
+  const nights = Math.round((new Date(b) - new Date(a)) / 86400000);
+  document.getElementById("resHead").textContent = L.resHead(fmt(a), fmt(b), nights);
+  const list = document.getElementById("roomsList");
+  list.innerHTML = "";
+  ROOMS.forEach(r => {
+    const li = document.createElement("li");
+    li.className = "room" + (r.free ? "" : " soldout");
+    const chosen = picks[r.id] || [];
+    const info = document.createElement("div");
+    info.innerHTML = `<h4></h4><div class="meta"></div>`;
+    info.querySelector("h4").textContent = r.name[lang];
+    info.querySelector(".meta").textContent = r.free ? `${L.upTo(r.cap)}, ${L.freeN(r.free)}, ${L.price}` : L.soldOut;
+    li.appendChild(info);
+    if (r.free) {
+      const st = document.createElement("div");
+      st.className = "stepper";
+      st.innerHTML = `<button type="button" data-d="-1">−</button><output></output><button type="button" data-d="1">+</button>`;
+      const [minus, plus] = st.querySelectorAll("button");
+      minus.setAttribute("aria-label", `${L.less}: ${r.name[lang]}`);
+      plus.setAttribute("aria-label", `${L.more}: ${r.name[lang]}`);
+      minus.disabled = chosen.length === 0; plus.disabled = chosen.length >= r.free;
+      st.querySelector("output").textContent = L.roomsN(chosen.length);
+      st.addEventListener("click", e => {
+        const btn = e.target.closest("button"); if (!btn || btn.disabled) return;
+        const arr = picks[r.id] || (picks[r.id] = []);
+        if (btn.dataset.d === "1") {
+          const left = Number(document.getElementById("guests").value) - placed();
+          arr.push(Math.max(1, Math.min(r.cap, left)));
+        } else arr.pop();
+        renderResults();
+        const again = list.querySelector(`[data-room="${r.id}"] .stepper button[data-d="${btn.dataset.d}"]`);
+        if (again && !again.disabled) again.focus();
+      });
+      li.appendChild(st);
+      const occ = document.createElement("div");
+      occ.className = "occ";
+      chosen.forEach((g, i) => {
+        const lab = document.createElement("label");
+        lab.append(L.roomI(i + 1) + " ");
+        const s = document.createElement("select");
+        for (let n = 1; n <= r.cap; n++) {
+          const o = document.createElement("option"); o.value = n; o.textContent = L.peopleN(n);
+          if (n === g) o.selected = true; s.appendChild(o);
+        }
+        s.addEventListener("change", () => { picks[r.id][i] = Number(s.value); updateStatus(); });
+        lab.appendChild(s); occ.appendChild(lab);
+      });
+      li.appendChild(occ);
+    }
+    li.dataset.room = r.id;
+    list.appendChild(li);
+  });
+  updateStatus();
+}
+
+function placed() { return Object.values(picks).flat().reduce((s, n) => s + n, 0); }
+
+function updateStatus() {
+  const g = Number(document.getElementById("guests").value), p = placed();
+  const st = document.getElementById("status");
+  st.textContent = p === g ? `${T[lang].placed(p, g)}. ${T[lang].ready}` : T[lang].placed(p, g);
+  st.classList.toggle("warn", p !== g);
+  document.getElementById("cont").disabled = p !== g;
+  document.getElementById("final").hidden = true;
+}
+
+function applyLang(next) {
+  lang = next;
+  document.documentElement.lang = next;
+  document.querySelectorAll("[data-i18n]").forEach(el => {
+    const v = T[lang][el.dataset.i18n];
+    if (typeof v === "string") el.textContent = v;
+  });
+  fillGuests();
+  const d = new Date().toLocaleDateString(T[lang].dateLocale, { day: "numeric", month: "long", year: "numeric" });
+  document.getElementById("today").textContent = `Pula, ${d}`;
+  document.querySelectorAll(".langs button").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.lang === lang)));
+  document.getElementById("result").hidden = true;
+  if (!document.getElementById("results").hidden) renderResults();
+  try { localStorage.setItem("joyce-lang", lang); } catch (e) {}
+}
+
+document.querySelectorAll(".langs button").forEach(b => b.addEventListener("click", () => applyLang(b.dataset.lang)));
+
+const today = new Date().toISOString().slice(0, 10);
+document.getElementById("arrive").min = today;
+document.getElementById("depart").min = today;
+document.getElementById("arrive").addEventListener("change", e => {
+  const d = document.getElementById("depart");
+  d.min = e.target.value;
+  if (d.value && d.value <= e.target.value) d.value = "";
+});
+document.getElementById("book").addEventListener("submit", e => {
+  e.preventDefault();
+  const a = document.getElementById("arrive").value, b = document.getElementById("depart").value;
+  const msg = document.getElementById("result"), res = document.getElementById("results");
+  if (!a || !b || b <= a) { msg.textContent = T[lang].needDates; msg.hidden = false; res.hidden = true; return; }
+  msg.hidden = true; picks = {}; res.hidden = false;
+  renderResults();
+});
+document.getElementById("guests").addEventListener("change", () => { if (!document.getElementById("results").hidden) updateStatus(); });
+document.getElementById("cont").addEventListener("click", () => { document.getElementById("final").hidden = false; });
+
+document.getElementById("reviewsLink").href = MAPS_URL;
+document.getElementById("mapBtn").addEventListener("click", () => {
+  if (!MAPS_EMBED_KEY) { window.open(MAPS_URL, "_blank", "noopener"); return; }
+  const box = document.getElementById("mapBox");
+  box.innerHTML = "";
+  const f = document.createElement("iframe");
+  f.src = `https://www.google.com/maps/embed/v1/place?key=${MAPS_EMBED_KEY}&q=place_id:${PLACE_ID}&language=${lang}`;
+  f.loading = "lazy"; f.referrerPolicy = "no-referrer-when-downgrade";
+  f.title = "Google Maps: Boutique Suites Joyce";
+  box.appendChild(f);
+});
+
+// Opens in Croatian; a language the visitor picked before is remembered.
+let saved = DEFAULT_LANG;
+try { saved = localStorage.getItem("joyce-lang") || DEFAULT_LANG; } catch (e) {}
+applyLang(T[saved] ? saved : DEFAULT_LANG);
+</script>
+</body>
+</html>

@@ -1,0 +1,703 @@
+<!DOCTYPE html>
+<html lang="hr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Aurora Rooms B&amp;B, Pula (design concept)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Gloock&family=Figtree:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --linen: #F3EEE4;
+    --linen-2: #EAE3D5;
+    --card: #FFFDF8;
+    --pink: #E9A6A1;
+    --pink-deep: #B9544E;
+    --yolk: #F2B632;
+    --china: #2E5C9A;
+    --china-2: #23497C;
+    --ink: #23283A;
+    --soft: #5F6372;
+    --line: #DED6C6;
+    --display: "Gloock", Georgia, serif;
+    --body: "Figtree", "Helvetica Neue", Arial, sans-serif;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+  body { margin: 0; background: var(--linen); color: var(--ink); font-family: var(--body); font-size: 1.05rem; line-height: 1.6; }
+  a { color: inherit; }
+  :focus-visible { outline: 3px solid var(--china); outline-offset: 3px; }
+  .wrap { width: min(1120px, 100% - 2.5rem); margin-inline: auto; }
+
+  .concept { background: var(--ink); color: #ECEDF2; font-size: .86rem; }
+  .concept .wrap { display: flex; gap: 1rem; align-items: center; justify-content: space-between; padding-block: .5rem; flex-wrap: wrap; }
+  .langs { display: flex; gap: .3rem; }
+  .langs button { display: inline-flex; align-items: center; gap: .4rem; font: inherit; font-weight: 700; color: inherit; background: transparent; border: 1px solid transparent; border-radius: 4px; padding: .25rem .6rem; cursor: pointer; }
+  .langs button svg { width: 22px; height: 15px; border-radius: 2px; box-shadow: 0 0 0 1px rgba(255,255,255,.35); flex: none; }
+  .langs button[aria-pressed="true"] { border-color: #ECEDF2; background: rgba(255,255,255,.1); }
+
+  /* Linen tablecloth */
+  .table {
+    background-color: var(--linen);
+    background-image:
+      repeating-linear-gradient(0deg, rgba(120, 100, 70, .05) 0 1px, transparent 1px 4px),
+      repeating-linear-gradient(90deg, rgba(120, 100, 70, .05) 0 1px, transparent 1px 4px);
+  }
+  header.top .wrap { display: flex; align-items: center; justify-content: space-between; gap: 1.5rem; padding-block: 1.1rem; flex-wrap: wrap; }
+  .mark { text-decoration: none; display: grid; line-height: 1; }
+  .mark strong { font-family: var(--display); font-weight: 400; font-size: 2.1rem; color: var(--pink-deep); }
+  .mark small { font-size: .85rem; font-weight: 600; color: var(--soft); margin-top: .3rem; }
+  nav.main { display: flex; gap: 1.4rem; align-items: center; flex-wrap: wrap; font-weight: 600; }
+  nav.main a { text-decoration: none; }
+  nav.main a:hover { text-decoration: underline; text-underline-offset: .25em; }
+  nav.main a.book { background: var(--china); color: #fff; padding: .45rem 1.1rem; border-radius: 999px; }
+  nav.main a.book:hover { background: var(--china-2); text-decoration: none; }
+
+  .hero { position: relative; overflow: hidden; min-height: 560px; }
+  .hero .scene { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .hero .wrap { position: relative; padding-block: 2.5rem 3.5rem; }
+  .menu-card { position: relative; width: min(500px, 100%); background: var(--card); padding: 2.2rem 2.2rem 1.8rem; border-radius: 6px; box-shadow: 0 1px 0 #E7DFD0, 0 14px 30px rgba(60, 45, 20, .16); transform: rotate(-1.2deg); }
+  .menu-card::before { content: ""; position: absolute; inset: 10px; border: 1px solid var(--pink); border-radius: 3px; pointer-events: none; }
+  .menu-card .where { margin: 0; font-style: italic; color: var(--pink-deep); }
+  h1, h2, h3 { font-family: var(--display); font-weight: 400; margin: 0; line-height: 1.08; }
+  h1 { font-size: clamp(2.2rem, 4.2vw, 3.3rem); margin-top: .5rem; text-wrap: balance; }
+  .lede { margin: 1rem 0 0; color: var(--soft); font-size: 1.08rem; }
+  dl.leaders { margin: 1.4rem 0 0; }
+  dl.leaders div { display: flex; align-items: baseline; gap: .5rem; padding-block: .2rem; }
+  dl.leaders dt { font-weight: 700; }
+  dl.leaders div::after { content: ""; order: 1; flex: 1; border-bottom: 2px dotted #C9BFAE; transform: translateY(-4px); }
+  dl.leaders dd { order: 2; margin: 0; }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .serve { opacity: 0; animation: serve .7s cubic-bezier(.2, .7, .3, 1) forwards; transform-box: fill-box; transform-origin: center; }
+    @keyframes serve { from { opacity: 0; transform: translateY(-14px) scale(.96); } to { opacity: 1; transform: none; } }
+    .d1 { animation-delay: .1s; } .d2 { animation-delay: .35s; } .d3 { animation-delay: .6s; } .d4 { animation-delay: .85s; } .d5 { animation-delay: 1.1s; }
+  }
+
+  /* Booking */
+  .booking-band { background: var(--china); color: #fff; padding-block: 1.5rem; }
+  form.booking { display: grid; grid-template-columns: 1fr 1fr .8fr auto; gap: .8rem 1rem; align-items: end; }
+  form.booking label { display: grid; gap: .3rem; font-size: .88rem; font-weight: 700; }
+  form.booking input, form.booking select { font: inherit; font-weight: 400; color: var(--ink); background: #fff; border: 0; border-radius: 8px; padding: 0 .6rem; height: 44px; width: 100%; min-width: 0; }
+  form.booking .search { font: inherit; font-weight: 700; color: var(--ink); background: var(--yolk); border: 0; border-radius: 999px; padding: 0 1.4rem; height: 44px; cursor: pointer; white-space: nowrap; }
+  form.booking .search:hover { background: #F5C454; }
+  .form-note { grid-column: 1 / -1; margin: 0; font-size: .9rem; color: #D5E0F0; }
+  .form-result { margin: 1rem 0 0; padding: .75rem .9rem; border-left: 3px solid var(--yolk); background: #fff; color: var(--ink); font-size: .98rem; border-radius: 0 6px 6px 0; }
+  .results { margin-top: 1.2rem; background: #fff; color: var(--ink); border-radius: 10px; padding: 1.2rem 1.3rem 1.3rem; line-height: 1.5; }
+  .res-head { margin: 0; font-family: var(--display); font-size: 1.4rem; }
+  .res-note { margin: .3rem 0 0; font-size: .9rem; color: var(--soft); }
+  .rooms-list { list-style: none; padding: 0; margin: 1rem 0 0; }
+  .room { display: grid; grid-template-columns: 1fr auto; gap: .5rem 1rem; align-items: center; padding: .9rem 0; border-top: 1px solid var(--line); }
+  .room h4 { margin: 0; font-family: var(--display); font-weight: 400; font-size: 1.2rem; }
+  .room .meta { font-size: .92rem; color: var(--soft); }
+  .room.soldout h4, .room.soldout .meta { color: #9C9EA8; }
+  .stepper { display: inline-flex; align-items: center; gap: .4rem; }
+  .stepper button { font: inherit; width: 2.2rem; height: 2.2rem; padding: 0; border-radius: 50%; border: 1.5px solid var(--china); background: transparent; color: var(--china); font-size: 1.15rem; line-height: 1; font-weight: 700; cursor: pointer; }
+  .stepper button:hover:not(:disabled) { background: var(--china); color: #fff; }
+  .stepper button:disabled { opacity: .3; cursor: default; }
+  .stepper output { min-width: 4.6rem; text-align: center; font-weight: 700; }
+  .occ { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: .5rem .8rem; }
+  .occ:empty { display: none; }
+  .occ label { display: inline-flex; gap: .4rem; align-items: center; font-size: .95rem; background: var(--linen); border: 1px solid var(--line); border-radius: 6px; padding: .25rem .6rem; }
+  .occ select { font: inherit; font-weight: 600; color: var(--china); border: 0; background: transparent; }
+  .res-sum { display: flex; flex-wrap: wrap; gap: .8rem 1.2rem; align-items: center; justify-content: space-between; border-top: 2px solid var(--ink); padding-top: 1rem; margin-top: .2rem; }
+  .status { font-weight: 700; }
+  .status.warn { color: var(--pink-deep); }
+  #cont { font: inherit; font-weight: 700; color: #fff; background: var(--china); border: 0; border-radius: 999px; padding: .7rem 1.3rem; cursor: pointer; }
+  #cont:hover:not(:disabled) { background: var(--china-2); }
+  #cont:disabled { opacity: .4; cursor: not-allowed; }
+  .results .form-result { border-left-color: var(--china); background: var(--linen); }
+
+  .facts { background: var(--card); border-bottom: 1px solid var(--line); }
+  .facts ul { list-style: none; margin: 0 auto; padding: 0; display: grid; grid-template-columns: repeat(4, 1fr); }
+  .facts li { padding: 1.15rem 1.15rem 1.15rem 0; font-weight: 600; }
+  .facts li + li { padding-left: 1.15rem; border-left: 1px solid var(--line); }
+  .facts a { text-underline-offset: .25em; }
+
+  section.block { padding-block: 5rem; }
+  h2 { font-size: clamp(1.9rem, 3.3vw, 2.7rem); text-wrap: balance; }
+  .intro { color: var(--soft); max-width: 40rem; margin: 1rem 0 0; font-size: 1.08rem; }
+
+  /* Rooms as plates */
+  .plates { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2.5rem 2rem; margin-top: 2.8rem; text-align: center; }
+  .plate { width: min(230px, 100%); aspect-ratio: 1; margin: 0 auto; border-radius: 50%; background: #fff; display: grid; place-items: center; padding: 2.4rem; position: relative; box-shadow: 0 10px 22px rgba(60, 45, 20, .12), inset 0 0 0 3px var(--china); }
+  .plate::before { content: ""; position: absolute; inset: 14px; border-radius: 50%; border: 2px dotted var(--china); opacity: .6; }
+  .plate h3 { font-size: 1.35rem; line-height: 1.15; position: relative; }
+  .plates .for { margin: 1rem 0 0; font-weight: 700; color: var(--pink-deep); }
+  .plates p.d { margin: .3rem auto 0; color: var(--soft); max-width: 18rem; }
+  .photo { display: grid; place-items: center; text-align: center; padding: 1rem; height: 10rem; margin-top: 1rem; color: var(--soft); font-size: .9rem; background: var(--linen-2); border: 1px dashed #C8BCA5; border-radius: 8px; }
+  .todo { display: inline-block; margin-top: 1.6rem; border: 1.5px dashed var(--pink-deep); color: var(--soft); padding: .45rem .75rem; border-radius: 8px; font-size: .95rem; }
+  .shared { margin-top: 2.4rem; display: flex; flex-wrap: wrap; gap: .5rem; justify-content: center; list-style: none; padding: 0; }
+  .shared li { border: 1px solid var(--line); background: var(--card); border-radius: 999px; padding: .3rem .85rem; font-size: .95rem; }
+
+  /* Breakfast menu */
+  .breakfast { background: var(--card); border-block: 1px solid var(--line); }
+  .breakfast .wrap { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 3.5rem; align-items: start; }
+  .menu { border: 1px solid var(--pink); outline: 1px solid var(--pink); outline-offset: 6px; border-radius: 3px; padding: 1.8rem 2rem; background: #fff; }
+  .menu h3 { font-size: 1.5rem; color: var(--pink-deep); text-align: center; }
+  .menu-items { list-style: none; padding: 0; margin: 1.2rem 0 0; text-align: center; font-size: 1.12rem; }
+  .menu-items li { padding: .55rem 0; }
+  .menu-items li + li::before { content: ""; display: block; width: 8px; height: 8px; margin: 0 auto .9rem; border-radius: 50%; background: var(--yolk); }
+  .menu .todo { display: block; margin-top: 1.2rem; }
+
+  .direct ul { list-style: none; padding: 0; margin: 2rem 0 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 2rem; }
+  .direct li { border-top: 3px solid var(--yolk); padding-top: 1rem; font-size: 1.06rem; max-width: 22rem; }
+  .direct li.todo-item { border-top-style: dashed; border-top-color: var(--pink-deep); color: var(--soft); }
+
+  .find .wrap { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 3.5rem; }
+  .addr { font-size: 1.12rem; margin: 1.2rem 0; }
+  .btn-line { display: inline-block; font: inherit; font-weight: 700; color: var(--china); text-decoration: none; background: transparent; border: 1.5px solid var(--china); border-radius: 999px; padding: .5rem 1.1rem; margin: .3rem .5rem .3rem 0; cursor: pointer; }
+  .btn-line:hover { background: var(--china); color: #fff; }
+  .map-note { font-size: .86rem; color: var(--soft); margin: .4rem 0 0; max-width: 30rem; }
+  #mapBox iframe { width: 100%; height: 320px; border: 1px solid var(--line); border-radius: 8px; margin-top: 1rem; display: block; }
+  dl.dist { margin: 1.6rem 0 0; display: grid; grid-template-columns: auto 1fr; column-gap: 1.5rem; }
+  dl.dist dt, dl.dist dd { padding-block: .6rem; border-bottom: 1px solid var(--line); margin: 0; }
+  dl.dist dt { font-weight: 700; }
+  .know { list-style: none; padding: 0; margin: 1.6rem 0 0; }
+  .know li { padding: .55rem 0; border-bottom: 1px solid var(--line); }
+
+  footer.site { background: var(--ink); color: #C9CCD6; font-size: .9rem; }
+  footer.site .wrap { padding-block: 2.2rem; display: flex; justify-content: space-between; gap: 1.5rem; flex-wrap: wrap; }
+  footer.site strong { font-family: var(--display); font-weight: 400; font-size: 1.5rem; color: var(--pink); }
+
+  @media (max-width: 900px) {
+    form.booking { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+    .plates { grid-template-columns: 1fr; }
+    .breakfast .wrap, .find .wrap { grid-template-columns: 1fr; }
+    .facts ul { grid-template-columns: 1fr 1fr; }
+    .facts li:nth-child(3) { border-left: 0; padding-left: 0; }
+    .facts li:nth-child(n+3) { border-top: 1px solid var(--line); }
+    .direct ul { grid-template-columns: 1fr; gap: 1.4rem; }
+  }
+  @media (max-width: 760px) {
+    .hero { min-height: 0; }
+    .hero .scene { position: relative; height: 230px; }
+    .hero .wrap { padding-top: 0; margin-top: -40px; }
+    .menu-card { padding: 1.8rem 1.5rem 1.5rem; transform: rotate(-.6deg); }
+    .room { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 620px) {
+    form.booking .search { grid-column: 1 / -1; }
+    dl.dist { grid-template-columns: 1fr; }
+    dl.dist dt { border-bottom: 0; padding-bottom: 0; }
+    section.block { padding-block: 3.5rem; }
+    nav.main { gap: 1rem; }
+  }
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <!-- Flags -->
+    <symbol id="fl-hr" viewBox="0 0 30 20"><rect width="30" height="20" fill="#171796"/><rect width="30" height="13.33" fill="#fff"/><rect width="30" height="6.67" fill="#FF0000"/><g transform="translate(12 4.5)"><path d="M0 0 H6 V5 Q6 8.5 3 9.5 Q0 8.5 0 5 Z" fill="#fff" stroke="#FF0000" stroke-width=".4"/><g fill="#FF0000"><rect x="0" y="0" width="1.5" height="1.5"/><rect x="3" y="0" width="1.5" height="1.5"/><rect x="1.5" y="1.5" width="1.5" height="1.5"/><rect x="4.5" y="1.5" width="1.5" height="1.5"/><rect x="0" y="3" width="1.5" height="1.5"/><rect x="3" y="3" width="1.5" height="1.5"/><rect x="1.5" y="4.5" width="1.5" height="1.5"/><rect x="4.5" y="4.5" width="1.5" height="1.5"/><rect x="0" y="6" width="1.5" height="1.5"/><rect x="3" y="6" width="1.5" height="1.5"/><rect x="1.5" y="7.5" width="1.5" height="1.5"/></g></g></symbol>
+    <symbol id="fl-gb" viewBox="0 0 60 30"><clipPath id="gbc"><path d="M0 0 V30 H60 V0 Z"/></clipPath><clipPath id="gbt"><path d="M30 15 H60 V30 Z V30 H0 Z H0 V0 Z V0 H60 Z"/></clipPath><g clip-path="url(#gbc)"><path d="M0 0 V30 H60 V0 Z" fill="#012169"/><path d="M0 0 L60 30 M60 0 L0 30" stroke="#fff" stroke-width="6"/><path d="M0 0 L60 30 M60 0 L0 30" clip-path="url(#gbt)" stroke="#C8102E" stroke-width="4"/><path d="M30 0 V30 M0 15 H60" stroke="#fff" stroke-width="10"/><path d="M30 0 V30 M0 15 H60" stroke="#C8102E" stroke-width="6"/></g></symbol>
+    <symbol id="fl-de" viewBox="0 0 5 3"><rect width="5" height="3" fill="#FFCE00"/><rect width="5" height="2" fill="#DD0000"/><rect width="5" height="1" fill="#000"/></symbol>
+
+  </defs>
+</svg>
+
+<div class="concept" role="note">
+  <div class="wrap">
+    <span data-i18n="concept"></span>
+    <div class="langs" role="group" aria-label="Jezik / Language / Sprache">
+      <button type="button" data-lang="hr" aria-pressed="true"><svg aria-hidden="true"><use href="#fl-hr"/></svg>HR</button>
+      <button type="button" data-lang="en" aria-pressed="false"><svg aria-hidden="true" viewBox="0 0 60 30" preserveAspectRatio="none"><use href="#fl-gb"/></svg>EN</button>
+      <button type="button" data-lang="de" aria-pressed="false"><svg aria-hidden="true"><use href="#fl-de"/></svg>DE</button>
+    </div>
+  </div>
+</div>
+
+<div class="table">
+  <header class="top">
+    <div class="wrap">
+      <a class="mark" href="#top" id="top"><strong>Aurora</strong><small>Rooms B&amp;B, Pula</small></a>
+      <nav class="main" aria-label="Main">
+        <a href="#rooms" data-i18n="navRooms"></a>
+        <a href="#breakfast" data-i18n="navBreakfast"></a>
+        <a href="#find" data-i18n="navWhere"></a>
+        <a href="#book" class="book" data-i18n="navBook"></a>
+      </nav>
+    </div>
+  </header>
+
+  <div class="hero">
+    <svg class="scene" viewBox="0 0 1200 600" preserveAspectRatio="xMaxYMid slice" aria-hidden="true">
+      <defs>
+        <radialGradient id="yolk" cx="40%" cy="38%" r="65%"><stop offset="0" stop-color="#FFD66B"/><stop offset=".7" stop-color="#F2B632"/><stop offset="1" stop-color="#E29A1E"/></radialGradient>
+        <radialGradient id="coffee" cx="45%" cy="40%" r="60%"><stop offset="0" stop-color="#8A5434"/><stop offset="1" stop-color="#4E2C18"/></radialGradient>
+      </defs>
+      <!-- napkin and cutlery -->
+      <g class="serve d1">
+        <rect x="660" y="140" width="120" height="250" rx="6" fill="#E9A6A1" transform="rotate(-6 720 265)"/>
+        <rect x="690" y="160" width="14" height="210" rx="7" fill="#B8BCC6" transform="rotate(-6 720 265)"/>
+        <rect x="728" y="160" width="12" height="210" rx="6" fill="#C7CAD2" transform="rotate(-6 720 265)"/>
+      </g>
+      <!-- main plate with egg and toast -->
+      <g class="serve d2">
+        <circle cx="940" cy="250" r="178" fill="#fff"/>
+        <circle cx="940" cy="250" r="178" fill="none" stroke="#2E5C9A" stroke-width="4"/>
+        <circle cx="940" cy="250" r="156" fill="none" stroke="#2E5C9A" stroke-width="3" stroke-dasharray="2 9" stroke-linecap="round"/>
+        <circle cx="940" cy="250" r="120" fill="#FAF8F3"/>
+        <path d="M880 230 C870 180 930 160 965 178 C1010 170 1040 215 1020 255 C1030 300 980 325 945 312 C900 325 860 290 880 230 Z" fill="#fff" stroke="#EDE7DA" stroke-width="2"/>
+        <circle cx="948" cy="244" r="36" fill="url(#yolk)"/>
+        <ellipse cx="936" cy="232" rx="10" ry="6" fill="#fff" opacity=".55"/>
+        <rect x="1000" y="150" width="78" height="70" rx="14" fill="#D9A35B" transform="rotate(24 1039 185)"/>
+        <rect x="1008" y="158" width="62" height="54" rx="10" fill="#EFC98A" transform="rotate(24 1039 185)"/>
+      </g>
+      <!-- cup and saucer -->
+      <g class="serve d3">
+        <circle cx="1090" cy="520" r="92" fill="#fff" stroke="#2E5C9A" stroke-width="3"/>
+        <circle cx="1090" cy="520" r="76" fill="none" stroke="#2E5C9A" stroke-width="2" stroke-dasharray="2 8" stroke-linecap="round"/>
+        <rect x="1140" y="462" width="54" height="22" rx="11" fill="#fff" stroke="#2E5C9A" stroke-width="3" transform="rotate(-30 1167 473)"/>
+        <circle cx="1090" cy="520" r="58" fill="#fff" stroke="#2E5C9A" stroke-width="3"/>
+        <circle cx="1090" cy="520" r="47" fill="url(#coffee)"/>
+        <ellipse cx="1080" cy="508" rx="16" ry="8" fill="#C9A182" opacity=".55"/>
+      </g>
+      <!-- cake plate -->
+      <g class="serve d4">
+        <circle cx="760" cy="520" r="84" fill="#fff" stroke="#2E5C9A" stroke-width="3"/>
+        <path d="M720 548 L800 548 L776 480 Z" fill="#F7E3C4"/>
+        <path d="M720 548 L800 548 L796 536 L724 536 Z" fill="#E9A6A1"/>
+        <path d="M733 512 L787 512 L784 503 L736 503 Z" fill="#E9A6A1"/>
+        <circle cx="776" cy="480" r="7" fill="#B9544E"/>
+      </g>
+      <!-- jam jar and crumbs -->
+      <g class="serve d5">
+        <circle cx="1080" cy="40" r="56" fill="#B9544E"/>
+        <circle cx="1080" cy="40" r="44" fill="#E9A6A1"/>
+        <path d="M1050 30 h60 M1050 46 h60 M1064 14 v52 M1080 10 v60 M1096 14 v52" stroke="#fff" stroke-width="5" opacity=".5"/>
+        <g fill="#D9A35B"><circle cx="820" cy="420" r="3"/><circle cx="836" cy="432" r="2"/><circle cx="1000" cy="460" r="2.5"/><circle cx="700" cy="440" r="2"/></g>
+      </g>
+    </svg>
+    <div class="wrap">
+      <div class="menu-card">
+        <p class="where">Cankarova 6, Pula</p>
+        <h1 data-i18n="heroTitle"></h1>
+        <p class="lede" data-i18n="heroText"></p>
+        <dl class="leaders">
+          <div><dt data-i18n="l1t"></dt><dd data-i18n="l1"></dd></div>
+          <div><dt data-i18n="l2t"></dt><dd data-i18n="l2"></dd></div>
+          <div><dt data-i18n="l3t"></dt><dd data-i18n="l3"></dd></div>
+        </dl>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="booking-band">
+  <div class="wrap">
+    <form class="booking" id="book" novalidate>
+      <label><span data-i18n="arrivalL"></span><input type="date" id="arrive"></label>
+      <label><span data-i18n="departureL"></span><input type="date" id="depart"></label>
+      <label><span data-i18n="guestsL"></span><select id="guests"></select></label>
+      <button type="submit" class="search" data-i18n="checkBtn"></button>
+      <p class="form-note" data-i18n="formNote"></p>
+    </form>
+    <p class="form-result" id="result" hidden aria-live="polite"></p>
+    <div class="results" id="results" hidden aria-live="polite">
+      <p class="res-head" id="resHead"></p>
+      <p class="res-note" data-i18n="resNote"></p>
+      <ul class="rooms-list" id="roomsList"></ul>
+      <div class="res-sum">
+        <span class="status" id="status"></span>
+        <button type="button" id="cont" data-i18n="contBtn" disabled></button>
+      </div>
+      <p class="form-result" id="final" hidden data-i18n="final"></p>
+    </div>
+  </div>
+</div>
+
+<main>
+  <div class="facts">
+    <ul class="wrap">
+      <li data-i18n="f1"></li>
+      <li data-i18n="f2"></li>
+      <li data-i18n="f3"></li>
+      <li><a id="reviewsLink" href="#" target="_blank" rel="noopener" data-i18n="f4"></a></li>
+    </ul>
+  </div>
+
+  <section class="block" id="rooms">
+    <div class="wrap">
+      <h2 data-i18n="roomsTitle"></h2>
+      <p class="intro" data-i18n="roomsText"></p>
+      <div class="plates">
+        <article><div class="plate"><h3 data-i18n="r1"></h3></div><p class="for" data-i18n="for2"></p><p class="d" data-i18n="r1d"></p><div class="photo" data-i18n="ph1"></div></article>
+        <article><div class="plate"><h3 data-i18n="r2"></h3></div><p class="for" data-i18n="for2"></p><p class="d" data-i18n="r2d"></p><div class="photo" data-i18n="ph2"></div></article>
+        <article><div class="plate"><h3 data-i18n="r3"></h3></div><p class="for" data-i18n="for2"></p><p class="d" data-i18n="r3d"></p><div class="photo" data-i18n="ph3"></div></article>
+      </div>
+      <ul class="shared">
+        <li data-i18n="sh1"></li><li data-i18n="sh2"></li>
+      </ul>
+      <span class="todo" data-i18n="roomsTodo"></span>
+    </div>
+  </section>
+
+  <section class="block breakfast" id="breakfast">
+    <div class="wrap">
+      <div>
+        <h2 data-i18n="bfTitle"></h2>
+        <p class="intro" data-i18n="bfText"></p>
+      </div>
+      <div class="menu">
+        <h3 data-i18n="menuTitle"></h3>
+        <ul class="menu-items">
+          <li data-i18n="m1"></li><li data-i18n="m2"></li><li data-i18n="m3"></li><li data-i18n="m4"></li>
+        </ul>
+        <span class="todo" data-i18n="menuTodo"></span>
+      </div>
+    </div>
+  </section>
+
+  <section class="block direct">
+    <div class="wrap">
+      <h2 data-i18n="directTitle"></h2>
+      <ul>
+        <li data-i18n="d1"></li>
+        <li data-i18n="d2"></li>
+        <li class="todo-item" data-i18n="d3"></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="block find table" id="find">
+    <div class="wrap">
+      <div>
+        <h2 data-i18n="whereTitle"></h2>
+        <p class="addr">Cankarova ulica 6<br>52100 Pula, Hrvatska</p>
+        <button type="button" class="btn-line" id="mapBtn" data-i18n="mapsBtn"></button>
+        <a class="btn-line" href="https://wa.me/385992138237" target="_blank" rel="noopener" data-i18n="waBtn"></a>
+        <p class="map-note" data-i18n="gNote"></p>
+        <div id="mapBox"></div>
+        <dl class="dist">
+          <dt data-i18n="w1t"></dt><dd data-i18n="w1"></dd>
+          <dt data-i18n="w2t"></dt><dd data-i18n="w2"></dd>
+        </dl>
+      </div>
+      <div>
+        <h2 data-i18n="knowTitle"></h2>
+        <ul class="know">
+          <li data-i18n="k1"></li><li data-i18n="k2"></li><li data-i18n="k3"></li><li data-i18n="k4"></li><li data-i18n="k5"></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site">
+  <div class="wrap">
+    <div><strong>Aurora</strong><br>Rooms B&amp;B, Cankarova 6, 52100 Pula<br>+385 99 213 8237</div>
+    <div data-i18n="concept"></div>
+  </div>
+</footer>
+
+<script>
+const AUTHOR = "Mauro Nicolau Rossi, Rossi Tech";
+// Google place ID of the property (may be stored indefinitely under Google's terms)
+const PLACE_ID = "ChIJE6Nox63TfEcRKja61VrIzKA";
+const MAPS_URL = `https://www.google.com/maps/search/?api=1&query=Aurora+rooms+B%26B+Pula&query_place_id=${PLACE_ID}`;
+// Free Maps Embed API key (restricted to the site's domain). Empty = the map button opens Google Maps instead.
+const MAPS_EMBED_KEY = "";
+// Concept previews open in the country's official language; the final site will open in English.
+const DEFAULT_LANG = "hr";
+// Largest group the booking form offers (3 double rooms).
+const MAX_GUESTS = 6;
+
+const T = {
+  hr: {
+    concept: `Dizajnerski koncept za Aurora Rooms B&B Pula. Autor koncepta: ${AUTHOR}. Ovo nije službena web stranica Aurora Rooms B&B Pula.`,
+    navRooms: "Sobe", navBreakfast: "Doručak", navWhere: "Kako do nas", navBook: "Rezerviraj",
+    heroTitle: "Tri sobe i doručak koji gosti pamte",
+    heroText: "Mali B&B u mirnoj Cankarovoj ulici, oko osam minuta pješice od Arene. Obnovljen 2020.",
+    l1t: "Doručak", l1: "uključen", l2t: "Prijava", l2: "15:00–22:00", l3t: "Arena", l3: "8 min pješice",
+    arrivalL: "Dolazak", departureL: "Odlazak", guestsL: "Gosti",
+    checkBtn: "Provjeri dostupnost", formNote: `Rezervirajte izravno kod nas. Za grupe veće od ${MAX_GUESTS} osoba pišite nam na WhatsApp.`,
+    needDates: "Odaberite datum dolaska i datum odlaska.",
+    resHead: (a, b, n) => `Slobodne sobe, ${a} – ${b} (${n} ${pl(n, "noć", "noći", "noći")})`,
+    resNote: "Primjer: dostupnost ovdje je izmišljena. Na pravoj stranici sobe, cijene i dostupnost dolaze izravno iz sustava za rezervacije.",
+    upTo: n => `do ${n} ${pl(n, "osobe", "osobe", "osoba")}`, freeN: n => `slobodno: ${n}`, price: "[cijena za cijeli boravak]",
+    soldOut: "Nije slobodno za ove datume", roomsN: n => `${n} ${pl(n, "soba", "sobe", "soba")}`,
+    guestsN: n => `${n} ${pl(n, "gost", "gosta", "gostiju")}`, peopleN: n => `${n} ${pl(n, "osoba", "osobe", "osoba")}`,
+    roomI: i => `Soba ${i}:`, less: "Jedna soba manje", more: "Jedna soba više",
+    placed: (a, g) => `Raspoređeno gostiju: ${a} od ${g}`, ready: "Sve je spremno.",
+    contBtn: "Nastavi na podatke gosta",
+    final: "Pregled koncepta: u ovom koraku gost upisuje svoje podatke i potvrđuje rezervaciju. Ništa nije poslano.",
+    f1: "3 sobe", f2: "Doručak uključen", f3: "Zajednička kuhinja za goste", f4: "Recenzije gostiju na Googleu",
+    roomsTitle: "Tri sobe, tri tanjura",
+    roomsText: "Svaka soba je za dvoje. Sobe su na drugom katu i obnovljene su 2020.",
+    r1: "Superior dvokrevetna", r2: "Deluxe, bračni ili odvojeni kreveti", r3: "Standardna dvokrevetna",
+    for2: "za dvoje",
+    r1d: "[Opis i veličina: potvrđuju domaćini]", r2d: "Jedan bračni ili dva odvojena kreveta, kako vam odgovara.", r3d: "[Opis i veličina: potvrđuju domaćini]",
+    ph1: "Fotografija sobe Superior", ph2: "Fotografija sobe Deluxe", ph3: "Fotografija standardne sobe",
+    sh1: "Zajednička kuhinja: hladnjak, mikrovalna, perilica posuđa", sh2: "Obnovljeno 2020.",
+    roomsTodo: "[Opremljenost soba, cijene i fotografije: potvrđuju domaćini]",
+    bfTitle: "Doručak je ono o čemu gosti najviše pišu",
+    bfText: "U recenzijama gosti najčešće spominju doručak. Poslužuje se svako jutro, i za goste koji ne jedu meso ili gluten.",
+    menuTitle: "Jelovnik doručka",
+    m1: "Kontinentalni doručak", m2: "Švedski stol", m3: "À la carte", m4: "Vegetarijanska, veganska i bezglutenska opcija",
+    menuTodo: "[Domaća jela koja domaćini pripremaju i vrijeme doručka: potvrđuju domaćini]",
+    directTitle: "Zašto rezervirati izravno",
+    d1: "Odmah vidite slobodne sobe i cijene i potvrdite boravak, bez posrednika.",
+    d2: "Imate pitanja ili posebne želje za doručak? Pišite nam na WhatsApp: +385 99 213 8237.",
+    d3: "[Pogodnost za izravne rezervacije koju odabiru domaćini, na primjer kasnija odjava]",
+    whereTitle: "Kako do nas", mapsBtn: "Prikaži kartu i Google recenzije", waBtn: "Pišite na WhatsApp",
+    gNote: "Karta se učitava s Googlea, koji pritom može postaviti kolačiće.",
+    w1t: "Arena", w1: "Oko 8 minuta pješice",
+    w2t: "Zračna luka Pula", w2: "[Prijevoz: potvrđuju domaćini]",
+    knowTitle: "Dobro je znati",
+    k1: "Prijava od 15:00 do 22:00", k2: "Odjava do 11:00", k3: "Sobe su na drugom katu; zgrada nema lift",
+    k4: "Kuća nema vlastito parkiralište", k5: "[Kućni ljubimci: potvrđuju domaćini]",
+    dateLocale: "hr-HR"
+  },
+  en: {
+    concept: `Design concept for Aurora Rooms B&B Pula, prepared by ${AUTHOR}. This is not the official website of Aurora Rooms B&B Pula.`,
+    navRooms: "Rooms", navBreakfast: "Breakfast", navWhere: "Find us", navBook: "Book",
+    heroTitle: "Three rooms and a breakfast guests remember",
+    heroText: "A small B&B on quiet Cankarova Street, about eight minutes on foot from the Arena. Renovated in 2020.",
+    l1t: "Breakfast", l1: "included", l2t: "Check-in", l2: "15:00–22:00", l3t: "Arena", l3: "8 min walk",
+    arrivalL: "Arrival", departureL: "Departure", guestsL: "Guests",
+    checkBtn: "Check availability", formNote: `Book directly with us. For groups of more than ${MAX_GUESTS}, message us on WhatsApp.`,
+    needDates: "Please choose an arrival date and a departure date.",
+    resHead: (a, b, n) => `Free rooms, ${a} – ${b} (${n} ${n === 1 ? "night" : "nights"})`,
+    resNote: "Example: availability here is made up. On the live site, rooms, prices and availability come straight from the booking system.",
+    upTo: n => `up to ${n} ${n === 1 ? "guest" : "guests"}`, freeN: n => `${n} left`, price: "[price for the whole stay]",
+    soldOut: "Not available for these dates", roomsN: n => `${n} ${n === 1 ? "room" : "rooms"}`,
+    guestsN: n => `${n} ${n === 1 ? "guest" : "guests"}`, peopleN: n => `${n} ${n === 1 ? "guest" : "guests"}`,
+    roomI: i => `Room ${i}:`, less: "One room fewer", more: "One more room",
+    placed: (a, g) => `Guests placed: ${a} of ${g}`, ready: "All set.",
+    contBtn: "Continue to guest details",
+    final: "Concept preview: at this step the guest enters their details and confirms the booking. Nothing was sent.",
+    f1: "3 rooms", f2: "Breakfast included", f3: "Shared kitchen for guests", f4: "Guest reviews on Google",
+    roomsTitle: "Three rooms, three plates",
+    roomsText: "Every room is for two. The rooms are on the second floor and were renovated in 2020.",
+    r1: "Superior Double", r2: "Deluxe Double or Twin", r3: "Standard Double",
+    for2: "for two",
+    r1d: "[Description and size: to be confirmed by the hosts]", r2d: "One double bed or two singles, whichever suits you.", r3d: "[Description and size: to be confirmed by the hosts]",
+    ph1: "Photo of the Superior room", ph2: "Photo of the Deluxe room", ph3: "Photo of the Standard room",
+    sh1: "Shared kitchen: fridge, microwave, dishwasher", sh2: "Renovated in 2020",
+    roomsTodo: "[Room amenities, prices and photos: to be confirmed by the hosts]",
+    bfTitle: "Breakfast is what guests write about most",
+    bfText: "In reviews, guests mention the breakfast more than anything else. It is served every morning, including for guests who don't eat meat or gluten.",
+    menuTitle: "Breakfast menu",
+    m1: "Continental breakfast", m2: "Buffet", m3: "À la carte", m4: "Vegetarian, vegan and gluten-free options",
+    menuTodo: "[Homemade dishes the hosts prepare and breakfast times: to be confirmed by the hosts]",
+    directTitle: "Why book direct",
+    d1: "See free rooms and prices straight away and confirm your stay, with no middleman.",
+    d2: "Questions, or a special breakfast request? Message us on WhatsApp: +385 99 213 8237.",
+    d3: "[Direct-booking perk chosen by the hosts, for example a later check-out]",
+    whereTitle: "Find us", mapsBtn: "Show map and Google reviews", waBtn: "Message on WhatsApp",
+    gNote: "The map loads from Google, which may set cookies.",
+    w1t: "Arena", w1: "About 8 minutes on foot",
+    w2t: "Pula Airport", w2: "[Transfer: to be confirmed by the hosts]",
+    knowTitle: "Good to know",
+    k1: "Check-in from 15:00 to 22:00", k2: "Check-out by 11:00", k3: "The rooms are on the second floor; there is no lift",
+    k4: "The house has no parking of its own", k5: "[Pets: to be confirmed by the hosts]",
+    dateLocale: "en-GB"
+  },
+  de: {
+    concept: `Designkonzept für Aurora Rooms B&B Pula, erstellt von ${AUTHOR}. Dies ist nicht die offizielle Website von Aurora Rooms B&B Pula.`,
+    navRooms: "Zimmer", navBreakfast: "Frühstück", navWhere: "Anfahrt", navBook: "Buchen",
+    heroTitle: "Drei Zimmer und ein Frühstück, das Gästen in Erinnerung bleibt",
+    heroText: "Ein kleines B&B in der ruhigen Cankarova-Straße, etwa acht Minuten zu Fuß von der Arena. Renoviert 2020.",
+    l1t: "Frühstück", l1: "inklusive", l2t: "Check-in", l2: "15:00–22:00", l3t: "Arena", l3: "8 Min. zu Fuß",
+    arrivalL: "Anreise", departureL: "Abreise", guestsL: "Gäste",
+    checkBtn: "Verfügbarkeit prüfen", formNote: `Direkt bei uns buchen. Gruppen mit mehr als ${MAX_GUESTS} Personen schreiben uns bitte auf WhatsApp.`,
+    needDates: "Bitte wählen Sie ein Anreise- und ein Abreisedatum.",
+    resHead: (a, b, n) => `Freie Zimmer, ${a} – ${b} (${n} ${n === 1 ? "Nacht" : "Nächte"})`,
+    resNote: "Beispiel: Die Verfügbarkeit ist hier erfunden. Auf der fertigen Website kommen Zimmer, Preise und Verfügbarkeit direkt aus dem Buchungssystem.",
+    upTo: n => `bis ${n} ${n === 1 ? "Person" : "Personen"}`, freeN: n => `noch ${n} frei`, price: "[Preis für den ganzen Aufenthalt]",
+    soldOut: "Für diese Daten nicht verfügbar", roomsN: n => `${n} Zimmer`,
+    guestsN: n => `${n} ${n === 1 ? "Gast" : "Gäste"}`, peopleN: n => `${n} ${n === 1 ? "Person" : "Personen"}`,
+    roomI: i => `Zimmer ${i}:`, less: "Ein Zimmer weniger", more: "Ein Zimmer mehr",
+    placed: (a, g) => `Gäste verteilt: ${a} von ${g}`, ready: "Alles bereit.",
+    contBtn: "Weiter zu den Gästedaten",
+    final: "Konzeptvorschau: In diesem Schritt gibt der Gast seine Daten ein und bestätigt die Buchung. Es wurde nichts gesendet.",
+    f1: "3 Zimmer", f2: "Frühstück inklusive", f3: "Gemeinschaftsküche für Gäste", f4: "Gästebewertungen auf Google",
+    roomsTitle: "Drei Zimmer, drei Teller",
+    roomsText: "Jedes Zimmer ist für zwei Personen. Die Zimmer liegen im zweiten Stock und wurden 2020 renoviert.",
+    r1: "Superior-Doppelzimmer", r2: "Deluxe, Doppel- oder Zweibett", r3: "Standard-Doppelzimmer",
+    for2: "für zwei",
+    r1d: "[Beschreibung und Größe: von den Gastgebern zu bestätigen]", r2d: "Ein Doppelbett oder zwei Einzelbetten, ganz wie Sie möchten.", r3d: "[Beschreibung und Größe: von den Gastgebern zu bestätigen]",
+    ph1: "Foto des Superior-Zimmers", ph2: "Foto des Deluxe-Zimmers", ph3: "Foto des Standardzimmers",
+    sh1: "Gemeinschaftsküche: Kühlschrank, Mikrowelle, Geschirrspüler", sh2: "Renoviert 2020",
+    roomsTodo: "[Ausstattung, Preise und Fotos: von den Gastgebern zu bestätigen]",
+    bfTitle: "Über das Frühstück schreiben die Gäste am meisten",
+    bfText: "In den Bewertungen erwähnen Gäste das Frühstück am häufigsten. Es gibt es jeden Morgen, auch für Gäste, die kein Fleisch oder kein Gluten essen.",
+    menuTitle: "Frühstückskarte",
+    m1: "Kontinentales Frühstück", m2: "Buffet", m3: "À la carte", m4: "Vegetarische, vegane und glutenfreie Optionen",
+    menuTodo: "[Hausgemachte Gerichte und Frühstückszeiten: von den Gastgebern zu bestätigen]",
+    directTitle: "Warum direkt buchen",
+    d1: "Freie Zimmer und Preise sofort sehen und den Aufenthalt bestätigen, ohne Vermittler.",
+    d2: "Fragen oder ein besonderer Frühstückswunsch? Schreiben Sie uns auf WhatsApp: +385 99 213 8237.",
+    d3: "[Vorteil für Direktbucher, von den Gastgebern festgelegt, zum Beispiel ein späterer Check-out]",
+    whereTitle: "Anfahrt", mapsBtn: "Karte und Google-Bewertungen anzeigen", waBtn: "Auf WhatsApp schreiben",
+    gNote: "Die Karte wird von Google geladen, das dabei Cookies setzen kann.",
+    w1t: "Arena", w1: "Etwa 8 Minuten zu Fuß",
+    w2t: "Flughafen Pula", w2: "[Transfer: von den Gastgebern zu bestätigen]",
+    knowTitle: "Gut zu wissen",
+    k1: "Check-in von 15:00 bis 22:00 Uhr", k2: "Check-out bis 11:00 Uhr", k3: "Die Zimmer liegen im zweiten Stock; es gibt keinen Aufzug",
+    k4: "Das Haus hat keine eigenen Parkplätze", k5: "[Haustiere: von den Gastgebern zu bestätigen]",
+    dateLocale: "de-DE"
+  }
+};
+
+let lang = DEFAULT_LANG;
+
+// Croatian plural: 1 / 2–4 / 5+ (with the 11–14 exception)
+function pl(n, one, few, many) {
+  const a = n % 10, b = n % 100;
+  if (a === 1 && b !== 11) return one;
+  if (a >= 2 && a <= 4 && (b < 12 || b > 14)) return few;
+  return many;
+}
+
+// Example availability for the concept. Room types and capacity come from public listings; free counts are made up.
+const ROOMS = [
+  { id: "superior", name: { hr: "Superior dvokrevetna soba", en: "Superior Double Room", de: "Superior-Doppelzimmer" }, cap: 2, free: 1 },
+  { id: "deluxe", name: { hr: "Deluxe soba, bračni ili odvojeni kreveti", en: "Deluxe Double or Twin Room", de: "Deluxe-Doppel- oder Zweibettzimmer" }, cap: 2, free: 1 },
+  { id: "standard", name: { hr: "Standardna dvokrevetna soba", en: "Standard Double Room", de: "Standard-Doppelzimmer" }, cap: 2, free: 0 }
+];
+let picks = {};
+
+function fillGuests() {
+  const sel = document.getElementById("guests");
+  const cur = Number(sel.value) || 2;
+  sel.innerHTML = "";
+  for (let n = 1; n <= MAX_GUESTS; n++) {
+    const o = document.createElement("option");
+    o.value = n; o.textContent = T[lang].guestsN(n);
+    if (n === cur) o.selected = true;
+    sel.appendChild(o);
+  }
+}
+
+function fmt(iso) {
+  return new Date(iso + "T12:00:00").toLocaleDateString(T[lang].dateLocale, { day: "numeric", month: "long" });
+}
+function placed() { return Object.values(picks).flat().reduce((s, n) => s + n, 0); }
+
+function renderResults() {
+  const L = T[lang];
+  const a = document.getElementById("arrive").value, b = document.getElementById("depart").value;
+  const nights = Math.round((new Date(b) - new Date(a)) / 86400000);
+  document.getElementById("resHead").textContent = L.resHead(fmt(a), fmt(b), nights);
+  const list = document.getElementById("roomsList");
+  list.innerHTML = "";
+  ROOMS.forEach(r => {
+    const li = document.createElement("li");
+    li.className = "room" + (r.free ? "" : " soldout");
+    li.dataset.room = r.id;
+    const chosen = picks[r.id] || [];
+    const info = document.createElement("div");
+    info.innerHTML = `<h4></h4><div class="meta"></div>`;
+    info.querySelector("h4").textContent = r.name[lang];
+    info.querySelector(".meta").textContent = r.free ? `${L.upTo(r.cap)}, ${L.freeN(r.free)}, ${L.price}` : L.soldOut;
+    li.appendChild(info);
+    if (r.free) {
+      const st = document.createElement("div");
+      st.className = "stepper";
+      st.innerHTML = `<button type="button" data-d="-1">−</button><output></output><button type="button" data-d="1">+</button>`;
+      const [minus, plus] = st.querySelectorAll("button");
+      minus.setAttribute("aria-label", `${L.less}: ${r.name[lang]}`);
+      plus.setAttribute("aria-label", `${L.more}: ${r.name[lang]}`);
+      minus.disabled = chosen.length === 0; plus.disabled = chosen.length >= r.free;
+      st.querySelector("output").textContent = L.roomsN(chosen.length);
+      st.addEventListener("click", e => {
+        const btn = e.target.closest("button"); if (!btn || btn.disabled) return;
+        const arr = picks[r.id] || (picks[r.id] = []);
+        if (btn.dataset.d === "1") {
+          const left = Number(document.getElementById("guests").value) - placed();
+          arr.push(Math.max(1, Math.min(r.cap, left)));
+        } else arr.pop();
+        renderResults();
+        const again = list.querySelector(`[data-room="${r.id}"] .stepper button[data-d="${btn.dataset.d}"]`);
+        (again && !again.disabled ? again : list.querySelector(`[data-room="${r.id}"] .stepper button:not(:disabled)`))?.focus();
+      });
+      li.appendChild(st);
+      const occ = document.createElement("div");
+      occ.className = "occ";
+      chosen.forEach((g, i) => {
+        const lab = document.createElement("label");
+        lab.append(L.roomI(i + 1) + " ");
+        const s = document.createElement("select");
+        for (let n = 1; n <= r.cap; n++) {
+          const o = document.createElement("option"); o.value = n; o.textContent = L.peopleN(n);
+          if (n === g) o.selected = true; s.appendChild(o);
+        }
+        s.addEventListener("change", () => { picks[r.id][i] = Number(s.value); updateStatus(); });
+        lab.appendChild(s); occ.appendChild(lab);
+      });
+      li.appendChild(occ);
+    }
+    list.appendChild(li);
+  });
+  updateStatus();
+}
+
+function updateStatus() {
+  const g = Number(document.getElementById("guests").value), p = placed();
+  const st = document.getElementById("status");
+  st.textContent = p === g ? `${T[lang].placed(p, g)}. ${T[lang].ready}` : T[lang].placed(p, g);
+  st.classList.toggle("warn", p !== g);
+  document.getElementById("cont").disabled = p !== g;
+  document.getElementById("final").hidden = true;
+}
+
+function applyLang(next) {
+  lang = next;
+  document.documentElement.lang = next;
+  document.querySelectorAll("[data-i18n]").forEach(el => {
+    const v = T[lang][el.dataset.i18n];
+    if (typeof v === "string") el.textContent = v;
+  });
+  fillGuests();
+  document.querySelectorAll(".langs button").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.lang === lang)));
+  document.getElementById("result").hidden = true;
+  if (!document.getElementById("results").hidden) renderResults();
+  try { localStorage.setItem("aurora-lang", lang); } catch (e) {}
+}
+
+document.querySelectorAll(".langs button").forEach(b => b.addEventListener("click", () => applyLang(b.dataset.lang)));
+
+const today = new Date().toISOString().slice(0, 10);
+document.getElementById("arrive").min = today;
+document.getElementById("depart").min = today;
+document.getElementById("arrive").addEventListener("change", e => {
+  const d = document.getElementById("depart");
+  d.min = e.target.value;
+  if (d.value && d.value <= e.target.value) d.value = "";
+});
+document.getElementById("book").addEventListener("submit", e => {
+  e.preventDefault();
+  const a = document.getElementById("arrive").value, b = document.getElementById("depart").value;
+  const msg = document.getElementById("result"), res = document.getElementById("results");
+  if (!a || !b || b <= a) { msg.textContent = T[lang].needDates; msg.hidden = false; res.hidden = true; return; }
+  msg.hidden = true; picks = {}; res.hidden = false;
+  renderResults();
+});
+document.getElementById("guests").addEventListener("change", () => { if (!document.getElementById("results").hidden) updateStatus(); });
+document.getElementById("cont").addEventListener("click", () => { document.getElementById("final").hidden = false; });
+
+document.getElementById("reviewsLink").href = MAPS_URL;
+document.getElementById("mapBtn").addEventListener("click", () => {
+  if (!MAPS_EMBED_KEY) { window.open(MAPS_URL, "_blank", "noopener"); return; }
+  const box = document.getElementById("mapBox");
+  box.innerHTML = "";
+  const f = document.createElement("iframe");
+  f.src = `https://www.google.com/maps/embed/v1/place?key=${MAPS_EMBED_KEY}&q=place_id:${PLACE_ID}&language=${lang}`;
+  f.loading = "lazy"; f.referrerPolicy = "no-referrer-when-downgrade";
+  f.title = "Google Maps: Aurora Rooms B&B Pula";
+  box.appendChild(f);
+});
+
+// Opens in Croatian; a language the visitor picked before is remembered.
+let saved = DEFAULT_LANG;
+try { saved = localStorage.getItem("aurora-lang") || DEFAULT_LANG; } catch (e) {}
+applyLang(T[saved] ? saved : DEFAULT_LANG);
+</script>
+</body>
+</html>
