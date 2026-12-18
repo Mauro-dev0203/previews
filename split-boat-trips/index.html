@@ -1,0 +1,583 @@
+<!DOCTYPE html>
+<html lang="hr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Split Boat Trips, Split (design concept)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=DM+Sans:wght@400;600;700&family=IBM+Plex+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+  :root { --bg:#FFF6EC; --ink:#10363F; --soft:#4E6A70; --line:#EBDCC8; --dark:#0E2E36; --accent:#F07A2A; --accent-ink:#C95E14; --on-accent:#fff; --band:#10363F; --band-ink:#fff; --pick:#FFEBDB; --r:8px; --display:'Space Grotesk',sans-serif; --body:'DM Sans',sans-serif; --dw:700; }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+  body { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--body); font-size: 1.05rem; line-height: 1.6; }
+  a { color: inherit; }
+  :focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+  .wrap { width: min(1120px, 100% - 2.5rem); margin-inline: auto; }
+  h1, h2, h3 { font-family: var(--display); font-weight: var(--dw, 700); margin: 0; line-height: 1.08; }
+  h1 { font-size: clamp(2.3rem, 4.6vw, 3.8rem); text-wrap: balance; }
+  h2 { font-size: clamp(1.9rem, 3.3vw, 2.7rem); text-wrap: balance; }
+
+  .concept { background: var(--dark); color: #EEF1F4; font-size: .86rem; }
+  .concept .wrap { display: flex; gap: 1rem; align-items: center; justify-content: space-between; padding-block: .5rem; flex-wrap: wrap; }
+  .langs { display: flex; gap: .3rem; }
+  .langs button { display: inline-flex; align-items: center; gap: .4rem; font: inherit; font-weight: 700; color: inherit; background: transparent; border: 1px solid transparent; border-radius: 4px; padding: .25rem .6rem; cursor: pointer; }
+  .langs button svg { width: 22px; height: 15px; border-radius: 2px; box-shadow: 0 0 0 1px rgba(255,255,255,.35); flex: none; }
+  .langs button[aria-pressed="true"] { border-color: #EEF1F4; background: rgba(255,255,255,.1); }
+
+  header.top .wrap { display: flex; align-items: center; justify-content: space-between; gap: 1.5rem; padding-block: 1.1rem; flex-wrap: wrap; }
+  .mark { text-decoration: none; display: grid; line-height: 1; }
+  .mark strong { font-family: var(--display); font-weight: var(--dw, 700); font-size: 1.8rem; }
+  .mark small { font-size: .8rem; font-weight: 700; color: var(--accent); margin-top: .3rem; letter-spacing: .03em; }
+  nav.main { display: flex; gap: 1.4rem; align-items: center; flex-wrap: wrap; font-weight: 600; }
+  nav.main a { text-decoration: none; }
+  nav.main a:hover { text-decoration: underline; text-underline-offset: .25em; }
+  nav.main a.book { background: var(--accent); color: var(--on-accent); padding: .45rem 1.1rem; border-radius: var(--r); }
+
+  .hero .wrap { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); gap: 3rem; align-items: center; padding-block: 2rem 4rem; }
+  .lede { margin: 1.2rem 0 0; color: var(--soft); font-size: 1.14rem; max-width: 32rem; }
+  .hero figure { margin: 0; }
+  .hero-art { display: block; width: 100%; height: auto; }
+  .hero figcaption { font-size: .88rem; color: var(--soft); margin-top: .6rem; text-align: center; }
+
+  .booking-band { background: var(--band); color: var(--band-ink); padding-block: 1.6rem; }
+  form.booking { display: grid; grid-template-columns: 1.2fr .8fr auto; gap: .8rem 1rem; align-items: end; max-width: 760px; }
+  form.booking label { display: grid; gap: .3rem; font-size: .88rem; font-weight: 700; }
+  form.booking input, form.booking select { font: inherit; font-weight: 400; color: var(--ink); background: #fff; border: 0; border-radius: var(--r); padding: 0 .6rem; height: 44px; width: 100%; min-width: 0; }
+  form.booking .search { font: inherit; font-weight: 700; color: var(--on-accent); background: var(--accent); border: 0; border-radius: var(--r); padding: 0 1.4rem; height: 44px; cursor: pointer; white-space: nowrap; }
+  .form-note { grid-column: 1 / -1; margin: 0; font-size: .9rem; opacity: .8; }
+  .form-result { margin: 1rem 0 0; padding: .75rem .9rem; border-left: 3px solid var(--accent); background: #fff; color: var(--ink); font-size: .98rem; max-width: 760px; }
+  .results { margin-top: 1.2rem; background: #fff; color: var(--ink); border-radius: var(--r); padding: 1.2rem 1.3rem 1.3rem; line-height: 1.5; max-width: 760px; }
+  .res-head { margin: 0; font-family: var(--display); font-weight: var(--dw, 700); font-size: 1.35rem; }
+  .res-note { margin: .3rem 0 0; font-size: .9rem; color: var(--soft); }
+  .tour-list { list-style: none; padding: 0; margin: 1rem 0 0; }
+  .tour-row { border-top: 1px solid var(--line); }
+  .tour-row label { display: grid; grid-template-columns: 1fr auto; gap: .15rem 1rem; padding: .85rem .6rem .85rem 2.4rem; cursor: pointer; position: relative; }
+  .tour-row input { position: absolute; opacity: 0; }
+  .tour-row label::before { content: ""; position: absolute; left: .6rem; top: 1.05rem; width: 18px; height: 18px; border-radius: 50%; border: 2px solid var(--accent); }
+  .tour-row input:checked + label { background: var(--pick); }
+  .tour-row input:checked + label::before { background: var(--accent); box-shadow: inset 0 0 0 3px #fff; }
+  .tour-row input:focus-visible + label { outline: 3px solid var(--accent); outline-offset: -3px; }
+  .tour-row strong { grid-column: 1; }
+  .tour-row .meta { grid-column: 1; font-size: .92rem; color: var(--soft); }
+  .tour-row .note { grid-column: 2; grid-row: 1 / span 2; align-self: center; font-size: .9rem; color: var(--soft); text-align: right; }
+  .tour-row.off label { cursor: not-allowed; color: #9AA0A8; }
+  .tour-row.off label::before { border-color: #C4C8CE; }
+  .res-sum { display: flex; flex-wrap: wrap; gap: .8rem 1.2rem; align-items: center; justify-content: space-between; border-top: 2px solid var(--ink); padding-top: 1rem; margin-top: .2rem; }
+  .status { font-weight: 700; }
+  .status.warn { color: var(--soft); }
+  #cont { font: inherit; font-weight: 700; color: var(--on-accent); background: var(--accent); border: 0; border-radius: var(--r); padding: .7rem 1.3rem; cursor: pointer; }
+  #cont:disabled { opacity: .4; cursor: not-allowed; }
+
+  .facts { background: #fff; border-bottom: 1px solid var(--line); }
+  .facts ul { list-style: none; margin: 0 auto; padding: 0; display: grid; grid-template-columns: repeat(4, 1fr); }
+  .facts li { padding: 1.15rem 1.15rem 1.15rem 0; font-weight: 700; }
+  .facts li + li { padding-left: 1.15rem; border-left: 1px solid var(--line); }
+  .facts a { text-underline-offset: .25em; }
+
+  section.block { padding-block: 5rem; }
+  .intro { color: var(--soft); max-width: 40rem; margin: 1rem 0 0; font-size: 1.08rem; }
+  .cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 1.4rem; margin-top: 2.4rem; }
+  .card { background: #fff; border: 1px solid var(--line); border-radius: var(--r); padding: 1.3rem 1.3rem 1.4rem; border-top: 4px solid var(--accent); }
+  .card h3 { font-size: 1.35rem; }
+  .card .spec { margin: .4rem 0 0; font-weight: 700; color: var(--accent-ink); font-size: .95rem; }
+  .card p { margin: .5rem 0 0; color: var(--soft); }
+  .photo { display: grid; place-items: center; text-align: center; padding: 1rem; height: 8.5rem; margin-top: 1rem; color: var(--soft); font-size: .88rem; background: var(--bg); border: 1px dashed var(--line); border-radius: var(--r); }
+  .todo { display: inline-block; margin-top: 1.4rem; border: 1.5px dashed var(--accent); color: var(--soft); padding: .45rem .75rem; border-radius: var(--r); font-size: .95rem; }
+  
+
+  .direct { background: var(--dark); color: #D8DDE3; }
+  .direct h2 { color: #fff; }
+  .direct ul { list-style: none; padding: 0; margin: 2rem 0 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 2rem; }
+  .direct li { border-top: 3px solid var(--accent); padding-top: 1rem; font-size: 1.06rem; max-width: 22rem; }
+  .direct li.todo-item { border-top-style: dashed; color: #A6ADB6; }
+
+  .find .wrap { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 3.5rem; }
+  .addr { font-size: 1.12rem; margin: 1.2rem 0; }
+  .btn-line { display: inline-block; font: inherit; font-weight: 700; color: var(--accent-ink); text-decoration: none; background: transparent; border: 1.5px solid var(--accent-ink); border-radius: var(--r); padding: .5rem 1.1rem; margin: .3rem .5rem .3rem 0; cursor: pointer; }
+  .btn-line:hover { background: var(--accent-ink); color: #fff; }
+  .map-note { font-size: .86rem; color: var(--soft); margin: .4rem 0 0; max-width: 30rem; }
+  #mapBox iframe { width: 100%; height: 320px; border: 1px solid var(--line); border-radius: var(--r); margin-top: 1rem; display: block; }
+  .know { list-style: none; padding: 0; margin: 1.6rem 0 0; }
+  .know li { padding: .55rem 0; border-bottom: 1px solid var(--line); }
+
+  footer.site { background: var(--dark); color: #B9C0C9; font-size: .9rem; }
+  footer.site .wrap { padding-block: 2.2rem; display: flex; justify-content: space-between; gap: 1.5rem; flex-wrap: wrap; }
+  footer.site strong { font-family: var(--display); font-weight: var(--dw, 700); font-size: 1.4rem; color: #fff; }
+
+  .hero-wrap { background: linear-gradient(180deg, #FFF6EC 0%, #FFE2C6 100%); }
+  .pass { display: grid; grid-template-columns: 1fr 120px; background: #fff; border-radius: 14px; box-shadow: 0 18px 40px rgba(16,54,63,.18); transform: rotate(-2deg); overflow: hidden; }
+  .pass-main { padding: 1.6rem 1.6rem 1.4rem; }
+  .pass-stub { background: #F07A2A; color: #fff; display: grid; place-content: center; text-align: center; border-left: 3px dashed #FFF6EC; padding: 1rem; }
+  .pass-stub strong { font-family: 'Space Grotesk', sans-serif; font-size: 2.6rem; line-height: 1; }
+  .p-l { display: block; font-family: 'IBM Plex Mono', monospace; font-size: .74rem; letter-spacing: .08em; text-transform: uppercase; color: #7A8C90; margin: 0; }
+  .pass-stub .p-l { color: #FFE2C6; }
+  .route { display: flex; align-items: center; gap: .8rem; font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: clamp(1.6rem, 3vw, 2.3rem); color: #10363F; margin: .5rem 0 1.2rem; flex-wrap: wrap; }
+  .route svg { width: 52px; color: #F07A2A; flex: none; }
+  .p-grid { display: grid; grid-template-columns: repeat(3, auto); gap: 1rem; border-top: 1px dashed #D9C9B4; padding-top: 1rem; }
+  .p-grid strong { font-family: 'Space Grotesk', sans-serif; font-size: 1.25rem; }
+  @media (max-width: 620px) { .pass { grid-template-columns: 1fr; } .pass-stub { border-left: 0; border-top: 3px dashed #FFF6EC; } .p-grid { grid-template-columns: 1fr 1fr; } }
+
+  @media (max-width: 900px) {
+    .hero .wrap, .find .wrap { grid-template-columns: 1fr; }
+    .facts ul { grid-template-columns: 1fr 1fr; }
+    .facts li:nth-child(3) { border-left: 0; padding-left: 0; }
+    .facts li:nth-child(n+3) { border-top: 1px solid var(--line); }
+    .direct ul { grid-template-columns: 1fr; gap: 1.4rem; }
+  }
+  @media (max-width: 620px) {
+    form.booking { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+    form.booking .search { grid-column: 1 / -1; }
+    .tour-row label { grid-template-columns: 1fr; }
+    .tour-row .note { grid-column: 1; grid-row: auto; text-align: left; }
+    section.block { padding-block: 3.5rem; }
+    nav.main { gap: 1rem; }
+    .hero .wrap { padding-top: 1rem; gap: 2rem; }
+  }
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <!-- Flags -->
+    <symbol id="fl-hr" viewBox="0 0 30 20"><rect width="30" height="20" fill="#171796"/><rect width="30" height="13.33" fill="#fff"/><rect width="30" height="6.67" fill="#FF0000"/><g transform="translate(12 4.5)"><path d="M0 0 H6 V5 Q6 8.5 3 9.5 Q0 8.5 0 5 Z" fill="#fff" stroke="#FF0000" stroke-width=".4"/><g fill="#FF0000"><rect x="0" y="0" width="1.5" height="1.5"/><rect x="3" y="0" width="1.5" height="1.5"/><rect x="1.5" y="1.5" width="1.5" height="1.5"/><rect x="4.5" y="1.5" width="1.5" height="1.5"/><rect x="0" y="3" width="1.5" height="1.5"/><rect x="3" y="3" width="1.5" height="1.5"/><rect x="1.5" y="4.5" width="1.5" height="1.5"/><rect x="4.5" y="4.5" width="1.5" height="1.5"/><rect x="0" y="6" width="1.5" height="1.5"/><rect x="3" y="6" width="1.5" height="1.5"/><rect x="1.5" y="7.5" width="1.5" height="1.5"/></g></g></symbol>
+    <symbol id="fl-gb" viewBox="0 0 60 30"><clipPath id="gbc"><path d="M0 0 V30 H60 V0 Z"/></clipPath><clipPath id="gbt"><path d="M30 15 H60 V30 Z V30 H0 Z H0 V0 Z V0 H60 Z"/></clipPath><g clip-path="url(#gbc)"><path d="M0 0 V30 H60 V0 Z" fill="#012169"/><path d="M0 0 L60 30 M60 0 L0 30" stroke="#fff" stroke-width="6"/><path d="M0 0 L60 30 M60 0 L0 30" clip-path="url(#gbt)" stroke="#C8102E" stroke-width="4"/><path d="M30 0 V30 M0 15 H60" stroke="#fff" stroke-width="10"/><path d="M30 0 V30 M0 15 H60" stroke="#C8102E" stroke-width="6"/></g></symbol>
+    <symbol id="fl-de" viewBox="0 0 5 3"><rect width="5" height="3" fill="#FFCE00"/><rect width="5" height="2" fill="#DD0000"/><rect width="5" height="1" fill="#000"/></symbol>
+
+  </defs>
+</svg>
+
+<div class="concept" role="note">
+  <div class="wrap">
+    <span data-i18n="concept"></span>
+    <div class="langs" role="group" aria-label="Jezik / Language / Sprache">
+      <button type="button" data-lang="hr" aria-pressed="true"><svg aria-hidden="true"><use href="#fl-hr"/></svg>HR</button>
+      <button type="button" data-lang="en" aria-pressed="false"><svg aria-hidden="true" viewBox="0 0 60 30" preserveAspectRatio="none"><use href="#fl-gb"/></svg>EN</button>
+      <button type="button" data-lang="de" aria-pressed="false"><svg aria-hidden="true"><use href="#fl-de"/></svg>DE</button>
+    </div>
+  </div>
+</div>
+
+<div class="hero-wrap">
+<header class="top">
+  <div class="wrap">
+    <a class="mark" href="#top" id="top"><strong>Split Boat Trips</strong><small>RIVA, STAND 3</small></a>
+    <nav class="main" aria-label="Main">
+      <a href="#tours" data-i18n="navTours"></a>
+      <a href="#find" data-i18n="navWhere"></a>
+      <a href="#book" class="book" data-i18n="navBook"></a>
+    </nav>
+  </div>
+</header>
+
+<div class="hero">
+  <div class="wrap">
+    <div>
+      <h1 data-i18n="heroTitle"></h1>
+      <p class="lede" data-i18n="heroText"></p>
+    </div>
+    <figure>
+<div class="pass" role="img" aria-labelledby="heroCap">
+        <div class="pass-main">
+          <p class="p-l" data-i18n="bpTitle"></p>
+          <div class="route"><span>SPLIT</span><svg viewBox="0 0 60 20" aria-hidden="true"><path d="M2 10 H50 M42 3 L52 10 L42 17" fill="none" stroke="currentColor" stroke-width="2.5"/></svg><span data-i18n="bpTo"></span></div>
+          <div class="p-grid">
+            <div><span class="p-l" data-i18n="bpMeet"></span><strong data-i18n="bpStand"></strong></div>
+            <div><span class="p-l" data-i18n="bpDep"></span><strong>07:30</strong></div>
+            <div><span class="p-l" data-i18n="bpBack"></span><strong>18:00</strong></div>
+          </div>
+        </div>
+        <div class="pass-stub"><span class="p-l" data-i18n="bpSeat"></span><strong>№ 3</strong></div>
+        <span id="heroCap" hidden data-i18n="heroCap"></span>
+      </div>
+      <figcaption data-i18n="heroCap"></figcaption>
+    </figure>
+  </div>
+</div>
+</div>
+
+<div class="booking-band">
+  <div class="wrap">
+    <form class="booking" id="book" novalidate>
+      <label><span data-i18n="dayL"></span><input type="date" id="day"></label>
+      <label><span data-i18n="peopleL"></span><select id="people"></select></label>
+      <button type="submit" class="search" data-i18n="checkBtn"></button>
+      <p class="form-note" data-i18n="formNote"></p>
+    </form>
+    <p class="form-result" id="result" hidden aria-live="polite"></p>
+    <div class="results" id="results" hidden aria-live="polite">
+      <p class="res-head" id="resHead"></p>
+      <p class="res-note" data-i18n="resNote"></p>
+      <ul class="tour-list" id="tourList"></ul>
+      <div class="res-sum">
+        <span class="status" id="status"></span>
+        <button type="button" id="cont" data-i18n="contBtn" disabled></button>
+      </div>
+      <p class="form-result" id="final" hidden data-i18n="final"></p>
+    </div>
+  </div>
+</div>
+
+<main>
+  <div class="facts">
+    <ul class="wrap">
+      <li data-i18n="f1"></li><li data-i18n="f2"></li><li data-i18n="f3"></li>
+      <li><a id="reviewsLink" href="#" target="_blank" rel="noopener" data-i18n="f4"></a></li>
+    </ul>
+  </div>
+
+  <section class="block" id="tours">
+    <div class="wrap">
+      <h2 data-i18n="toursTitle"></h2>
+      <p class="intro" data-i18n="toursText"></p>
+      <div class="cards">
+        <article class="card"><h3 data-i18n="t1"></h3><p class="spec" data-i18n="t1s"></p><p data-i18n="t1d"></p><div class="photo" data-i18n="ph"></div></article>
+        <article class="card"><h3 data-i18n="t2"></h3><p class="spec" data-i18n="t2s"></p><p data-i18n="t2d"></p><div class="photo" data-i18n="ph"></div></article>
+        <article class="card"><h3 data-i18n="t3"></h3><p class="spec" data-i18n="t3s"></p><p data-i18n="t3d"></p><div class="photo" data-i18n="ph"></div></article>
+        <article class="card"><h3 data-i18n="t4"></h3><p class="spec" data-i18n="t4s"></p><p data-i18n="t4d"></p><div class="photo" data-i18n="ph"></div></article>
+      </div>
+      <span class="todo" data-i18n="toursTodo"></span>
+    </div>
+  </section>
+
+  <section class="block direct">
+    <div class="wrap">
+      <h2 data-i18n="directTitle"></h2>
+      <ul>
+        <li data-i18n="d1"></li>
+        <li data-i18n="d2"></li>
+        <li class="todo-item" data-i18n="d3"></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="block find" id="find">
+    <div class="wrap">
+      <div>
+        <h2 data-i18n="whereTitle"></h2>
+        <p class="addr">Riva, štand br. 3<br>21000 Split, Hrvatska</p>
+        <button type="button" class="btn-line" id="mapBtn" data-i18n="mapsBtn"></button>
+        <a class="btn-line" href="https://wa.me/385993500905" target="_blank" rel="noopener" data-i18n="waBtn"></a>
+        <p class="map-note" data-i18n="gNote"></p>
+        <div id="mapBox"></div>
+      </div>
+      <div>
+        <h2 data-i18n="knowTitle"></h2>
+        <ul class="know">
+          <li data-i18n="k1"></li><li data-i18n="k2"></li><li data-i18n="k3"></li><li data-i18n="k4"></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site">
+  <div class="wrap">
+    <div><strong>Split Boat Trips</strong><br>Riva, štand br. 3, 21000 Split<br>+385 99 350 0905, info@splitboattrips.com</div>
+    <div data-i18n="concept"></div>
+  </div>
+</footer>
+
+<script>
+const PLACE_ID = "ChIJU1DDNVFdNRMR8Z9Pz1-6SBM";
+const MAPS_URL = `https://www.google.com/maps/search/?api=1&query=Split+Boat+Trips&query_place_id=${PLACE_ID}`;
+// Free Maps Embed API key (restricted to the site's domain). Empty = the map button opens Google Maps instead.
+const MAPS_EMBED_KEY = "";
+// Concept previews open in the country's official language; the final site will open in English.
+const DEFAULT_LANG = "hr";
+// Largest group the booking form offers; bigger groups write on WhatsApp.
+const MAX_PEOPLE = 12;
+const COMMON = {
+  hr: {
+    navTours: "Izleti", navWhere: "Polazak", navBook: "Rezerviraj",
+    dayL: "Datum izleta", peopleL: "Osobe", checkBtn: "Provjeri slobodna mjesta",
+    formNote: `Rezervirajte izravno kod nas. Za grupe veće od ${MAX_PEOPLE} osoba pišite nam na WhatsApp.`,
+    needDay: "Odaberite datum izleta.",
+    resHead: (d, n) => `Izleti za ${d}, ${n} ${pl(n, "osoba", "osobe", "osoba")}`,
+    resNote: "Primjer: slobodna mjesta i kapaciteti ovdje su izmišljeni. Na pravoj stranici izleti, cijene i mjesta dolaze izravno iz sustava za rezervacije.",
+    group: "grupni izlet", private: "privatni brod",
+    seatsLeft: n => `slobodnih mjesta: ${n}`, upTo: n => `do ${n} ${pl(n, "osobe", "osobe", "osoba")}`,
+    soldOut: "Popunjeno za taj dan", notEnough: "Premalo slobodnih mjesta za vašu grupu", tooMany: "Za toliko osoba treba više brodova: pišite nam", price: "[cijena]",
+    chooseOne: "Odaberite izlet.", chosen: name => `Odabrano: ${name}`,
+    contBtn: "Nastavi na podatke gosta",
+    final: "Pregled koncepta: u ovom koraku gost upisuje svoje podatke i potvrđuje rezervaciju. Ništa nije poslano.",
+    peopleN: n => `${n} ${pl(n, "osoba", "osobe", "osoba")}`,
+    f4: "Recenzije gostiju na Googleu", toursTitle: "Izleti",
+    directTitle: "Zašto rezervirati izravno",
+    d1: "Odmah vidite slobodna mjesta za svoj dan i potvrdite izlet, bez posrednika.",
+    d3: "[Pogodnost za izravne rezervacije koju odabiru vlasnici, na primjer piće dobrodošlice]",
+    whereTitle: "Mjesto polaska", mapsBtn: "Prikaži kartu i Google recenzije", waBtn: "Pišite na WhatsApp",
+    gNote: "Karta se učitava s Googlea, koji pritom može postaviti kolačiće.", knowTitle: "Dobro je znati",
+    dateLocale: "hr-HR"
+  },
+  en: {
+    navTours: "Tours", navWhere: "Departure", navBook: "Book",
+    dayL: "Tour date", peopleL: "People", checkBtn: "Check free seats",
+    formNote: `Book directly with us. For groups of more than ${MAX_PEOPLE}, message us on WhatsApp.`,
+    needDay: "Please choose a date for your tour.",
+    resHead: (d, n) => `Tours on ${d}, ${n} ${n === 1 ? "person" : "people"}`,
+    resNote: "Example: free seats and capacities here are made up. On the live site, tours, prices and seats come straight from the booking system.",
+    group: "group tour", private: "private boat",
+    seatsLeft: n => `${n} ${n === 1 ? "seat" : "seats"} left`, upTo: n => `up to ${n} ${n === 1 ? "person" : "people"}`,
+    soldOut: "Fully booked that day", notEnough: "Not enough free seats for your group", tooMany: "That many people need more than one boat: message us", price: "[price]",
+    chooseOne: "Choose a tour.", chosen: name => `Chosen: ${name}`,
+    contBtn: "Continue to guest details",
+    final: "Concept preview: at this step the guest enters their details and confirms the booking. Nothing was sent.",
+    peopleN: n => `${n} ${n === 1 ? "person" : "people"}`,
+    f4: "Guest reviews on Google", toursTitle: "Tours",
+    directTitle: "Why book direct",
+    d1: "See free seats for your day straight away and confirm your tour, with no middleman.",
+    d3: "[Direct-booking perk chosen by the owners, for example a welcome drink]",
+    whereTitle: "Departure point", mapsBtn: "Show map and Google reviews", waBtn: "Message on WhatsApp",
+    gNote: "The map loads from Google, which may set cookies.", knowTitle: "Good to know",
+    dateLocale: "en-GB"
+  },
+  de: {
+    navTours: "Touren", navWhere: "Abfahrt", navBook: "Buchen",
+    dayL: "Datum der Tour", peopleL: "Personen", checkBtn: "Freie Plätze prüfen",
+    formNote: `Direkt bei uns buchen. Gruppen mit mehr als ${MAX_PEOPLE} Personen schreiben uns bitte auf WhatsApp.`,
+    needDay: "Bitte wählen Sie ein Datum für Ihre Tour.",
+    resHead: (d, n) => `Touren am ${d}, ${n} ${n === 1 ? "Person" : "Personen"}`,
+    resNote: "Beispiel: Freie Plätze und Kapazitäten sind hier erfunden. Auf der fertigen Website kommen Touren, Preise und Plätze direkt aus dem Buchungssystem.",
+    group: "Gruppentour", private: "Privatboot",
+    seatsLeft: n => `noch ${n} ${n === 1 ? "Platz" : "Plätze"} frei`, upTo: n => `bis ${n} ${n === 1 ? "Person" : "Personen"}`,
+    soldOut: "An diesem Tag ausgebucht", notEnough: "Zu wenige freie Plätze für Ihre Gruppe", tooMany: "So viele Personen brauchen mehr als ein Boot: schreiben Sie uns", price: "[Preis]",
+    chooseOne: "Wählen Sie eine Tour.", chosen: name => `Gewählt: ${name}`,
+    contBtn: "Weiter zu den Gästedaten",
+    final: "Konzeptvorschau: In diesem Schritt gibt der Gast seine Daten ein und bestätigt die Buchung. Es wurde nichts gesendet.",
+    peopleN: n => `${n} ${n === 1 ? "Person" : "Personen"}`,
+    f4: "Gästebewertungen auf Google", toursTitle: "Touren",
+    directTitle: "Warum direkt buchen",
+    d1: "Freie Plätze für Ihren Tag sofort sehen und die Tour bestätigen, ohne Vermittler.",
+    d3: "[Vorteil für Direktbucher, von den Eigentümern festgelegt, zum Beispiel ein Willkommensgetränk]",
+    whereTitle: "Abfahrtsort", mapsBtn: "Karte und Google-Bewertungen anzeigen", waBtn: "Auf WhatsApp schreiben",
+    gNote: "Die Karte wird von Google geladen, das dabei Cookies setzen kann.", knowTitle: "Gut zu wissen",
+    dateLocale: "de-DE"
+  }
+};
+
+const OWN = {
+ "hr": {
+  "heroTitle": "Ukrcaj na Rivi, štand broj 3",
+  "heroText": "Grupni i privatni izleti, jedrenje i vodeni taksi iz Splita, u malim grupama.",
+  "heroCap": "Karta za ukrcaj: Split – Modra špilja, štand br. 3, polazak u 7:30.",
+  "bpTitle": "Karta za ukrcaj",
+  "bpTo": "MODRA ŠPILJA",
+  "bpMeet": "Okupljanje",
+  "bpStand": "Riva, štand 3",
+  "bpDep": "Polazak",
+  "bpBack": "Povratak",
+  "bpSeat": "Štand",
+  "f1": "Samo male grupe",
+  "f2": "Moderni brodovi, iskusni skiperi",
+  "f3": "Grupni i privatni izleti",
+  "toursText": "Od cijelog dana na otocima do sat vremena ispod površine mora.",
+  "toursTodo": "[Cijene i što je uključeno: potvrđuju vlasnici]",
+  "resNote": "Primjer: slobodna mjesta ovdje su izmišljena. Na pravoj stranici ovaj korak radi vaš postojeći sustav za rezervacije, sa stvarnim cijenama i mjestima.",
+  "d2": "Pitanja prije rezervacije? Pišite nam na WhatsApp: +385 99 350 0905.",
+  "k1": "Okupljanje na Rivi, štand br. 3",
+  "k2": "Modra špilja: polazak u 7:30 u srpnju i kolovozu, u 7:45 u svibnju, lipnju, rujnu i listopadu; povratak oko 18:00",
+  "k3": "Plan izleta prilagođava se moru i vremenu",
+  "k4": "[Što ponijeti: potvrđuju vlasnici]",
+  "concept": "Dizajnerski koncept za Split Boat Trips. Autor koncepta: Mauro Nicolau Rossi, Rossi Tech. Ovo nije službena web stranica Split Boat Trips.",
+  "ph": "[Fotografija izleta]",
+  "t1": "Modra špilja i 5 otoka",
+  "t1s": "10 sati, grupni izlet",
+  "t1d": "Jedan od najpopularnijih cjelodnevnih izleta: Modra špilja na Biševu, uvale za kupanje i grad Hvar.",
+  "t2": "Zlatni rat i Hvar",
+  "t2s": "Cijeli dan",
+  "t2d": "Bol na Braču, Hvar, Pakleni otoci i Šolta.",
+  "t3": "Jedrenje",
+  "t3s": "Danju ili u zalazak sunca",
+  "t3d": "Mirniji dan pod jedrima ili večer uz zalazak sunca.",
+  "t4": "Polupodmornica i vodeni taksi",
+  "t4s": "I još",
+  "t4d": "Pogled ispod površine mora i brzi prijevoz do otoka."
+ },
+ "en": {
+  "heroTitle": "Board on the Riva, stand No. 3",
+  "heroText": "Group and private tours, sailing and water taxis from Split, in small groups.",
+  "heroCap": "A boarding pass: Split to the Blue Cave, stand No. 3, departing at 7:30.",
+  "bpTitle": "Boarding pass",
+  "bpTo": "BLUE CAVE",
+  "bpMeet": "Meet at",
+  "bpStand": "Riva, stand 3",
+  "bpDep": "Departure",
+  "bpBack": "Back",
+  "bpSeat": "Stand",
+  "f1": "Small groups only",
+  "f2": "Modern boats, experienced skippers",
+  "f3": "Group and private tours",
+  "toursText": "From a full day around the islands to an hour beneath the sea.",
+  "toursTodo": "[Prices and what's included: to be confirmed by the owners]",
+  "resNote": "Example: free seats here are made up. On the live site, this step runs on your existing booking system, with real prices and seats.",
+  "d2": "Questions before you book? Message us on WhatsApp: +385 99 350 0905.",
+  "k1": "Meeting point: the Riva, booking stand No. 3",
+  "k2": "Blue Cave: departure at 7:30 in July and August, 7:45 in May, June, September and October; back around 18:00",
+  "k3": "Routes adapt to the sea and the weather",
+  "k4": "[What to bring: to be confirmed by the owners]",
+  "concept": "Design concept for Split Boat Trips, prepared by Mauro Nicolau Rossi, Rossi Tech. This is not the official website of Split Boat Trips.",
+  "ph": "[Tour photo]",
+  "t1": "Blue Cave and 5 islands",
+  "t1s": "10 hours, group tour",
+  "t1d": "One of the most popular full-day tours: the Blue Cave on Biševo, swimming bays and Hvar town.",
+  "t2": "Golden Horn and Hvar",
+  "t2s": "Full day",
+  "t2d": "Bol on Brač, Hvar, the Pakleni Islands and Šolta.",
+  "t3": "Sailing",
+  "t3s": "By day or at sunset",
+  "t3d": "A calmer day under sail, or an evening at sunset.",
+  "t4": "Semi-submarine and water taxi",
+  "t4s": "And more",
+  "t4d": "A look beneath the surface, and a fast ride to the islands."
+ },
+ "de": {
+  "heroTitle": "Einsteigen an der Riva, Stand Nr. 3",
+  "heroText": "Gruppen- und Privattouren, Segeln und Wassertaxis ab Split, in kleinen Gruppen.",
+  "heroCap": "Eine Bordkarte: Split zur Blauen Grotte, Stand Nr. 3, Abfahrt um 7:30.",
+  "bpTitle": "Bordkarte",
+  "bpTo": "BLAUE GROTTE",
+  "bpMeet": "Treffpunkt",
+  "bpStand": "Riva, Stand 3",
+  "bpDep": "Abfahrt",
+  "bpBack": "Zurück",
+  "bpSeat": "Stand",
+  "f1": "Nur kleine Gruppen",
+  "f2": "Moderne Boote, erfahrene Skipper",
+  "f3": "Gruppen- und Privattouren",
+  "toursText": "Vom ganzen Tag zwischen den Inseln bis zu einer Stunde unter der Wasseroberfläche.",
+  "toursTodo": "[Preise und Leistungen: von den Eigentümern zu bestätigen]",
+  "resNote": "Beispiel: Die freien Plätze sind hier erfunden. Auf der fertigen Website läuft dieser Schritt über Ihr bestehendes Buchungssystem, mit echten Preisen und Plätzen.",
+  "d2": "Fragen vor der Buchung? Schreiben Sie uns auf WhatsApp: +385 99 350 0905.",
+  "k1": "Treffpunkt: Riva, Buchungsstand Nr. 3",
+  "k2": "Blaue Grotte: Abfahrt um 7:30 im Juli und August, um 7:45 im Mai, Juni, September und Oktober; zurück gegen 18:00",
+  "k3": "Die Route richtet sich nach Meer und Wetter",
+  "k4": "[Was mitzubringen ist: von den Eigentümern zu bestätigen]",
+  "concept": "Designkonzept für Split Boat Trips, erstellt von Mauro Nicolau Rossi, Rossi Tech. Dies ist nicht die offizielle Website von Split Boat Trips.",
+  "ph": "[Foto der Tour]",
+  "t1": "Blaue Grotte und 5 Inseln",
+  "t1s": "10 Stunden, Gruppentour",
+  "t1d": "Eine der beliebtesten Ganztagestouren: die Blaue Grotte auf Biševo, Badebuchten und die Stadt Hvar.",
+  "t2": "Goldenes Horn und Hvar",
+  "t2s": "Ganzer Tag",
+  "t2d": "Bol auf Brač, Hvar, die Pakleni-Inseln und Šolta.",
+  "t3": "Segeln",
+  "t3s": "Tagsüber oder bei Sonnenuntergang",
+  "t3d": "Ein ruhiger Tag unter Segeln oder ein Abend bei Sonnenuntergang.",
+  "t4": "Halb-U-Boot und Wassertaxi",
+  "t4s": "Und mehr",
+  "t4d": "Ein Blick unter die Wasseroberfläche und eine schnelle Fahrt zu den Inseln."
+ }
+};
+const T = { hr: Object.assign({}, COMMON.hr, OWN.hr), en: Object.assign({}, COMMON.en, OWN.en), de: Object.assign({}, COMMON.de, OWN.de) };
+// Example tours for the concept: names and kinds come from public listings; seats, capacities and prices are made up.
+const TOURS = [{"id": "cave", "kind": "group", "hours": 10, "seats": 7, "name": {"hr": "Modra špilja i 5 otoka", "en": "Blue Cave and 5 islands", "de": "Blaue Grotte und 5 Inseln"}}, {"id": "horn", "kind": "group", "hours": null, "seats": 3, "name": {"hr": "Zlatni rat i Hvar", "en": "Golden Horn and Hvar", "de": "Goldenes Horn und Hvar"}}, {"id": "lagoon", "kind": "group", "hours": null, "seats": 0, "name": {"hr": "Plava laguna, pola dana", "en": "Blue Lagoon, half day", "de": "Blaue Lagune, halber Tag"}}, {"id": "sunset", "kind": "group", "hours": null, "seats": 8, "name": {"hr": "Jedrenje u zalazak sunca", "en": "Sunset sailing", "de": "Segeln bei Sonnenuntergang"}}, {"id": "private", "kind": "private", "hours": null, "cap": 12, "name": {"hr": "Privatni izlet", "en": "Private tour", "de": "Private Tour"}}];
+let lang = DEFAULT_LANG;
+// Croatian plural: 1 / 2–4 / 5+ (with the 11–14 exception)
+function pl(n, one, few, many) {
+  const a = n % 10, b = n % 100;
+  if (a === 1 && b !== 11) return one;
+  if (a >= 2 && a <= 4 && (b < 12 || b > 14)) return few;
+  return many;
+}
+let pick = null;
+function fillPeople() {
+  const sel = document.getElementById("people");
+  const cur = Number(sel.value) || 2;
+  sel.innerHTML = "";
+  for (let n = 1; n <= MAX_PEOPLE; n++) {
+    const o = document.createElement("option");
+    o.value = n; o.textContent = T[lang].peopleN(n);
+    if (n === cur) o.selected = true;
+    sel.appendChild(o);
+  }
+}
+function fmt(iso) {
+  return new Date(iso + "T12:00:00").toLocaleDateString(T[lang].dateLocale, { weekday: "long", day: "numeric", month: "long" });
+}
+function renderResults() {
+  const L = T[lang];
+  const d = document.getElementById("day").value, n = Number(document.getElementById("people").value);
+  document.getElementById("resHead").textContent = L.resHead(fmt(d), n);
+  const list = document.getElementById("tourList");
+  list.innerHTML = "";
+  TOURS.forEach(t => {
+    const li = document.createElement("li");
+    const full = t.kind === "group" ? t.seats < n : n > t.cap;
+    const sold = t.kind === "group" && t.seats === 0;
+    li.className = "tour-row" + (sold || full ? " off" : "");
+    const id = "t-" + t.id;
+    const meta = sold ? L.soldOut
+      : t.kind === "group" ? `${L.group}${t.hours ? ", " + t.hours + " h" : ""}, ${L.seatsLeft(t.seats)}`
+      : `${L.private}${t.hours ? ", " + t.hours + " h" : ""}, ${L.upTo(t.cap)}`;
+    const note = sold ? "" : full ? (t.kind === "group" ? L.notEnough : L.tooMany) : L.price;
+    li.innerHTML = `<input type="radio" name="tour" id="${id}" value="${t.id}"><label for="${id}"><strong></strong><span class="meta"></span><span class="note"></span></label>`;
+    li.querySelector("strong").textContent = t.name[lang];
+    li.querySelector(".meta").textContent = meta;
+    li.querySelector(".note").textContent = note;
+    const r = li.querySelector("input");
+    r.disabled = sold || full;
+    r.checked = pick === t.id && !r.disabled;
+    r.addEventListener("change", () => { pick = t.id; updateStatus(); });
+    list.appendChild(li);
+  });
+  if (pick && !document.querySelector(`#t-${pick}:checked`)) pick = null;
+  updateStatus();
+}
+function updateStatus() {
+  const L = T[lang], st = document.getElementById("status");
+  const t = TOURS.find(x => x.id === pick);
+  st.textContent = t ? L.chosen(t.name[lang]) : L.chooseOne;
+  st.classList.toggle("warn", !t);
+  document.getElementById("cont").disabled = !t;
+  document.getElementById("final").hidden = true;
+}
+
+function applyLang(next) {
+  lang = next;
+  document.documentElement.lang = next;
+  document.querySelectorAll("[data-i18n]").forEach(el => {
+    const v = T[lang][el.dataset.i18n];
+    if (typeof v === "string") el.textContent = v;
+  });
+  fillPeople();
+  document.querySelectorAll(".langs button").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.lang === lang)));
+  document.getElementById("result").hidden = true;
+  if (!document.getElementById("results").hidden) renderResults();
+  try { localStorage.setItem("split-boat-trips-lang", lang); } catch (e) {}
+}
+document.querySelectorAll(".langs button").forEach(b => b.addEventListener("click", () => applyLang(b.dataset.lang)));
+const today = new Date().toISOString().slice(0, 10);
+document.getElementById("day").min = today;
+document.getElementById("book").addEventListener("submit", e => {
+  e.preventDefault();
+  const d = document.getElementById("day").value;
+  const msg = document.getElementById("result"), res = document.getElementById("results");
+  if (!d) { msg.textContent = T[lang].needDay; msg.hidden = false; res.hidden = true; return; }
+  msg.hidden = true; pick = null; res.hidden = false;
+  renderResults();
+});
+document.getElementById("people").addEventListener("change", () => { if (!document.getElementById("results").hidden) renderResults(); });
+document.getElementById("cont").addEventListener("click", () => { document.getElementById("final").hidden = false; });
+document.getElementById("reviewsLink").href = MAPS_URL;
+document.getElementById("mapBtn").addEventListener("click", () => {
+  if (!MAPS_EMBED_KEY) { window.open(MAPS_URL, "_blank", "noopener"); return; }
+  const box = document.getElementById("mapBox");
+  box.innerHTML = "";
+  const f = document.createElement("iframe");
+  f.src = `https://www.google.com/maps/embed/v1/place?key=${MAPS_EMBED_KEY}&q=place_id:${PLACE_ID}&language=${lang}`;
+  f.loading = "lazy"; f.referrerPolicy = "no-referrer-when-downgrade";
+  f.title = "Google Maps";
+  box.appendChild(f);
+});
+// Opens in Croatian; a language the visitor picked before is remembered.
+let saved = DEFAULT_LANG;
+try { saved = localStorage.getItem("split-boat-trips-lang") || DEFAULT_LANG; } catch (e) {}
+applyLang(T[saved] ? saved : DEFAULT_LANG);
+</script>
+</body>
+</html>
