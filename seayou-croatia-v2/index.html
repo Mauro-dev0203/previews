@@ -32,11 +32,19 @@
   .todo { color: #6A4E00; background: #FFF6D6; border: 1px dashed #C79A1B; border-radius: 5px; padding: 0 .35rem; font-size: .9em; }
 
   .concept { background: var(--ink); color: #DCE6F2; font-size: .84rem; }
-  .concept .wrap { display: flex; gap: .6rem 1rem; align-items: center; justify-content: space-between; padding-block: .45rem; flex-wrap: wrap; }
-  .langs { display: flex; gap: .3rem; }
-  .langs button { display: inline-flex; align-items: center; gap: .4rem; font: inherit; font-weight: 700; color: inherit; background: transparent; border: 1px solid transparent; border-radius: 6px; padding: .25rem .6rem; cursor: pointer; }
-  .langs button svg { width: 22px; height: 15px; border-radius: 2px; box-shadow: 0 0 0 1px rgba(255,255,255,.35); flex: none; }
-  .langs button[aria-pressed="true"] { border-color: #DCE6F2; background: rgba(255,255,255,.12); }
+  .concept .wrap { display: flex; gap: .6rem 1rem; align-items: center; justify-content: space-between; padding-block: .45rem; }
+  .langs { position: relative; }
+  .langs button { display: flex; align-items: center; gap: .55rem; font: inherit; font-weight: 700; border: 0; cursor: pointer; }
+  .langs svg { width: 24px; height: 16px; border-radius: 2px; box-shadow: 0 0 0 1px rgba(14,35,66,.2); flex: none; display: block; }
+  .langs .arrow { width: 12px; height: 8px; box-shadow: none; border-radius: 0; transition: transform .15s; }
+  .lang-now { color: inherit; background: rgba(255,255,255,.12); border-radius: 7px; padding: .4rem .7rem; min-height: 36px; }
+  .lang-now:hover { background: rgba(255,255,255,.2); }
+  .lang-now[aria-expanded="true"] .arrow { transform: rotate(180deg); }
+  .concept :focus-visible { outline-color: #F2C230; }
+  .lang-menu { position: absolute; right: 0; top: calc(100% + 6px); z-index: 20; min-width: 180px; background: #fff; color: var(--ink); border-radius: 10px; padding: .35rem; box-shadow: 0 14px 36px rgba(8,20,40,.28); font-size: .98rem; }
+  .lang-menu button { width: 100%; background: transparent; color: inherit; border-radius: 7px; padding: .55rem .7rem; font-weight: 500; text-align: left; }
+  .lang-menu button:hover, .lang-menu button:focus-visible { background: var(--pale); }
+  .lang-menu button[aria-current="true"] { background: var(--pale); font-weight: 800; }
 
   header.top .wrap { display: flex; align-items: center; justify-content: space-between; gap: 1rem 1.5rem; padding-block: .9rem; }
   .mark { text-decoration: none; display: flex; align-items: center; gap: .8rem; font-weight: 800; font-size: 1.6rem; letter-spacing: -.04em; line-height: 1; }
@@ -221,15 +229,26 @@
     <symbol id="fl-hr" viewBox="0 0 30 20"><rect width="30" height="20" fill="#171796"/><rect width="30" height="13.33" fill="#fff"/><rect width="30" height="6.67" fill="#FF0000"/><g transform="translate(12 4.5)"><path d="M0 0 H6 V5 Q6 8.5 3 9.5 Q0 8.5 0 5 Z" fill="#fff" stroke="#FF0000" stroke-width=".4"/><g fill="#FF0000"><rect x="0" y="0" width="1.5" height="1.5"/><rect x="3" y="0" width="1.5" height="1.5"/><rect x="1.5" y="1.5" width="1.5" height="1.5"/><rect x="4.5" y="1.5" width="1.5" height="1.5"/><rect x="0" y="3" width="1.5" height="1.5"/><rect x="3" y="3" width="1.5" height="1.5"/><rect x="1.5" y="4.5" width="1.5" height="1.5"/><rect x="4.5" y="4.5" width="1.5" height="1.5"/><rect x="0" y="6" width="1.5" height="1.5"/><rect x="3" y="6" width="1.5" height="1.5"/><rect x="1.5" y="7.5" width="1.5" height="1.5"/></g></g></symbol>
     <symbol id="fl-gb" viewBox="0 0 60 30"><clipPath id="gbc"><path d="M0 0 V30 H60 V0 Z"/></clipPath><clipPath id="gbt"><path d="M30 15 H60 V30 Z V30 H0 Z H0 V0 Z V0 H60 Z"/></clipPath><g clip-path="url(#gbc)"><path d="M0 0 V30 H60 V0 Z" fill="#012169"/><path d="M0 0 L60 30 M60 0 L0 30" stroke="#fff" stroke-width="6"/><path d="M0 0 L60 30 M60 0 L0 30" clip-path="url(#gbt)" stroke="#C8102E" stroke-width="4"/><path d="M30 0 V30 M0 15 H60" stroke="#fff" stroke-width="10"/><path d="M30 0 V30 M0 15 H60" stroke="#C8102E" stroke-width="6"/></g></symbol>
     <symbol id="fl-de" viewBox="0 0 5 3"><rect width="5" height="3" fill="#FFCE00"/><rect width="5" height="2" fill="#DD0000"/><rect width="5" height="1" fill="#000"/></symbol>
+    <symbol id="fl-pt" viewBox="0 0 30 20"><rect width="30" height="20" fill="#DA291C"/><rect width="12" height="20" fill="#046A38"/><circle cx="12" cy="10" r="4.6" fill="#FFE900"/><path d="M9.4 7.2h5.2v3.6a2.6 2.6 0 0 1-5.2 0z" fill="#DA291C"/><path d="M10.6 8.3h2.8v2.4a1.4 1.4 0 0 1-2.8 0z" fill="#fff"/></symbol>
+    <symbol id="fl-es" viewBox="0 0 30 20"><rect width="30" height="20" fill="#AA151B"/><rect y="5" width="30" height="10" fill="#F1BF00"/><path d="M7 7.6h4v3.2a2 2 0 0 1-4 0z" fill="#AA151B"/><rect x="7" y="6.3" width="4" height="1" fill="#AA151B"/></symbol>
+    <symbol id="fl-fr" viewBox="0 0 30 20"><rect width="30" height="20" fill="#fff"/><rect width="10" height="20" fill="#000091"/><rect x="20" width="10" height="20" fill="#E1000F"/></symbol>
+    <symbol id="fl-it" viewBox="0 0 30 20"><rect width="30" height="20" fill="#fff"/><rect width="10" height="20" fill="#008C45"/><rect x="20" width="10" height="20" fill="#CD212A"/></symbol>
 
 </defs></svg>
 
 <div class="concept" role="note"><div class="wrap">
   <span data-i18n="concept"></span>
-  <div class="langs" role="group" aria-label="Jezik / Language / Sprache">
-    <button type="button" data-lang="hr" aria-pressed="true"><svg aria-hidden="true"><use href="#fl-hr"/></svg>HR</button>
-    <button type="button" data-lang="en" aria-pressed="false"><svg aria-hidden="true" viewBox="0 0 60 30" preserveAspectRatio="none"><use href="#fl-gb"/></svg>EN</button>
-    <button type="button" data-lang="de" aria-pressed="false"><svg aria-hidden="true"><use href="#fl-de"/></svg>DE</button>
+  <div class="langs" id="langs">
+    <button type="button" class="lang-now" id="langNow" aria-expanded="false" aria-controls="langMenu" aria-label="Jezik / Language"><span id="langFlag"></span><span id="langCode"></span><svg class="arrow" viewBox="0 0 12 8" aria-hidden="true"><path d="M1.5 1.5 6 6l4.5-4.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+    <div class="lang-menu" id="langMenu" hidden>
+      <button type="button" data-lang="hr" lang="hr"><svg aria-hidden="true"><use href="#fl-hr"/></svg>Hrvatski</button>
+      <button type="button" data-lang="en" lang="en"><svg aria-hidden="true" viewBox="0 0 60 30" preserveAspectRatio="none"><use href="#fl-gb"/></svg>English</button>
+      <button type="button" data-lang="de" lang="de"><svg aria-hidden="true"><use href="#fl-de"/></svg>Deutsch</button>
+      <button type="button" data-lang="fr" lang="fr"><svg aria-hidden="true"><use href="#fl-fr"/></svg>Français</button>
+      <button type="button" data-lang="it" lang="it"><svg aria-hidden="true"><use href="#fl-it"/></svg>Italiano</button>
+      <button type="button" data-lang="es" lang="es"><svg aria-hidden="true"><use href="#fl-es"/></svg>Español</button>
+      <button type="button" data-lang="pt" lang="pt"><svg aria-hidden="true"><use href="#fl-pt"/></svg>Português</button>
+    </div>
   </div>
 </div></div>
 
@@ -447,7 +466,178 @@ const T = {
     peopleN: n => `${n} ${n === 1 ? "Person" : "Personen"}`, dateLocale: "de-DE"
   }
 };
-const L3 = (hr, en, de) => ({ hr, en, de });
+// Portuguese, Spanish, French and Italian
+const plural = (n, a, b) => `${n} ${n === 1 ? a : b}`;
+Object.assign(T, {
+  pt: {
+    concept: `Conceito de design para ${NAME}, criado por ${AUTHOR}. Este não é o site oficial da ${NAME}.`,
+    photoNote: "As fotos são ilustrativas (Unsplash). O site final usa as vossas próprias fotos.",
+    navTours: "Passeios", navPrivate: "Privado e táxi", navBoats: "Barcos", navWhere: "Partida", book: "Reservar",
+    heroTitle: "Vemo-nos no mar", heroText: "Uma equipa jovem e local leva-o de lancha à Gruta Azul, a Hvar, a Bol e à Lagoa Azul. Partidas de Split e de Brač.",
+    score: "4,9", ratingTxt: "1.060 avaliações no Google",
+    tourL: "Passeio", allTours: "Todos os passeios", fromL: "Partida de", dayL: "Data", peopleL: "Pessoas", checkBtn: "Ver lugares", needDay: "Escolha uma data para o passeio.",
+    froms: ["Split", "Milna (Brač)"],
+    fact1: "no Google, em 1.060 avaliações de clientes", fact2: "pessoas a bordo, no máximo", fact3: "pontos de partida: Split e Milna, em Brač", fact4: "antes da partida, ainda pode cancelar sem custos", fact4t: "[também nas reservas diretas: a confirmar pelos proprietários]",
+    toursTitle: "Quatro passeios, 12 pessoas no máximo", toursText: "Guia, água, equipamento de snorkel e coletes estão incluídos em todos os passeios. Traga só a toalha.",
+    pricePh: "[preço por pessoa]", pricePriv: "[preço por barco]", child: p => `crianças ${p} €`, perAdult: "adultos",
+    priceNote: "[Preços retirados da CheckYeti para 2027. O preço da reserva direta é definido pelos proprietários.]",
+    cmpTitle: "Compare os passeios", rows: ["Duração", "Partida", "Grupo", "Paragens", "Incluído", "Não incluído", "Preço"],
+    ownTitle: "Prefere escolher a rota?", ownText: "Fique com o barco inteiro para o seu grupo, ou só com o transporte até às ilhas.",
+    privT: "Passeio privado", privD: "Barco, skipper e a rota que quiser: Hvar, Vis, Brač ou baías escondidas. Partidas de Split, Trogir, Omiš, Brač e Hvar.", privB: "Reservar barco privado",
+    taxiT: "Táxi aquático", taxiD: "Do aeroporto de Split ou da cidade direto para Hvar, Brač e outras ilhas, sem esperar pelo ferry.", taxiB: "Pedir transporte no WhatsApp",
+    boatsTitle: "Qual é o barco certo para si?", boatsText: "Viaja com uma criança pequena, está grávida ou quer casa de banho a bordo? Escolha o barco com cabine.",
+    destTitle: "Para onde o levamos", momTitle: "Um dia no mar, em imagens",
+    mc1: "O primeiro mergulho", mc2: "Salta quem se atreve", mc3: "Devagar, junto às falésias", mc4: "Máscara incluída", mc5: "De volta, rumo ao sol",
+    stepsTitle: "Do clique ao barco", s1: "Escolha o passeio", s1d: "E o ponto de partida: Split ou Milna.", s2: "Veja os lugares livres", s2d: "Para a sua data e o seu grupo.", s3: "Preencha os dados", s3d: "A confirmação chega por e-mail.", s4: "Venha até ao barco", s4d: "O guia espera por si no ponto de encontro.",
+    whereTitle: "Dois pontos de partida", whereText: "O transporte de Postira, Supetar e Sutivan até Milna é combinado depois da reserva.",
+    splitHint: "Junto à estátua em frente ao castelo veneziano (Mletački kaštel).", milnaHint: "No stand em frente ao CONTE Caffe & Pastry.", mapsBtn: "Abrir o mapa", waBtn: "Escreva-nos no WhatsApp", gNote: "O mapa abre no Google, que pode instalar cookies.",
+    k1: "Traga fato de banho, toalha, protetor solar, chapéu e calçado confortável.", k2: "O bilhete da Gruta Azul paga-se em dinheiro, no local.", k3: "Os passeios em grupo partem com um mínimo de 8 pessoas. Se não houver, oferecemos nova data ou reembolso.", k4: "A rota pode mudar com o tempo, e a Gruta Azul está por vezes fechada.",
+    resHead: (f, d, n) => `${f}, ${d}, ${plural(n, "pessoa", "pessoas")}`,
+    resNote: "Exemplo: os lugares livres aqui são inventados. No site final, vêm diretamente do sistema de reservas.",
+    seatsLeft: n => plural(n, "lugar livre", "lugares livres"), upTo: "o barco inteiro para o seu grupo", soldOut: "Esgotado nesse dia", notEnough: "Lugares insuficientes para o seu grupo",
+    chooseOne: "Escolha um passeio.", chosen: s => `Escolhido: ${s}`, contBtn: "Continuar para os dados", final: "Pré-visualização do conceito: nesta etapa, o cliente preenche os dados e confirma a reserva. Nada foi enviado.",
+    peopleN: n => plural(n, "pessoa", "pessoas"), dateLocale: "pt-PT"
+  },
+  es: {
+    concept: `Concepto de diseño para ${NAME}, creado por ${AUTHOR}. Este no es el sitio web oficial de ${NAME}.`,
+    photoNote: "Las fotos son ilustrativas (Unsplash). El sitio final usa vuestras propias fotos.",
+    navTours: "Excursiones", navPrivate: "Privado y taxi", navBoats: "Barcos", navWhere: "Salida", book: "Reservar",
+    heroTitle: "Nos vemos en el mar", heroText: "Un equipo joven y local te lleva en lancha a la Cueva Azul, Hvar, Bol y la Laguna Azul. Salidas desde Split y Brač.",
+    score: "4,9", ratingTxt: "1.060 reseñas en Google",
+    tourL: "Excursión", allTours: "Todas las excursiones", fromL: "Salida desde", dayL: "Fecha", peopleL: "Personas", checkBtn: "Ver plazas", needDay: "Elige una fecha para la excursión.",
+    froms: ["Split", "Milna (Brač)"],
+    fact1: "en Google, con 1.060 reseñas de clientes", fact2: "personas a bordo como máximo", fact3: "puntos de salida: Split y Milna, en Brač", fact4: "antes de la salida aún puedes cancelar gratis", fact4t: "[también en reservas directas: por confirmar por los propietarios]",
+    toursTitle: "Cuatro excursiones, 12 personas como máximo", toursText: "Guía, agua, equipo de snorkel y chalecos están incluidos en todas las excursiones. Tú trae la toalla.",
+    pricePh: "[precio por persona]", pricePriv: "[precio por barco]", child: p => `niños ${p} €`, perAdult: "adultos",
+    priceNote: "[Precios tomados de CheckYeti para 2027. Los propietarios fijan el precio de la reserva directa.]",
+    cmpTitle: "Compara las excursiones", rows: ["Duración", "Salida", "Grupo", "Paradas", "Incluido", "No incluido", "Precio"],
+    ownTitle: "¿Prefieres elegir la ruta?", ownText: "Reserva el barco entero para tu grupo o solo el traslado a las islas.",
+    privT: "Excursión privada", privD: "Barco, patrón y la ruta que quieras: Hvar, Vis, Brač o calas escondidas. Salidas desde Split, Trogir, Omiš, Brač y Hvar.", privB: "Reservar barco privado",
+    taxiT: "Taxi acuático", taxiD: "Desde el aeropuerto de Split o la ciudad directo a Hvar, Brač y otras islas, sin esperar al ferry.", taxiB: "Pedir traslado por WhatsApp",
+    boatsTitle: "¿Qué barco te conviene?", boatsText: "¿Viajas con un niño pequeño, estás embarazada o quieres baño a bordo? Elige el barco con cabina.",
+    destTitle: "Adónde te llevamos", momTitle: "Un día en el mar, en imágenes",
+    mc1: "El primer baño del día", mc2: "Salta quien se atreve", mc3: "Despacio, junto a la roca", mc4: "Máscara incluida", mc5: "De vuelta hacia el sol",
+    stepsTitle: "Del clic al barco", s1: "Elige la excursión", s1d: "Y el punto de salida: Split o Milna.", s2: "Mira las plazas libres", s2d: "Para tu fecha y tu grupo.", s3: "Rellena tus datos", s3d: "La confirmación llega por correo.", s4: "Ven al barco", s4d: "El guía te espera en el punto de encuentro.",
+    whereTitle: "Dos puntos de salida", whereText: "El traslado desde Postira, Supetar y Sutivan hasta Milna se acuerda después de reservar.",
+    splitHint: "Junto a la estatua frente al castillo veneciano (Mletački kaštel).", milnaHint: "En el puesto frente a CONTE Caffe & Pastry.", mapsBtn: "Abrir el mapa", waBtn: "Escríbenos por WhatsApp", gNote: "El mapa se abre en Google, que puede instalar cookies.",
+    k1: "Trae bañador, toalla, crema solar, sombrero y calzado cómodo.", k2: "La entrada a la Cueva Azul se paga en efectivo allí mismo.", k3: "Las excursiones en grupo salen con un mínimo de 8 personas. Si no se llega, ofrecemos otra fecha o el reembolso.", k4: "La ruta puede cambiar por el tiempo, y la Cueva Azul a veces está cerrada.",
+    resHead: (f, d, n) => `${f}, ${d}, ${plural(n, "persona", "personas")}`,
+    resNote: "Ejemplo: las plazas libres son inventadas. En el sitio final vienen directamente del sistema de reservas.",
+    seatsLeft: n => plural(n, "plaza libre", "plazas libres"), upTo: "el barco entero para tu grupo", soldOut: "Completo ese día", notEnough: "No hay plazas suficientes para tu grupo",
+    chooseOne: "Elige una excursión.", chosen: s => `Elegida: ${s}`, contBtn: "Continuar con los datos", final: "Vista previa del concepto: en este paso el cliente rellena sus datos y confirma la reserva. No se ha enviado nada.",
+    peopleN: n => plural(n, "persona", "personas"), dateLocale: "es-ES"
+  },
+  fr: {
+    concept: `Concept de design pour ${NAME}, réalisé par ${AUTHOR}. Ceci n'est pas le site officiel de ${NAME}.`,
+    photoNote: "Les photos sont des illustrations (Unsplash). Le site final utilise vos propres photos.",
+    navTours: "Excursions", navPrivate: "Privé et taxi", navBoats: "Bateaux", navWhere: "Départ", book: "Réserver",
+    heroTitle: "On se voit en mer", heroText: "Une jeune équipe locale vous emmène en vedette à la Grotte bleue, à Hvar, à Bol et au Lagon bleu. Départs de Split et de Brač.",
+    score: "4,9", ratingTxt: "1 060 avis sur Google",
+    tourL: "Excursion", allTours: "Toutes les excursions", fromL: "Départ de", dayL: "Date", peopleL: "Personnes", checkBtn: "Voir les places", needDay: "Choisissez une date pour l'excursion.",
+    froms: ["Split", "Milna (Brač)"],
+    fact1: "sur Google, d'après 1 060 avis de clients", fact2: "personnes à bord au maximum", fact3: "points de départ : Split et Milna, sur Brač", fact4: "avant le départ, vous pouvez encore annuler gratuitement", fact4t: "[aussi en réservation directe : à confirmer par les propriétaires]",
+    toursTitle: "Quatre excursions, 12 personnes maximum", toursText: "Guide, eau, matériel de snorkeling et gilets sont compris dans chaque excursion. Vous apportez la serviette.",
+    pricePh: "[prix par personne]", pricePriv: "[prix par bateau]", child: p => `enfants ${p} €`, perAdult: "adultes",
+    priceNote: "[Prix relevés sur CheckYeti pour 2027. Les propriétaires fixent le prix en réservation directe.]",
+    cmpTitle: "Comparez les excursions", rows: ["Durée", "Départ", "Groupe", "Étapes", "Compris", "Non compris", "Prix"],
+    ownTitle: "Envie de choisir votre route ?", ownText: "Prenez le bateau entier pour votre groupe, ou seulement la traversée vers les îles.",
+    privT: "Excursion privée", privD: "Le bateau, le skipper et la route de votre choix : Hvar, Vis, Brač ou des criques cachées. Départs de Split, Trogir, Omiš, Brač et Hvar.", privB: "Réserver un bateau privé",
+    taxiT: "Bateau-taxi", taxiD: "De l'aéroport de Split ou de la ville, directement vers Hvar, Brač et les autres îles, sans attendre le ferry.", taxiB: "Demander un trajet sur WhatsApp",
+    boatsTitle: "Quel bateau vous convient ?", boatsText: "Vous voyagez avec un jeune enfant, vous êtes enceinte ou vous voulez des toilettes à bord ? Choisissez le bateau à cabine.",
+    destTitle: "Où nous vous emmenons", momTitle: "Une journée en mer, en images",
+    mc1: "Le premier bain du jour", mc2: "Saute qui ose", mc3: "Doucement, le long des falaises", mc4: "Masque compris", mc5: "Retour face au soleil",
+    stepsTitle: "Du clic au bateau", s1: "Choisissez l'excursion", s1d: "Et le point de départ : Split ou Milna.", s2: "Voyez les places libres", s2d: "Pour votre date et votre groupe.", s3: "Indiquez vos coordonnées", s3d: "La confirmation arrive par e-mail.", s4: "Venez au bateau", s4d: "Votre guide vous attend au point de rendez-vous.",
+    whereTitle: "Deux points de départ", whereText: "Le transfert de Postira, Supetar et Sutivan à Milna se convient après la réservation.",
+    splitHint: "Près de la statue, en face du château vénitien (Mletački kaštel).", milnaHint: "Au stand en face de CONTE Caffe & Pastry.", mapsBtn: "Ouvrir la carte", waBtn: "Écrivez-nous sur WhatsApp", gNote: "La carte s'ouvre sur Google, qui peut déposer des cookies.",
+    k1: "Apportez maillot de bain, serviette, crème solaire, chapeau et chaussures confortables.", k2: "Le billet de la Grotte bleue se paie en espèces sur place.", k3: "Les excursions en groupe partent à partir de 8 personnes. Sinon, nous proposons une autre date ou un remboursement.", k4: "La route peut changer selon la météo, et la Grotte bleue est parfois fermée.",
+    resHead: (f, d, n) => `${f}, ${d}, ${plural(n, "personne", "personnes")}`,
+    resNote: "Exemple : les places libres sont ici inventées. Sur le site final, elles viennent directement du système de réservation.",
+    seatsLeft: n => plural(n, "place libre", "places libres"), upTo: "le bateau entier pour votre groupe", soldOut: "Complet ce jour-là", notEnough: "Pas assez de places pour votre groupe",
+    chooseOne: "Choisissez une excursion.", chosen: s => `Votre choix : ${s}`, contBtn: "Continuer vers vos coordonnées", final: "Aperçu du concept : à cette étape, le client indique ses coordonnées et confirme la réservation. Rien n'a été envoyé.",
+    peopleN: n => plural(n, "personne", "personnes"), dateLocale: "fr-FR"
+  },
+  it: {
+    concept: `Concept di design per ${NAME}, realizzato da ${AUTHOR}. Questo non è il sito ufficiale di ${NAME}.`,
+    photoNote: "Le foto sono illustrative (Unsplash). Il sito finale usa le vostre foto.",
+    navTours: "Escursioni", navPrivate: "Privato e taxi", navBoats: "Barche", navWhere: "Partenza", book: "Prenota",
+    heroTitle: "Ci vediamo in mare", heroText: "Un giovane team locale vi porta in motoscafo alla Grotta Azzurra, a Hvar, a Bol e alla Laguna Blu. Partenze da Spalato e da Brač.",
+    score: "4,9", ratingTxt: "1.060 recensioni su Google",
+    tourL: "Escursione", allTours: "Tutte le escursioni", fromL: "Partenza da", dayL: "Data", peopleL: "Persone", checkBtn: "Vedi i posti", needDay: "Scegliete una data per l'escursione.",
+    froms: ["Spalato (Split)", "Milna (Brač)"],
+    fact1: "su Google, da 1.060 recensioni degli ospiti", fact2: "persone a bordo al massimo", fact3: "punti di partenza: Spalato e Milna, a Brač", fact4: "prima della partenza potete ancora annullare gratis", fact4t: "[anche per le prenotazioni dirette: da confermare dai proprietari]",
+    toursTitle: "Quattro escursioni, massimo 12 persone", toursText: "Guida, acqua, attrezzatura da snorkeling e giubbotti sono inclusi in ogni escursione. Voi portate l'asciugamano.",
+    pricePh: "[prezzo a persona]", pricePriv: "[prezzo a barca]", child: p => `bambini ${p} €`, perAdult: "adulti",
+    priceNote: "[Prezzi ripresi da CheckYeti per il 2027. Il prezzo della prenotazione diretta lo decidono i proprietari.]",
+    cmpTitle: "Confrontate le escursioni", rows: ["Durata", "Partenza", "Gruppo", "Tappe", "Incluso", "Non incluso", "Prezzo"],
+    ownTitle: "Preferite scegliere la rotta?", ownText: "Prendete tutta la barca per il vostro gruppo, o solo il passaggio verso le isole.",
+    privT: "Escursione privata", privD: "Barca, skipper e la rotta che volete: Hvar, Vis, Brač o baie nascoste. Partenze da Spalato, Trogir, Omiš, Brač e Hvar.", privB: "Prenota una barca privata",
+    taxiT: "Taxi acqueo", taxiD: "Dall'aeroporto di Spalato o dalla città direttamente a Hvar, Brač e altre isole, senza aspettare il traghetto.", taxiB: "Chiedi un passaggio su WhatsApp",
+    boatsTitle: "Quale barca fa per voi?", boatsText: "Viaggiate con un bambino piccolo, siete in gravidanza o volete il bagno a bordo? Scegliete la barca con cabina.",
+    destTitle: "Dove vi portiamo", momTitle: "Una giornata in mare, in immagini",
+    mc1: "Il primo bagno", mc2: "Si tuffa chi osa", mc3: "Piano, lungo le scogliere", mc4: "Maschera inclusa", mc5: "Ritorno verso il sole",
+    stepsTitle: "Dal clic alla barca", s1: "Scegliete l'escursione", s1d: "E il punto di partenza: Spalato o Milna.", s2: "Guardate i posti liberi", s2d: "Per la vostra data e il vostro gruppo.", s3: "Inserite i dati", s3d: "La conferma arriva via e-mail.", s4: "Venite alla barca", s4d: "La guida vi aspetta al punto d'incontro.",
+    whereTitle: "Due punti di partenza", whereText: "Il passaggio da Postira, Supetar e Sutivan a Milna si concorda dopo la prenotazione.",
+    splitHint: "Vicino alla statua di fronte al castello veneziano (Mletački kaštel).", milnaHint: "Allo stand di fronte a CONTE Caffe & Pastry.", mapsBtn: "Apri la mappa", waBtn: "Scriveteci su WhatsApp", gNote: "La mappa si apre su Google, che può installare cookie.",
+    k1: "Portate costume, asciugamano, crema solare, cappello e scarpe comode.", k2: "Il biglietto della Grotta Azzurra si paga in contanti sul posto.", k3: "Le escursioni di gruppo partono con almeno 8 persone. Altrimenti offriamo un'altra data o il rimborso.", k4: "La rotta può cambiare con il tempo, e la Grotta Azzurra a volte è chiusa.",
+    resHead: (f, d, n) => `${f}, ${d}, ${plural(n, "persona", "persone")}`,
+    resNote: "Esempio: i posti liberi qui sono inventati. Sul sito finale arrivano direttamente dal sistema di prenotazione.",
+    seatsLeft: n => plural(n, "posto libero", "posti liberi"), upTo: "tutta la barca per il vostro gruppo", soldOut: "Al completo quel giorno", notEnough: "Posti insufficienti per il vostro gruppo",
+    chooseOne: "Scegliete un'escursione.", chosen: s => `Scelta: ${s}`, contBtn: "Continua con i dati", final: "Anteprima del concept: in questo passaggio l'ospite inserisce i dati e conferma la prenotazione. Non è stato inviato nulla.",
+    peopleN: n => plural(n, "persona", "persone"), dateLocale: "it-IT"
+  }
+});
+// Tour, boat and place texts, keyed by the English version: [pt, es, fr, it]
+const X = {
+  "Guide, water, snorkelling gear, life vests, pickup to Milna": ["Guia, água, equipamento de snorkel, coletes, transporte até Milna", "Guía, agua, equipo de snorkel, chalecos, traslado a Milna", "Guide, eau, matériel de snorkeling, gilets, transfert à Milna", "Guida, acqua, attrezzatura da snorkeling, giubbotti, passaggio a Milna"],
+  "8 to 12 people": ["8 a 12 pessoas", "8 a 12 personas", "8 à 12 personnes", "da 8 a 12 persone"],
+  "[departure time]": ["[hora de partida]", "[hora de salida]", "[heure de départ]", "[orario di partenza]"],
+  "Full day": ["Dia inteiro", "Día completo", "Journée entière", "Giornata intera"],
+  "Blue Lagoon and Trogir": ["Lagoa Azul e Trogir", "Laguna Azul y Trogir", "Lagon bleu et Trogir", "Laguna Blu e Trogir"],
+  "Swimming and snorkelling in Krknjaši Bay, then free time in old Trogir.": ["Banhos e snorkel na baía de Krknjaši e, depois, tempo livre na Trogir antiga.", "Baño y snorkel en la bahía de Krknjaši y luego tiempo libre en la vieja Trogir.", "Baignade et snorkeling dans la baie de Krknjaši, puis temps libre dans le vieux Trogir.", "Bagno e snorkeling nella baia di Krknjaši, poi tempo libero nella vecchia Trogir."],
+  "5 hours": ["5 horas", "5 horas", "5 heures", "5 ore"], "10 hours": ["10 horas", "10 horas", "10 heures", "10 ore"],
+  "several departures, 7:50–14:30": ["várias partidas, 7:50–14:30", "varias salidas, 7:50–14:30", "plusieurs départs, 7:50–14:30", "più partenze, 7:50–14:30"],
+  "between 7:25 and 8:30": ["entre as 7:25 e as 8:30", "entre las 7:25 y las 8:30", "entre 7:25 et 8:30", "tra le 7:25 e le 8:30"],
+  "Blue Lagoon": ["Lagoa Azul", "Laguna Azul", "Lagon bleu", "Laguna Blu"], "Trogir": ["Trogir", "Trogir", "Trogir", "Trogir"],
+  "Lunch": ["Almoço", "Almuerzo", "Déjeuner", "Pranzo"],
+  "Blue Cave, Vis and Hvar": ["Gruta Azul, Vis e Hvar", "Cueva Azul, Vis y Hvar", "Grotte bleue, Vis et Hvar", "Grotta Azzurra, Vis e Hvar"],
+  "The longest day: blue light on Biševo, Stiniva Bay, a swim in the Blue Lagoon and lavender ice cream in Hvar.": ["O dia mais longo: a luz azul de Biševo, a baía de Stiniva, um mergulho na Lagoa Azul e gelado de lavanda em Hvar.", "El día más largo: la luz azul de Biševo, la cala Stiniva, un baño en la Laguna Azul y helado de lavanda en Hvar.", "La plus longue journée : la lumière bleue de Biševo, la crique de Stiniva, une baignade au Lagon bleu et une glace à la lavande à Hvar.", "La giornata più lunga: la luce blu di Biševo, la baia di Stiniva, un bagno nella Laguna Blu e il gelato alla lavanda a Hvar."],
+  "Blue Cave": ["Gruta Azul", "Cueva Azul", "Grotte bleue", "Grotta Azzurra"], "Komiža": ["Komiža", "Komiža", "Komiža", "Komiža"], "Stiniva": ["Stiniva", "Stiniva", "Stiniva", "Stiniva"],
+  "Pakleni Islands": ["Ilhas Pakleni", "Islas Pakleni", "Îles Pakleni", "Isole Pakleni"], "Hvar": ["Hvar", "Hvar", "Hvar", "Hvar"],
+  "Lunch, Blue Cave ticket": ["Almoço, bilhete da Gruta Azul", "Almuerzo, entrada a la Cueva Azul", "Déjeuner, billet de la Grotte bleue", "Pranzo, biglietto della Grotta Azzurra"],
+  "Golden Horn and Hvar": ["Zlatni Rat e Hvar", "Zlatni Rat y Hvar", "Zlatni Rat et Hvar", "Zlatni Rat e Hvar"],
+  "Golden Horn beach in Bol, Palmižana Bay on the Pakleni Islands and a walk around Hvar.": ["A praia de Zlatni Rat em Bol, a baía de Palmižana nas ilhas Pakleni e um passeio por Hvar.", "La playa Zlatni Rat en Bol, la bahía de Palmižana en las islas Pakleni y un paseo por Hvar.", "La plage Zlatni Rat à Bol, la baie de Palmižana aux îles Pakleni et une promenade dans Hvar.", "La spiaggia Zlatni Rat a Bol, la baia di Palmižana alle isole Pakleni e una passeggiata a Hvar."],
+  "Golden Horn": ["Zlatni Rat", "Zlatni Rat", "Zlatni Rat", "Zlatni Rat"], "Palmižana": ["Palmižana", "Palmižana", "Palmižana", "Palmižana"],
+  "Lunch, water sports": ["Almoço, desportos aquáticos", "Almuerzo, deportes acuáticos", "Déjeuner, sports nautiques", "Pranzo, sport acquatici"],
+  "Around Brač": ["À volta de Brač", "Alrededor de Brač", "Autour de Brač", "Intorno a Brač"],
+  "Military tunnels in the rock, Bol, quiet bays for swimming and the towns of Sumartin and Pučišća.": ["Túneis militares na rocha, Bol, baías calmas para nadar e as vilas de Sumartin e Pučišća.", "Túneles militares en la roca, Bol, calas tranquilas para nadar y los pueblos de Sumartin y Pučišća.", "Des tunnels militaires dans la roche, Bol, des criques calmes pour nager et les villages de Sumartin et Pučišća.", "Tunnel militari nella roccia, Bol, baie tranquille per nuotare e i paesi di Sumartin e Pučišća."],
+  "Military tunnels": ["Túneis militares", "Túneles militares", "Tunnels militaires", "Tunnel militari"], "Bol": ["Bol", "Bol", "Bol", "Bol"], "Sumartin": ["Sumartin", "Sumartin", "Sumartin", "Sumartin"], "Pučišća": ["Pučišća", "Pučišća", "Pučišća", "Pučišća"],
+  "Private tour": ["Passeio privado", "Excursión privada", "Excursion privée", "Escursione privata"], "[by arrangement]": ["[a combinar]", "[a convenir]", "[à convenir]", "[da concordare]"],
+  "Cabin boat": ["Barco com cabine", "Barco con cabina", "Bateau à cabine", "Barca con cabina"],
+  "For everyone, small children included": ["Para todos, até com crianças pequenas", "Para todos, también con niños pequeños", "Pour tous, même avec de jeunes enfants", "Per tutti, anche con bambini piccoli"],
+  "Toilet and WiFi on board": ["Casa de banho e WiFi a bordo", "Baño y wifi a bordo", "Toilettes et WiFi à bord", "Bagno e WiFi a bordo"],
+  "Hard top and shade": ["Teto rígido e sombra", "Techo rígido y sombra", "Toit rigide et ombre", "Tetto rigido e ombra"],
+  "Wheelchair and pram access on request": ["Acesso para cadeira de rodas e carrinho a pedido", "Acceso para silla de ruedas y carrito a petición", "Accès fauteuil roulant et poussette sur demande", "Accesso per sedia a rotelle e passeggino su richiesta"],
+  "Open speedboat": ["Lancha aberta", "Lancha abierta", "Vedette ouverte", "Motoscafo aperto"],
+  "For wind in your hair": ["Para quem gosta de vento no cabelo", "Para sentir el viento en el pelo", "Pour sentir le vent dans les cheveux", "Per chi ama il vento tra i capelli"],
+  "Children from 3 years": ["Crianças a partir dos 3 anos", "Niños a partir de 3 años", "Enfants à partir de 3 ans", "Bambini dai 3 anni"],
+  "Shade on board, no toilet": ["Sombra a bordo, sem casa de banho", "Sombra a bordo, sin baño", "Ombre à bord, pas de toilettes", "Ombra a bordo, senza bagno"],
+  "Not suitable during pregnancy": ["Não indicada para grávidas", "No apta para embarazadas", "Déconseillée aux femmes enceintes", "Non adatto in gravidanza"],
+  "Rental in Milna": ["Aluguer em Milna", "Alquiler en Milna", "Location à Milna", "Noleggio a Milna"],
+  "You drive, with a licence": ["Conduz você, com carta", "Conduces tú, con licencia", "Vous pilotez, avec permis", "Guidate voi, con patente"],
+  "Up to 6 people": ["Até 6 pessoas", "Hasta 6 personas", "Jusqu'à 6 personnes", "Fino a 6 persone"], "9 hours": ["9 horas", "9 horas", "9 heures", "9 ore"], "From €200": ["Desde 200 €", "Desde 200 €", "À partir de 200 €", "Da 200 €"],
+  "A narrow way in between the cliffs, Vis": ["Uma entrada estreita entre falésias, Vis", "Una entrada estrecha entre acantilados, Vis", "Une entrée étroite entre les falaises, Vis", "Un ingresso stretto tra le scogliere, Vis"],
+  "Hvar and the Pakleni Islands": ["Hvar e as ilhas Pakleni", "Hvar y las islas Pakleni", "Hvar et les îles Pakleni", "Hvar e le isole Pakleni"],
+  "The harbour and the bays across from it": ["O porto e as baías em frente", "El puerto y las calas de enfrente", "Le port et les criques en face", "Il porto e le baie di fronte"],
+  "A fishing town on Vis": ["Uma vila de pescadores em Vis", "Un pueblo pesquero en Vis", "Un village de pêcheurs sur Vis", "Un paese di pescatori a Vis"],
+  "Old town, UNESCO-listed": ["Centro histórico, UNESCO", "Casco antiguo, UNESCO", "Vieille ville, UNESCO", "Centro storico, UNESCO"],
+  "The beach in Bol, Brač": ["A praia de Bol, Brač", "La playa de Bol, Brač", "La plage de Bol, Brač", "La spiaggia di Bol, Brač"]
+};
+const L3 = (hr, en, de) => {
+  const o = { hr, en, de };
+  ["pt", "es", "fr", "it"].forEach((l, i) => { const f = s => (X[s] || (console.error("untranslated: " + s), [s, s, s, s]))[i]; o[l] = Array.isArray(en) ? en.map(f) : f(en); });
+  return o;
+};
+
 const INC = L3("Vodič, voda, oprema za ronjenje na dah, prsluci, prijevoz do Milne", "Guide, water, snorkelling gear, life vests, pickup to Milna", "Guide, Wasser, Schnorchelausrüstung, Schwimmwesten, Abholung nach Milna");
 const UP12 = L3("8 do 12 osoba", "8 to 12 people", "8 bis 12 Personen");
 const ASK = L3("[vrijeme polaska]", "[departure time]", "[Abfahrtszeit]");
@@ -527,12 +717,20 @@ function applyLang(next) {
   lang = next; document.documentElement.lang = next;
   document.querySelectorAll("[data-i18n]").forEach(el => { const v = T[lang][el.dataset.i18n]; if (typeof v === "string") el.textContent = v; });
   render();
-  document.querySelectorAll(".langs button").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.lang === lang)));
+  document.querySelectorAll("#langMenu button").forEach(b => {
+    b.setAttribute("aria-current", String(b.dataset.lang === lang));
+    if (b.dataset.lang === lang) $("langFlag").innerHTML = b.querySelector("svg").outerHTML;
+  });
+  $("langCode").textContent = lang.toUpperCase();
   $("barMsg").hidden = true;
   if (!$("results").hidden) results();
   try { localStorage.setItem("seayou-croatia-lang", lang); } catch (e) {}
 }
-document.querySelectorAll(".langs button").forEach(b => b.addEventListener("click", () => applyLang(b.dataset.lang)));
+function langMenu(open) { $("langMenu").hidden = !open; $("langNow").setAttribute("aria-expanded", String(open)); }
+$("langNow").addEventListener("click", () => langMenu($("langMenu").hidden));
+document.querySelectorAll("#langMenu button").forEach(b => b.addEventListener("click", () => { applyLang(b.dataset.lang); langMenu(false); $("langNow").focus(); }));
+document.addEventListener("click", e => { if (!$("langs").contains(e.target)) langMenu(false); });
+document.addEventListener("keydown", e => { if (e.key === "Escape" && !$("langMenu").hidden) { langMenu(false); $("langNow").focus(); } });
 document.querySelectorAll("[data-maps]").forEach(a => a.href = MAPS_URL);
 $("day").min = new Date().toISOString().slice(0, 10);
 $("bar").addEventListener("submit", e => {
