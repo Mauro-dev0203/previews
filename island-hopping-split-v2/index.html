@@ -113,6 +113,7 @@
   table.cmp th:first-child { position: sticky; left: 0; background: #fff; z-index: 1; box-shadow: 1px 0 0 var(--line); }
   table.cmp thead th:first-child { background: var(--glass); }
   table.cmp tr:last-child > * { border-bottom: 0; }
+  table.cmp td + td, table.cmp thead th + th + th { border-left: 1px solid var(--line); }
   .cmp ul { margin: 0; padding-left: 1.05rem; }
   .yes { color: #1E7B5A; } .no { color: #9A4B3A; }
 
