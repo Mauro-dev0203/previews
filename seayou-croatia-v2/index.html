@@ -51,7 +51,7 @@
   .hero > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 30%; z-index: -2; }
   .hero::before { content: ""; position: absolute; inset: 40% 0 0; z-index: -1; background: linear-gradient(0deg, rgba(190,238,234,.88), rgba(190,238,234,0)); }
   .hero .wrap { padding-block: 16rem 6.5rem; }
-  .hero h1 { font-size: clamp(3.3rem, 10.5vw, 9rem); line-height: .86; letter-spacing: -.055em; }
+  .hero h1 { font-size: clamp(3.3rem, 10.5vw, 9rem); line-height: .9; letter-spacing: -.042em; }
   .hero-row { display: flex; align-items: end; justify-content: space-between; gap: 1.2rem 3rem; margin-top: 1.5rem; flex-wrap: wrap; }
   .hero .lede { max-width: 35rem; font-size: 1.2rem; font-weight: 500; margin: 0; }
   .rating { font-weight: 700; text-underline-offset: .25em; white-space: nowrap; }
@@ -125,6 +125,7 @@
   .own-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1.6rem; margin-top: 2.6rem; }
   .own-card { position: relative; border-radius: 12px; overflow: hidden; min-height: 440px; display: flex; align-items: flex-end; isolation: isolate; }
   .own-card img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: -2; }
+  .own-card:first-child img { height: 150%; object-position: 40% 0; top: -22%; bottom: auto; }
   .own-card::before { content: ""; position: absolute; inset: 25% 0 0; z-index: -1; background: linear-gradient(0deg, rgba(8,20,40,.92) 25%, rgba(8,20,40,0)); }
   .own-card > div { padding: 1.6rem; }
   .own-card h3 { font-size: 2rem; }
@@ -151,6 +152,7 @@
   .collage { display: grid; grid-template-columns: 1.25fr 1fr 1fr; grid-template-rows: 250px 250px; gap: 1rem; margin-top: 2.6rem; }
   .collage figure { margin: 0; position: relative; overflow: hidden; border-radius: 12px; }
   .collage figure:first-child { grid-row: 1 / 3; }
+  .collage figure:first-child img { object-position: 50% 80%; }
   .collage img { width: 100%; height: 100%; object-fit: cover; }
   .collage figcaption { position: absolute; left: 0; bottom: 0; background: #fff; font-weight: 700; font-size: .95rem; padding: .35rem .8rem 0 0; border-radius: 0 10px 0 0; }
 
@@ -162,7 +164,7 @@
   .steps p { margin: .3rem 0 0; color: #DCE8F8; }
 
   .meet-grid { display: grid; grid-template-columns: 1.2fr 1fr 1fr; gap: 1.6rem; margin-top: 2.6rem; }
-  .meet-grid img { width: 100%; height: 100%; min-height: 260px; object-fit: cover; border-radius: 12px; }
+  .meet-grid img { width: 100%; height: 100%; min-height: 260px; object-fit: cover; object-position: 50% 85%; border-radius: 12px; }
   .stop { border: 2px solid var(--ink); border-radius: 12px; padding: 1.4rem; display: flex; flex-direction: column; align-items: flex-start; gap: .6rem; }
   .stop h3 { font-size: 2rem; }
   .stop p { margin: 0; color: var(--soft); }
@@ -344,7 +346,7 @@ const PHOTOS = {
   hvar: "photo-1686950094766-76c624a78c7a", brac: "photo-1626025373214-89771a4a75e8",
   private: "photo-1530478360694-903604e44961", taxi: "photo-1575224639551-12afa3e701d9",
   cabin: "photo-1760432787047-7787f5f2638e", open: "photo-1786282846810-7dba03c3814f", rent: "photo-1604729220139-314542b85436",
-  p1: "photo-1771928250500-6806752a0058", p2: "photo-1596182325210-a4f1c8943166", p3: "photo-1713987438281-726fa090094e", p4: "photo-1659545026325-c5a41a0b1590", p5: "photo-1626698408110-09e346cfde3e",
+  p1: "photo-1771928250500-6806752a0058", p2: "photo-1596182325210-a4f1c8943166", p3: "photo-1713987438281-726fa090094e", p4: "photo-1659545026325-c5a41a0b1590", p5: "photo-1537353825146-9f2f61475590",
   m1: "photo-1699981705087-a83775d64021", m2: "photo-1566357024162-6b73b8a8303f", m3: "photo-1784896905070-7795a8f6a7d0", m4: "photo-1763712571835-fc3ae24e8104", m5: "photo-1593351415075-3bac9f45c877",
   split: "photo-1673366058864-b20395f3bb12"
 };
@@ -477,7 +479,7 @@ const PLACES = [
   ["p2", L3("Hvar i Pakleni otoci", "Hvar and the Pakleni Islands", "Hvar und die Pakleni-Inseln"), L3("Luka i uvale preko puta", "The harbour and the bays across from it", "Der Hafen und die Buchten gegenüber")],
   ["p3", "Komiža", L3("Ribarsko mjesto na Visu", "A fishing town on Vis", "Fischerort auf Vis")],
   ["p4", "Trogir", L3("Stari grad, UNESCO", "Old town, UNESCO-listed", "Altstadt, UNESCO-Welterbe")],
-  ["p5", L3("Grad Hvar", "Hvar town", "Stadt Hvar"), L3("Riva navečer", "The waterfront in the evening", "Die Uferpromenade am Abend")]
+  ["p5", L3("Zlatni rat", "Golden Horn", "Goldenes Horn"), L3("Plaža u Bolu, Brač", "The beach in Bol, Brač", "Der Strand in Bol, Brač")]
 ];
 const tx = v => typeof v === "string" ? v : v[lang];
 function pl(n, one, few, many) { const a = n % 10, b = n % 100; if (a === 1 && b !== 11) return one; if (a >= 2 && a <= 4 && (b < 12 || b > 14)) return few; return many; }
