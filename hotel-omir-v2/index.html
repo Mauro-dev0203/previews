@@ -417,7 +417,7 @@ document.querySelectorAll(".pause").forEach(b => b.addEventListener("click", () 
 addEventListener("load", () => slides.forEach(s => { if (!s.src) setPhoto(s); }));
 setInterval(() => { if (!playing || document.hidden) return; const n = (cur + 1) % slides.length; if (!slides[n].complete || !slides[n].naturalWidth) return; slides[cur].classList.remove("on"); slides[n].classList.add("on"); cur = n; }, 6000);
 // Room photos: one card after the other, so they never all change at once
-let beat = 0;
+let beat = -1;
 setInterval(() => { if (!playing || document.hidden) return; const seen = [...document.querySelectorAll(".fade")].filter(f => { const b = f.getBoundingClientRect(); return b.bottom > 80 && b.top < innerHeight - 80 && b.right > 80 && b.left < innerWidth - 80; }); if (!seen.length) return;
   beat++; const gap = Math.max(3, seen.length); if (beat % gap >= seen.length) return; const f = seen[beat % gap], im = [...f.querySelectorAll("img")], order = [0, 1, 0, 2]; // bed, bathroom, bed, detail
   const at = +(f.dataset.at || 0); if (!f.dataset.at && beat % gap % 2 && seen.length > 1) { f.dataset.at = "0"; return; } // neighbours take turns, so beds are always in view
