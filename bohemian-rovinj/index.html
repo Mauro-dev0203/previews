@@ -185,6 +185,7 @@
   .mark { letter-spacing: 0; font-size: 2.2rem; padding: 0; } footer strong { letter-spacing: 0; }
   .btn, form.card, .pick, .results, .room img, .bf img, .cards img, .seal, .pause, .lang-now { border-radius: 14px; } .btn { border-radius: 999px; } .seal { border-radius: 50%; background: #F2D16B; color: #3B3A12; } .pause { border-radius: 50%; }
   form.card { border-radius: 24px; } .room figcaption { border-radius: 0 14px 0 14px; right: 0; top: 0; bottom: auto; }
+  @media (min-width: 681px) { .grid-rooms { grid-template-columns: 1fr 1fr; } }
   .morning { padding-bottom: 0; } .morning .wrap { display: grid; grid-template-columns: 1fr 1.2fr; gap: clamp(2rem, 6vw, 5rem); align-items: center; } .morning img { width: 100%; aspect-ratio: 1; object-fit: cover; border-radius: 50%; } .morning p { margin: 1.2rem 0 0; }
   .day ol { list-style: none; margin: 3rem 0 0; padding: 0; display: grid; grid-template-columns: repeat(4, 1fr); border-top: 3px solid var(--main); } .day li { padding: 1.4rem 1.4rem 0 0; position: relative; } .day li::before { content: ""; position: absolute; top: -10px; left: 0; width: 17px; height: 17px; border-radius: 50%; background: #F2D16B; border: 3px solid var(--main); } .day strong { display: block; font-family: var(--display); font-weight: 400; color: var(--main); font-size: 1.35rem; line-height: 1.25; margin-bottom: .4rem; }
   .lead { max-width: 38rem; margin: 1rem 0 0; }

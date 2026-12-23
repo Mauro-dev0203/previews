@@ -187,7 +187,7 @@
   .pick b { font-weight: 600; padding-top: .2em; }
   .seal { background: var(--brass); color: var(--dark); font-weight: 600; } .seal .todo { font-weight: 400; }
   .roof { padding: 0; margin-top: clamp(4rem, 8vw, 6.5rem); background: var(--main); color: #fff; } .roof .wrap { display: grid; grid-template-columns: 1fr 1.35fr; width: 100%; margin: 0; align-items: center; }
-  .roof .wrap > div { padding: 3rem clamp(1.25rem, 6vw, 5.5rem); } .roof h2 { color: #fff; } .roof img { width: 100%; height: clamp(320px, 38vw, 540px); object-fit: cover; } .roof p { margin: 1.1rem 0 0; }
+  .roof .wrap > div { padding: 3rem clamp(1.25rem, 6vw, 5.5rem); } .roof h2 { color: #fff; } .roof img { width: 100%; height: clamp(320px, 38vw, 540px); object-fit: cover; object-position: 50% 15%; } .roof p { margin: 1.1rem 0 0; }
   .rooms { background: #fff; } .types { background: var(--pale); }
   .ship { background: var(--main); color: #fff; } .ship h2 { color: #fff; } .ship svg { width: min(560px, 90%); height: auto; margin: 0 auto 2.2rem; display: block; color: var(--brass); }
   .near { background: #fff; }
@@ -244,8 +244,8 @@
 const SLUG = "baron-gautsch", NAME = "B&B Baron Gautsch", CAROUSEL = true, MAPS_URL = "https://www.google.com/maps/search/?api=1&query=B%26B+Baron+Gautsch+Rovinj&query_place_id=ChIJTSEFaJrAfEcRGyapcRgFs-8";
 const MAX_GUESTS = 16;
 const PHOTOS = { s1: "photo-1604696896158-33aa56a7d352", s2: "photo-1664373873284-319adfbd33f8", s3: "photo-1635144915529-9a10c5758293", roof: "photo-1771695985525-6eadf83afa39",
-  dblbal: "photo-1778731525592-ea6ecbe78b3d", twin: "photo-1680210851458-b7dc5685e06e", quad: "photo-1737517302831-e7b8a8eaa97c", dbl: "photo-1774428589966-b8399bbed8ff", single: "photo-1765423587693-afd93c579a2d", small: "photo-1631049421450-348ccd7f8949", dblter: "photo-1778731525592-ea6ecbe78b3d", tri: "photo-1737517302831-e7b8a8eaa97c", tribal: "photo-1737517302831-e7b8a8eaa97c",
-  bf: "photo-1775403834267-fe58bef7d35c", n1: "photo-1784908926825-2465669bfcba", n2: "photo-1784908926912-b35fdf4670ca", n3: "photo-1784563103220-b180a902e415" };
+  dblbal: "photo-1778731525592-ea6ecbe78b3d", twin: "photo-1680210851458-b7dc5685e06e", quad: "photo-1737517302831-e7b8a8eaa97c", dbl: "photo-1765423587693-afd93c579a2d", single: "photo-1774428589966-b8399bbed8ff", small: "photo-1631049421450-348ccd7f8949", dblter: "photo-1778731525592-ea6ecbe78b3d", tri: "photo-1737517302831-e7b8a8eaa97c", tribal: "photo-1737517302831-e7b8a8eaa97c",
+  bf: "photo-1433155805822-ffc337821a5b", n1: "photo-1784908926825-2465669bfcba", n2: "photo-1784908926912-b35fdf4670ca", n3: "photo-1784563103220-b180a902e415" };
 const ROOMS = [
   { id: "single", o: [0, 0], cap: 1, free: 1, tag: { hr: "1 osoba", en: "1 guest" }, name: { hr: "Jednokrevetna soba", en: "Single Room" }, d: { hr: "Za one koji putuju sami.", en: "For guests travelling alone." } },
   { id: "small", listOnly: 1, o: [0, 0], cap: 2, free: 1, name: { hr: "Mala dvokrevetna soba", en: "Small Double Room" } },

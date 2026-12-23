@@ -185,11 +185,12 @@
   h1, h2, h3 { font-weight: 700; line-height: 1.05; } h2 { font-size: clamp(2.2rem, 4.2vw, 3.3rem); } .hero h1 { font-size: clamp(2.9rem, 7vw, 5.6rem); }
   .mark { letter-spacing: 0; font-weight: 700; padding: 0; } footer strong { letter-spacing: 0; font-weight: 700; } .pick b { font-weight: 700; font-size: 3.2rem; } .cards strong { font-weight: 700; } .quote p:first-child { font-weight: 600; }
   .seal { background: var(--pine); border-radius: 12px; width: 150px; height: 140px; }
+  .hero-copy { bottom: auto; top: 26%; } .hero h1 { max-width: 9em; margin-inline: auto; } .hero::after { background: linear-gradient(180deg, rgba(var(--sc),.6), rgba(var(--sc),.38) 45%, rgba(var(--sc),.1) 75%); }
   .bike { background: var(--pine); color: #fff; margin-top: clamp(4rem, 8vw, 6rem); } .bike h2 { color: #fff; } .bike .wrap > p { max-width: 38rem; margin: 1rem 0 0; }
   .signs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.2rem; margin-top: 2.8rem; } .signs div { background: #fff; color: var(--pine); padding: 1.1rem 2.6rem 1.1rem 1.4rem; clip-path: polygon(0 0, calc(100% - 28px) 0, 100% 50%, calc(100% - 28px) 100%, 0 100%); } .signs strong { display: block; font: 700 1.7rem/1.1 var(--display); } .signs b { font: 700 2.6rem/1 var(--display); }
   .perks { list-style: none; margin: 2.4rem 0 0; padding: 0; display: grid; grid-template-columns: repeat(2, 1fr); gap: 0 3rem; } .perks li { border-top: 1px solid rgba(255,255,255,.35); padding: .85rem 0; }
   .rooms { background: #fff; } .bf { background: var(--pale); } .near { background: #fff; }
-  @media (max-width: 680px) { .mark { font-size: 1.9rem; } .signs, .perks { grid-template-columns: minmax(0,1fr); } .pick b { font-size: 2.5rem; } .seal { width: 126px; height: 118px; } }
+  @media (max-width: 680px) { .mark { font-size: 1.9rem; } .signs, .perks { grid-template-columns: minmax(0,1fr); } .pick b { font-size: 2.5rem; } .seal { width: 122px; height: 112px; top: 15%; } .hero-copy { top: 34%; } }
 </style></head><body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
     <!-- Flags -->
@@ -242,7 +243,7 @@
 const SLUG = "pansion-valbruna", NAME = "Pansion Valbruna", CAROUSEL = true, MAPS_URL = "https://www.google.com/maps/search/?api=1&query=Pansion+Valbruna+Rovinj&query_place_id=ChIJg-0JD6PAfEcRF67vSok9KgU";
 const MAX_GUESTS = 14;
 const PHOTOS = { s1: "photo-1768325400062-2b63fec226c3", s2: "photo-1792527423950-3d4a945dea65", s3: "photo-1784876441155-2f2f76a60953",
-  double: "photo-1794413637037-2c036a563922", triple: "photo-1743410973740-153f463a74e0", studio: "photo-1610513492097-13a9a4c343c6", apt: "photo-1779870458288-95fd59cd2c5b",
+  double: "photo-1779870458288-95fd59cd2c5b", triple: "photo-1629078691977-dc51747c0263", studio: "photo-1610513492097-13a9a4c343c6", apt: "photo-1743410973740-153f463a74e0",
   bf: "photo-1745740375090-a192e718ef46", n1: "photo-1589011762812-e2cc25d4d4d3", n2: "photo-1709232892973-bd820bc4432e", n3: "photo-1636059457295-da3852490ac3" };
 const ROOMS = [
   { id: "double", cap: 2, free: 3, tag: { hr: "30 m², 2 osobe", en: "30 m², 2 guests" }, name: { hr: "Dvokrevetna soba", en: "Double Room" }, d: { hr: "Bračni krevet, radni stol i balkon ili terasa.", en: "A double bed, a desk and a balcony or patio." } },
