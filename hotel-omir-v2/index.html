@@ -65,7 +65,7 @@
 
   .book { position: relative; z-index: 2; margin-top: -76px; }
   form.card { background: #fff; box-shadow: 0 22px 60px rgba(20,40,32,.17); padding: 1.5rem; display: grid; grid-template-columns: 1.15fr 1.15fr 1fr auto; gap: 1rem; align-items: end; }
-  .f > span { display: block; font-weight: 500; margin-bottom: .35rem; }
+  .f > span:first-child { display: block; font-weight: 500; margin-bottom: .35rem; }
   .pick { position: relative; display: flex; align-items: center; gap: .8rem; height: 76px; border: 1px solid var(--line); padding: 0 1rem; color: var(--green); }
   .pick:hover { border-color: var(--green); }
   .pick:focus-within { outline: 3px solid #C99A2E; outline-offset: 2px; }
@@ -263,7 +263,7 @@ const DEFAULT_LANG = "hr", MAX_GUESTS = 12, AUTHOR = "Mauro Nicolau Rossi, Rossi
 // Illustrative free photos (Unsplash). The live site uses the hotel's own photos.
 const PHOTOS = {
   s1: "photo-1690027708912-8c661f1abd7b", s2: "photo-1568987563403-d014e229f464", s3: "photo-1617644558945-ea1c43e5d0a8", s4: "photo-1557151498-961cadec86fc",
-  double: "photo-1772476361154-e894ba10d757", twin: "photo-1776500587913-6e55907a738e", triple: "photo-1648383228240-6ed939727ad6",
+  double: "photo-1772476361154-e894ba10d757", twin: "photo-1719569332255-030dd517952f", triple: "photo-1648383228240-6ed939727ad6",
   bf: "photo-1763207291832-819499e261dd", n1: "photo-1646596494104-3dd4a6d2d8b9", n2: "photo-1681500511902-8b69fa04ea96", n3: "photo-1597232909403-c49d3822a0c5"
 };
 const url = (k, w) => `https://images.unsplash.com/${PHOTOS[k]}?auto=format&fit=crop&w=${w}&q=72`;
