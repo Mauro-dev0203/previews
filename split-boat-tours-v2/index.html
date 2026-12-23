@@ -66,7 +66,7 @@ footer strong { display: block; font-family: var(--display); font-weight: var(--
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
 
 h2 { font-size: clamp(2.4rem, 4.8vw, 3.9rem); line-height: 1; } h3 { font-size: 1.95rem; line-height: 1.05; }
-.shot { width: 100%; height: min(64vh, 640px); min-height: 360px; object-fit: cover; object-position: 50% 62%; }
+.shot { width: 100%; height: min(64vh, 640px); min-height: 360px; object-fit: cover; object-position: 50% 58%; }
 .open { display: grid; grid-template-columns: 1.25fr 1fr; gap: 1.5rem 4rem; align-items: end; padding-block: 2.8rem 2.4rem; }
 .open h1 { font-size: clamp(3.2rem, 7.4vw, 6.2rem); line-height: .92; letter-spacing: -.015em; }
 .open p { margin: 0 0 1rem; font-size: 1.2rem; color: var(--soft); } .open a { font-weight: 600; text-underline-offset: .25em; }
@@ -76,6 +76,7 @@ h2 { font-size: clamp(2.4rem, 4.8vw, 3.9rem); line-height: 1; } h3 { font-size: 
 .grid { display: grid; grid-template-columns: repeat(12, 1fr); gap: 3.2rem 1.6rem; margin-top: 3rem; }
 .tour { grid-column: span 4; display: flex; flex-direction: column; } .tour:nth-child(1) { grid-column: span 7; } .tour:nth-child(2) { grid-column: span 5; } .tour:nth-child(6) { grid-column: span 12; display: grid; grid-template-columns: 1.4fr 1fr; gap: 0 2rem; align-items: center; }
 .tour img { width: 100%; height: 300px; object-fit: cover; } .tour:nth-child(-n+2) img { height: 420px; } .tour:nth-child(6) img { height: 360px; }
+.fleet article:first-child img { object-position: 22% 50%; } .fleet article:nth-child(2) img { object-position: 0 50%; }
 .tour h3 { margin-top: 1.1rem; } .tour p { margin: .5rem 0 .9rem; color: var(--soft); } .tour .stops { color: var(--ink); font-weight: 500; }
 .foot { margin-top: auto; display: flex; justify-content: space-between; align-items: center; gap: 1rem; flex-wrap: wrap; } .foot b { font-size: 1.3rem; }
 .matrix { background: var(--pale); } .matrix table { min-width: 780px; } .matrix td { font-variant-numeric: tabular-nums; } .matrix td.p { font-weight: 600; font-size: 1.12rem; } .matrix td small { display: block; font-weight: 400; color: var(--soft); font-size: .92rem; }
@@ -111,8 +112,8 @@ h2 { font-size: clamp(2.4rem, 4.8vw, 3.9rem); line-height: 1; } h3 { font-size: 
 <script>
 const SLUG = "split-boat-tours", NAME = "Split Boat Tours", WA = "385953991928";
 const MAPS_URL = "https://www.google.com/maps/search/?api=1&query=Split+Boat+Tours+Obala+Lazareta&query_place_id=ChIJWeB-hItdNRMROq12f_LSb5U";
-const PHOTOS = { hero: "1707077715746-61a0ab124c72", adriatic: "1454452176678-c0437432bba6", hvar: "1663673816915-6be1dc90a8ba", vis: "1663527109066-0b686b436848", blue: "1785318168819-2428d29db237", half: "1660727265763-0455a2f6e2fa", sunset: "1791629956291-6e10e63b132f",
-  prestige: "1780567497942-8a4c85191efb", felix: "1760432787047-7787f5f2638e", colnago: "1568476612160-787b6a1d5fb1", saver: "1604729220139-314542b85436" };
+const PHOTOS = { hero: "1730190198701-91151de75819", adriatic: "1454452176678-c0437432bba6", hvar: "1663673816915-6be1dc90a8ba", vis: "1663527109066-0b686b436848", blue: "1785318168819-2428d29db237", half: "1660727265763-0455a2f6e2fa", sunset: "1791629956291-6e10e63b132f",
+  prestige: "1715418194869-c612936d1fbe", felix: "1760432787047-7787f5f2638e", colnago: "1568476612160-787b6a1d5fb1", saver: "1604729220139-314542b85436" };
 const T = {
   hr: { nTours: "Izleti", nPrices: "Cijene", nBoats: "Brodovi", h1: "Vaš brod, vaš dan", lede: "Potpuno privatni izleti iz Splita. Mirne uvale, lokalni skiper i ruta koju mijenjate kad poželite.", rating: "5,0 na Googleu, 175 recenzija", checkBtn: "Pogledaj brodove i cijene",
     resNote: "Cijena vrijedi za cijeli brod. Primjer: dostupnost brodova ovdje je izmišljena, na pravoj stranici dolazi iz vašeg kalendara.", choose: "Odaberite brod.", busy: "Zauzet taj dan", tooBig: c => `Prima najviše ${c} osoba`, per: s => `${s} po osobi`, cap: c => `do ${c} osoba`,
