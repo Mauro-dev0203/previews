@@ -320,7 +320,7 @@ const setPhoto = el => { const w = +el.dataset.w, k = el.dataset.photo; el.sizes
 const pl = (n, a, b, c) => { const x = n % 10, y = n % 100; return x === 1 && y !== 11 ? a : x >= 2 && x <= 4 && (y < 12 || y > 14) ? b : c; };
 const $ = id => document.getElementById(id);
 // Each room shows several photos that cross-fade like the hero (illustrative until the hotel sends its own)
-const BATH = ["1702014860610-06a4c3f83381", "1797679330651-bdc4ae24a529", "1771681744660-d3ff70bc24a2", "1797673862480-1c2a74229ccb", "1714399417136-d328f3ea14c7", "1687951276836-06efbfda608b", "1619440322305-c1ee69001e1d"], DETAIL = ["1753932847231-7949af383b98", "1532344214108-1b6d425db572", "1630660664869-c9d3cc676880", "1570974802254-4b0ad1a755f5", "1496417263034-38ec4f0b665a"];
+const BATH = ["1797679330651-bdc4ae24a529", "1771681744660-d3ff70bc24a2", "1797673862480-1c2a74229ccb", "1714399417136-d328f3ea14c7", "1687951276836-06efbfda608b", "1619440322305-c1ee69001e1d"], DETAIL = ["1753932847231-7949af383b98", "1532344214108-1b6d425db572", "1630660664869-c9d3cc676880", "1570974802254-4b0ad1a755f5", "1496417263034-38ec4f0b665a"];
 const SHIFT = typeof ROOM_SHIFT === "number" ? ROOM_SHIFT : 0;
 ROOMS.forEach((r, i) => { PHOTOS[r.id + "_b"] = "photo-" + BATH[(i + SHIFT) % BATH.length]; PHOTOS[r.id + "_d"] = "photo-" + DETAIL[(i + SHIFT) % DETAIL.length]; });
 const figure = r => `<figure class="fade"><img data-photo="${r.id}" data-w="1400" alt="" loading="lazy" class="on"><img data-photo="${r.id}_b" data-w="1000" alt="" loading="lazy"><img data-photo="${r.id}_d" data-w="1000" alt="" loading="lazy"><span class="ticks" aria-hidden="true"><i class="on"></i><i></i><i></i></span><figcaption>${r.tag[lang]}</figcaption></figure>`;
@@ -414,8 +414,9 @@ setInterval(() => { if (!playing || document.hidden) return; const n = (cur + 1)
 // Room photos: one card after the other, so they never all change at once
 let beat = 0;
 setInterval(() => { if (!playing || document.hidden) return; const seen = [...document.querySelectorAll(".fade")].filter(f => { const b = f.getBoundingClientRect(); return b.bottom > 80 && b.top < innerHeight - 80 && b.right > 80 && b.left < innerWidth - 80; }); if (!seen.length) return;
-  beat++; const gap = Math.max(3, seen.length); if (beat % gap >= seen.length) return; const f = seen[beat % gap], im = [...f.querySelectorAll("img")], c = im.findIndex(x => x.classList.contains("on")), n = (c + 1) % im.length;
-  if (!im[n].complete || !im[n].naturalWidth) return; [im, [...f.querySelectorAll(".ticks i")]].forEach(a => a.forEach((x, k) => x.classList.toggle("on", k === n))); }, 1700);
+  beat++; const gap = Math.max(3, seen.length); if (beat % gap >= seen.length) return; const f = seen[beat % gap], im = [...f.querySelectorAll("img")], order = [0, 1, 0, 2]; // bed, bathroom, bed, detail
+  const at = +(f.dataset.at || 0); if (!f.dataset.at && beat % gap % 2 && seen.length > 1) { f.dataset.at = "0"; return; } // neighbours take turns, so beds are always in view
+  const n = order[(at + 1) % 4]; if (!im[n].complete || !im[n].naturalWidth) return; f.dataset.at = (at + 1) % 4; [im, [...f.querySelectorAll(".ticks i")]].forEach(a => a.forEach((x, k) => x.classList.toggle("on", k === n))); }, 1700);
 new IntersectionObserver(([e]) => $("stick").classList.toggle("on", !e.isIntersecting), { rootMargin: "-1px" }).observe($("top"));
 
 $("maps").href = MAPS_URL;

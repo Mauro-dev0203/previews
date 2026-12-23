@@ -241,7 +241,7 @@ form.bar.pretty .btn { height: 78px; padding-inline: 1.7rem; font-size: 1.05rem;
 form.bar.pretty { --b-lab: #4B5B74; --b-field: #fff; --b-line: #C9D7E0; --b-r: 8px; --b-ri: 5px; --b-ink: #0E2342; --b-num: #1D4E9E; --b-focus: #F2C230; --b-w: 700; background: #fff; color: #0E2342; padding: 1.5rem; margin-top: -78px; border-radius: 12px; border-top: 6px solid #F2C230; box-shadow: 0 24px 60px rgba(14,35,66,.2); grid-template-columns: repeat(6, 1fr); }
 .pretty label:nth-of-type(-n+2) { grid-column: span 3; } .pretty label:nth-of-type(n+3) { grid-column: span 2; } form.bar.pretty .btn { grid-column: span 2; }
 @media (max-width: 1080px) { form.bar.pretty { grid-template-columns: 1fr 1fr; } form.bar.pretty label:nth-of-type(n), form.bar.pretty .btn { grid-column: auto; } form.bar.pretty .btn { grid-column: 1 / -1; } }
-@media (max-width: 680px) { form.bar.pretty { padding: 1.1rem; margin-top: -48px; } form.bar.pretty label:nth-of-type(-n+2) { grid-column: 1 / -1; } }
+@media (max-width: 680px) { form.bar.pretty { padding: 1.1rem; margin-top: -48px; } form.bar.pretty label:nth-of-type(-n+2) { grid-column: 1 / -1; } .pretty label:nth-of-type(2) .pick svg { display: block !important; } }
 </style>
 </head>
 <body>

@@ -252,7 +252,8 @@ form.bar.pretty .btn { height: 78px; padding-inline: 1.7rem; font-size: 1.05rem;
 @media (max-width: 680px) { form.bar.pretty { gap: .8rem; } form.bar.pretty label:first-child, form.bar.pretty .btn { grid-column: 1 / -1; } form.bar.pretty .btn { height: 60px; } .pretty .pick { height: 72px; padding: 0 .75rem; gap: .55rem; } .pretty .pick b { font-size: calc(var(--b-size, 2.9rem) * .78); } .pretty .pick i { font-size: 1rem; } .pretty .pick i small { font-size: .9rem; } .pretty label:not(:first-child) .pick svg { display: none; } }
 
 form.bar.pretty { --b-lab: #4D6670; --b-field: #fff; --b-line: #CFE0DC; --b-r: 14px; --b-ri: 10px; --b-ink: #0F2E3A; --b-num: #134B5F; --b-focus: #F4C542; --b-w: 400; --b-size: 3.5rem; padding: 1.5rem; margin-top: -78px; border-radius: 24px; }
-@media (max-width: 680px) { form.bar.pretty { padding: 1.1rem; margin-top: -2.4rem; } }
+form.bar.pretty { position: relative; } .hero-copy { padding-bottom: 7.5rem !important; }
+@media (max-width: 680px) { form.bar.pretty { padding: 1.1rem; margin-top: -2.4rem; } .hero-copy { padding-bottom: 5rem !important; } }
 </style>
 </head>
 <body>
