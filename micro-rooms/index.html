@@ -2,7 +2,7 @@
 <html lang="hr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex, nofollow">
 <title>Micro Rooms, Šibenik (design concept)</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="preconnect" href="https://images.unsplash.com">
-<link href="https://fonts.googleapis.com/css2?family=Bowlby+One&family=Cabin:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Cabin:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
   
   * { box-sizing: border-box; }
@@ -185,16 +185,16 @@
   th, td { border: 1px solid var(--line); padding: .8rem 1rem; vertical-align: top; } th { color: var(--main); font-weight: 600; }
   @media (max-width: 680px) { .grid-rooms { grid-template-columns: minmax(0,1fr); } }
 
-  :root { --main: #0C5860; --dark: #083E44; --sc: 6,42,48; --text: #43585B; --pale: #EDF6F6; --line: #C9DEDF; --focus: #C93420; --display: 'Bowlby One', Impact, sans-serif; --body: 'Cabin', system-ui, sans-serif; }
-  h1 { font-size: clamp(2.2rem, 5vw, 3.9rem) !important; } h2 { font-size: clamp(1.7rem, 3.2vw, 2.5rem); } h3 { font-size: 1.25rem; } .mark { letter-spacing: 0; font-size: 1.9rem; padding: 0; } footer strong { letter-spacing: 0; font-size: 1.5rem; } .pick b { font-size: 2.3rem; }
+  :root { --main: #0C5860; --dark: #083E44; --sc: 6,42,48; --text: #43585B; --pale: #EDF6F6; --line: #C9DEDF; --focus: #C93420; --display: 'Lilita One', Impact, sans-serif; --body: 'Cabin', system-ui, sans-serif; }
+  h1 { font-size: clamp(2.8rem, 6.4vw, 5rem) !important; } h2 { font-size: clamp(2.2rem, 4vw, 3.2rem); } h3 { font-size: 1.5rem; } .mark { letter-spacing: 0; font-size: 2.4rem; padding: 0; } footer strong { letter-spacing: 0; } .stick .mark { font-size: 1.7rem; }
   .seal { background: #D6361F; color: #fff; border-radius: 10px; width: 150px; height: 118px; transform: rotate(5deg); }
   .boxes { background: #F4C542; } .boxes h2 { color: #3A2A00; } .boxes .lead { color: #4B3A08; max-width: 40rem; margin: 1rem 0 0; }
   #track.match { display: grid; grid-template-columns: 15fr 11fr 13fr 16fr; gap: 1.6rem; margin-top: 3rem; align-items: start; } .match .room { text-align: left; } .match .room figure { overflow: hidden; border: 7px solid #fff; border-inline-width: 7px; background: #fff; box-shadow: 0 14px 26px rgba(80,55,0,.28); border-radius: 4px; } .match .room img { height: 330px; } .match figcaption { font-weight: 700; } .match .room p { margin: .5rem 0 1rem; color: #4B3A08; } .match .btn.line { background: #fff; border-color: #fff; } .match h3 { color: #3A2A00; }
-  .lid { position: absolute; inset: 0; z-index: 3; width: 100%; border: 0; padding: 0; cursor: pointer; background: var(--c); color: #fff; transition: transform .9s cubic-bezier(.6,0,.2,1); font: inherit; display: block; } .lid svg { position: absolute; inset: 0; width: 100%; height: 100%; } .open .lid { transform: translateX(calc(100% - 26px)); } .match .fade { cursor: pointer; }
+  .lid { position: absolute; inset: 0; z-index: 3; width: 100%; border: 0; padding: 0; cursor: pointer; background: var(--c); color: #fff; transition: transform .9s cubic-bezier(.6,0,.2,1); font: inherit; display: block; } .lid::after { content: ""; position: absolute; inset: 9px; border: 3px solid #fff; } .lid svg { position: absolute; inset: 18px; width: calc(100% - 36px); height: calc(100% - 36px); } .open .lid { transform: translateX(calc(100% - 26px)); } .match .fade { cursor: pointer; }
   .boxes .pause.in { color: #3A2A00; }
   .near { background: #fff; }
   @media (max-width: 960px) { #track.match { grid-template-columns: 1fr 1fr; } }
-  @media (max-width: 680px) { .mark { font-size: 1.25rem; } .seal { width: 126px; height: 102px; } #track.match { grid-template-columns: minmax(0,1fr); } .match .room figure { width: var(--w); } .match .room img { height: 260px; } }
+  @media (max-width: 680px) { .mark { font-size: 1.6rem; } .seal { width: 126px; height: 102px; } #track.match { grid-template-columns: minmax(0,1fr); } .match .room figure { width: var(--w); } .match .room img { height: 260px; } }
   @media (prefers-reduced-motion: reduce) { .lid { transition: none; } }
 </style></head><body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
@@ -276,7 +276,7 @@ const LID = { hr: ["Otvori kutiju", "Zatvori kutiju"], en: ["Open the box", "Clo
 let opened = [];
 function extra() {
   [...$("track").children].forEach((c, i) => { const r = ROOMS[i], f = c.querySelector("figure"); f.style.setProperty("--w", Math.round(r.m / 16 * 100) + "%"); f.classList.toggle("open", !!opened[i]);
-    f.insertAdjacentHTML("beforeend", `<button type="button" class="lid" style="--c:${r.c}"><svg viewBox="0 0 200 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect x="13" y="13" width="174" height="274" fill="none" stroke="#fff" stroke-width="4"/>${ART[i]}<text x="100" y="262" text-anchor="middle" font-family="Bowlby One, sans-serif" font-size="30" fill="#fff">${r.m} m²</text></svg></button>`);
+    f.insertAdjacentHTML("beforeend", `<button type="button" class="lid" style="--c:${r.c}"><svg viewBox="0 0 200 300" aria-hidden="true">${ART[i]}<text x="100" y="262" text-anchor="middle" font-family="Lilita One, sans-serif" font-size="38" fill="#fff">${r.m} m²</text></svg></button>`);
     const b = f.querySelector(".lid"), lab = () => b.setAttribute("aria-label", `${LID[lang][opened[i] ? 1 : 0]}: ${r.name[lang]}`); lab(); f.onclick = () => { opened[i] = !opened[i]; f.classList.toggle("open", opened[i]); lab(); }; });
 }
 new IntersectionObserver((e, o) => { if (!e[0].isIntersecting) return; o.disconnect(); setTimeout(() => { if (!opened[0]) $("track").children[0].querySelector("figure").click(); }, 700); }, { threshold: .3 }).observe(document.getElementById("track"));
