@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="hr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Vila Dalmatina (design concept)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://images.unsplash.com">
+<link href="https://fonts.googleapis.com/css2?family=Philosopher:wght@400;700&family=Asap:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root { --bg: #fff; --card: #fff; --ink: #23402F; --soft: #53695C; --line: #D6E0D8; --pale: #EDF5F9; --dark: #1F3A2B; --act: #C2265F; --act2: #A21A4B; --on-act: #fff; --pick: #FCEAF1; --mark: #C2265F; --focus: #1D7FB0; --r: 6px; --display: 'Philosopher', Georgia, serif; --body: 'Asap', system-ui, sans-serif; --dw: 700; }
+* { box-sizing: border-box; } [hidden] { display: none !important; }
+html { scroll-behavior: smooth; scroll-padding-top: 1rem; }
+body { margin: 0; color: var(--ink); background: var(--bg); font-family: var(--body); font-size: 1.08rem; line-height: 1.6; }
+img { display: block; max-width: 100%; } a { color: inherit; }
+:focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; }
+.wrap { width: min(1180px, 100% - 2.5rem); margin-inline: auto; }
+h1, h2, h3 { font-family: var(--display); font-weight: var(--dw); margin: 0; line-height: 1.08; text-wrap: balance; }
+h2 { font-size: clamp(2rem, 4.2vw, 3.3rem); max-width: 20ch; } h3 { font-size: 1.6rem; }
+.intro { color: var(--soft); max-width: 38rem; margin: 1rem 0 0; font-size: 1.14rem; }
+section { padding-block: clamp(4rem, 8vw, 6.5rem); }
+.btn { display: inline-flex; align-items: center; justify-content: center; min-height: 48px; font: inherit; font-weight: 600; text-decoration: none; text-align: center; border: 0; border-radius: var(--r); padding: .5rem 1.4rem; cursor: pointer; background: var(--act); color: var(--on-act); }
+.btn:hover { background: var(--act2); } .btn.line { background: transparent; color: inherit; box-shadow: inset 0 0 0 1.5px currentColor; }
+.btn:disabled { opacity: .45; cursor: not-allowed; }
+.todo { color: #5E4500; background: #FFF3CC; border: 1px dashed #C79A1B; border-radius: 3px; padding: 0 .35rem; font-size: .92em; }
+.concept { background: var(--dark); color: #DDE6EA; font-size: .86rem; line-height: 1.45; }
+.concept .wrap { display: flex; gap: 1rem; align-items: center; justify-content: space-between; padding-block: .45rem; }
+.langs { position: relative; } .langs button { display: flex; align-items: center; gap: .55rem; font: inherit; font-weight: 600; border: 0; cursor: pointer; }
+.langs svg { width: 24px; height: 16px; box-shadow: 0 0 0 1px rgba(0,0,0,.18); flex: none; display: block; } .langs .arrow { width: 12px; height: 8px; box-shadow: none; }
+.lang-now { color: inherit; background: rgba(255,255,255,.13); border-radius: var(--r); padding: .4rem .7rem; min-height: 36px; } .lang-now[aria-expanded="true"] .arrow { transform: rotate(180deg); }
+.lang-menu { position: absolute; right: 0; top: calc(100% + 6px); z-index: 30; min-width: 170px; background: #fff; border-radius: var(--r); padding: .3rem; box-shadow: 0 14px 36px rgba(0,0,0,.3); font-size: 1rem; }
+.lang-menu button { width: 100%; background: transparent; color: #1B2B3A; padding: .6rem .7rem; } .lang-menu button:hover, .lang-menu button[aria-current="true"] { background: #EDF2F5; }
+header.top .wrap { display: flex; align-items: center; justify-content: space-between; gap: 1rem 2rem; padding-block: 1.1rem; }
+.mark { text-decoration: none; font-family: var(--display); font-weight: var(--dw); font-size: 1.6rem; line-height: 1; }
+header nav { display: flex; gap: 1.6rem; align-items: center; font-weight: 500; } header nav a { text-decoration: none; } header nav a:not(.btn):hover { text-decoration: underline; text-underline-offset: .3em; }
+form.bar { display: grid; grid-template-columns: 1.7fr 1fr 1fr auto; gap: .9rem; align-items: end; }
+form.bar label { display: grid; gap: .3rem; font-size: .92rem; font-weight: 600; min-width: 0; }
+form.bar select, form.bar input { font: inherit; font-size: 1rem; color: #14222E; background: #fff; border: 1px solid var(--fline, #C8D3DA); border-radius: var(--r); height: 50px; padding: 0 .75rem; width: 100%; min-width: 0; }
+form.bar .btn { height: 50px; white-space: nowrap; }
+.msg { margin: .8rem 0 0; font-weight: 600; }
+.note { font-size: .9rem; color: var(--soft); margin: .8rem 0 0; }
+.results { background: var(--card); color: var(--ink); border: 1px solid var(--line); border-radius: var(--r); padding: 1.5rem; margin-top: 1.5rem; max-width: 880px; }
+.res-note { margin: .4rem 0 1rem; font-size: .97rem; color: var(--soft); }
+.rows { list-style: none; margin: 0; padding: 0; } .rows li { border-top: 1px solid var(--line); position: relative; }
+.rows input { position: absolute; opacity: 0; } .rows label { display: grid; grid-template-columns: 1fr auto; gap: .1rem 1rem; padding: .85rem .6rem .85rem 2.4rem; cursor: pointer; position: relative; }
+.rows label::before { content: ""; position: absolute; left: .55rem; top: 1.15rem; width: 18px; height: 18px; border-radius: 50%; border: 2px solid var(--mark); }
+.rows input:checked + label { background: var(--pick); } .rows input:checked + label::before { background: var(--mark); box-shadow: inset 0 0 0 3px var(--card); }
+.rows input:focus-visible + label { outline: 3px solid var(--focus); outline-offset: -3px; }
+.rows .meta { grid-column: 1; color: var(--soft); font-size: .98rem; line-height: 1.4; } .rows .n { grid-column: 2; grid-row: 1 / span 2; align-self: center; text-align: right; line-height: 1.35; }
+.rows .n b { font-size: 1.3rem; } .rows .n small { display: block; color: var(--soft); }
+.rows .off label { cursor: not-allowed; } .rows .off strong, .rows .off .n { opacity: .6; } .rows .off label::before { opacity: .35; }
+.sum { display: flex; flex-wrap: wrap; gap: .8rem 1.2rem; align-items: center; justify-content: space-between; border-top: 2px solid var(--ink); padding-top: 1rem; font-weight: 600; }
+.final { margin: 1rem 0 0; padding: .8rem 1rem; background: var(--pick); border-radius: var(--r); }
+.scroll { overflow-x: auto; margin-top: 1.8rem; border: 1px solid var(--line); border-radius: var(--r); background: var(--card); }
+table { border-collapse: separate; border-spacing: 0; width: 100%; font-size: 1rem; line-height: 1.45; }
+th, td { text-align: left; vertical-align: top; padding: .8rem .95rem; border-bottom: 1px solid var(--line); } tr > * + * { border-left: 1px solid var(--line); } tbody tr:last-child > * { border-bottom: 0; }
+thead > tr > * { background: var(--pale); font-weight: 700; } tbody th { font-weight: 600; position: sticky; left: 0; background: var(--card); z-index: 1; }
+footer { background: var(--dark); color: #C9D6DC; font-size: .97rem; } footer .wrap { padding-block: 2.6rem; display: flex; flex-wrap: wrap; gap: 1.5rem 4rem; justify-content: space-between; }
+footer strong { display: block; font-family: var(--display); font-weight: var(--dw); font-size: 1.7rem; color: #fff; margin-bottom: .4rem; line-height: 1.1; }
+.know { list-style: none; margin: 1.6rem 0 0; padding: 0; } .know li { padding: .75rem 0; border-top: 1px solid var(--line); }
+.btns { display: flex; flex-wrap: wrap; gap: .8rem; margin-top: 1.6rem; }
+@media (max-width: 900px) { form.bar { grid-template-columns: 1fr 1fr; } form.bar label:first-child, form.bar .btn { grid-column: 1 / -1; } }
+@media (max-width: 680px) { header nav a:not(.btn) { display: none; } .rows label { grid-template-columns: 1fr; } .rows .n { grid-column: 1; grid-row: auto; text-align: left; } .mark { font-size: 1.35rem; } }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+
+.hero { position: relative; isolation: isolate; color: #fff; min-height: min(88vh, 820px); display: flex; flex-direction: column; } .hero > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 60%; z-index: -2; } .hero::before { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(180deg, rgba(8,44,48,.66), rgba(8,44,48,.18) 34%, rgba(8,44,48,.12) 52%, rgba(8,44,48,.62)); } .hero .copy { margin-block: auto; padding-block: 1rem 9rem; text-align: center; } .hero h1 { font-size: clamp(3.400rem, 8.400vw, 7.200rem); line-height: .96; max-width: 12ch; margin-inline: auto; text-shadow: 0 2px 26px rgba(8,44,48,.5); } .hero p { font-size: 1.260rem; max-width: 34rem; margin: 1.200rem auto 0; font-weight: 500; text-shadow: 0 1px 14px rgba(8,44,48,.7); }
+.barbox { background: #fff; color: var(--ink); padding: 1.5rem; margin-top: -78px; position: relative; z-index: 2; }
+.barbox { border-radius: 12px; box-shadow: 0 24px 60px rgba(31,58,43,.26); }
+.fac { background: #E3BE85; background-image: linear-gradient(#D5AC70 2px, transparent 2px), linear-gradient(90deg, #D5AC70 2px, transparent 2px), linear-gradient(90deg, #D5AC70 2px, transparent 2px); background-size: 100% 56px, 168px 112px, 168px 112px; background-position: 0 0, 0 0, 84px 56px; } .fac .hd { background: #fff; display: inline-block; padding: 1.300rem 1.800rem; border-radius: 6px; } .fac .hd p { margin: .5rem 0 0; color: var(--soft); max-width: 36rem; } .wins { display: grid; grid-template-columns: repeat(4, 1fr); gap: clamp(2.500rem, 6vw, 5.500rem) clamp(3rem, 7vw, 6.400rem); padding-inline: clamp(1.500rem, 3.500vw, 3.200rem); margin-top: 3rem; }
+.win { font: inherit; color: inherit; text-align: center; background: none; border: 0; padding: 0; cursor: pointer; } .win .fr { position: relative; display: block; height: 330px; border: 10px solid #F7F1E4; box-shadow: 0 10px 24px rgba(70,44,10,.35); } .win .fr::after { content: ""; position: absolute; left: -22px; right: -22px; bottom: -24px; height: 14px; background: #F7F1E4; box-shadow: 0 6px 12px rgba(70,44,10,.3); } .win img { width: 100%; height: 100%; object-fit: cover; } .win .sh { position: absolute; top: -4px; bottom: -4px; width: calc(50% + 4px); background: repeating-linear-gradient(180deg, #2F6B47 0 9px, #245538 9px 12px); border: 7px solid #2F6B47; z-index: 1; transition: transform .8s cubic-bezier(.5,0,.2,1); } .win .sh.a { left: -4px; transform-origin: 0 50%; } .win .sh.b { right: -4px; transform-origin: 100% 50%; } .win.op .sh.a { transform: perspective(900px) rotateY(-168deg); } .win.op .sh.b { transform: perspective(900px) rotateY(168deg); } .win .tx { display: block; background: #fff; border-radius: 6px; margin: 2.600rem -1.400rem 0; padding: 1rem 1rem 1.200rem; } .win .tx b { display: block; font-family: var(--display); font-size: 1.450rem; line-height: 1.1; } .win .tx small { display: block; font-size: 1rem; color: var(--soft); margin-top: .3rem; line-height: 1.45; }
+.inc .wrap { display: grid; grid-template-columns: 1.100fr 1fr; gap: 3rem 5rem; align-items: center; } .inc img { width: 100%; height: 480px; object-fit: cover; border-radius: 10px; } .inc ul { list-style: none; margin: 1.500rem 0 0; padding: 0; } .inc li { padding: .7rem 0; border-top: 1px solid var(--line); font-size: 1.100rem; } .big { font-family: var(--display); font-weight: 700; font-size: 3.600rem; color: #C2265F; line-height: 1; margin: 1.400rem 0 0; } .big small { font-family: var(--body); font-weight: 500; font-size: 1.050rem; color: var(--soft); display: block; margin-top: .4rem; line-height: 1.4; }
+.tt { background: var(--pale); } .tt table { min-width: 560px; }
+.ship { position: relative; isolation: isolate; color: #fff; padding-block: clamp(8rem, 18vw, 15rem) clamp(3rem, 6vw, 5rem); } .ship img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 40%; z-index: -2; } .ship::before { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(0deg, rgba(8,34,44,.9), rgba(8,34,44,0) 74%); } .ship p { max-width: 36rem; font-size: 1.150rem; margin: .9rem 0 0; }
+.meet .wrap { display: grid; grid-template-columns: 1fr 1fr; gap: 3rem 5rem; } @media (max-width: 860px) { .meet .wrap { grid-template-columns: minmax(0,1fr); } } @media (max-width: 680px) { .barbox { padding: 1.1rem; margin-top: -54px; } }
+@media (max-width: 960px) { .wins { grid-template-columns: 1fr 1fr; } .inc .wrap { grid-template-columns: minmax(0,1fr); } .inc img { height: 320px; } }
+@media (max-width: 680px) { .hero { min-height: 640px; } .wins { grid-template-columns: minmax(0,1fr); padding-inline: 3.400rem; } .win .fr { height: 250px; } }
+@media (prefers-reduced-motion: reduce) { .win .sh { transition: none; } }
+
+/* booking card: big day, photo of the tour, whole field is clickable */
+form.bar.pretty { grid-template-columns: 1.55fr 1.2fr .85fr auto; gap: 1rem; align-items: end; }
+form.bar.pretty label { display: grid; gap: .4rem; font-size: 1rem; font-weight: 500; color: var(--b-lab); min-width: 0; }
+.pretty .pick { position: relative; display: flex; align-items: center; gap: .85rem; height: 78px; padding: 0 1rem; background: var(--b-field); border: 1px solid var(--b-line); border-radius: var(--b-r); color: var(--b-ink); min-width: 0; }
+.pretty .pick:hover { border-color: var(--b-ink); } .pretty .pick:focus-within { outline: 3px solid var(--b-focus); outline-offset: 2px; }
+.pretty .pick b { font-family: var(--display); font-weight: var(--b-w); font-size: var(--b-size, 2.9rem); line-height: 1; min-width: 1.1em; font-variant-numeric: lining-nums; color: var(--b-num, var(--b-ink)); }
+.pretty .pick i { font-style: normal; flex: 1; min-width: 0; font-size: 1.08rem; font-weight: 600; line-height: 1.25; }
+.pretty .pick i span { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; }
+.pretty .pick i small { display: block; font-size: .95rem; font-weight: 400; color: var(--b-lab); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.pretty .pick img { width: 62px; height: 58px; object-fit: cover; border-radius: var(--b-ri); flex: none; margin-left: -.35rem; }
+.pretty .pick svg { width: 20px; height: 20px; flex: none; }
+form.bar.pretty .pick select, form.bar.pretty .pick input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; padding: 0; opacity: 0; cursor: pointer; font-size: 16px; }
+form.bar.pretty .btn { height: 78px; padding-inline: 1.7rem; font-size: 1.05rem; border-radius: var(--b-r); }
+@media (max-width: 1080px) { form.bar.pretty { grid-template-columns: 1fr 1fr; } form.bar.pretty label:first-child, form.bar.pretty .btn { grid-column: auto; } }
+@media (max-width: 680px) { form.bar.pretty { gap: .8rem; } form.bar.pretty label:first-child, form.bar.pretty .btn { grid-column: 1 / -1; } form.bar.pretty .btn { height: 60px; } .pretty .pick { height: 72px; padding: 0 .75rem; gap: .55rem; } .pretty .pick b { font-size: calc(var(--b-size, 2.9rem) * .78); } .pretty .pick i { font-size: 1rem; } .pretty .pick i small { font-size: .9rem; } .pretty label:not(:first-child) .pick svg { display: none; } }
+
+.pretty { --b-lab: #53695C; --b-field: #EDF5F9; --b-line: transparent; --b-r: 8px; --b-ri: 5px; --b-ink: #23402F; --b-num: #C2265F; --b-focus: #1D7FB0; --b-w: 700; --b-size: 3.2rem; }
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>    <!-- Flags -->
+    <symbol id="fl-hr" viewBox="0 0 30 20"><rect width="30" height="20" fill="#171796"/><rect width="30" height="13.33" fill="#fff"/><rect width="30" height="6.67" fill="#FF0000"/><g transform="translate(12 4.5)"><path d="M0 0 H6 V5 Q6 8.5 3 9.5 Q0 8.5 0 5 Z" fill="#fff" stroke="#FF0000" stroke-width=".4"/><g fill="#FF0000"><rect x="0" y="0" width="1.5" height="1.5"/><rect x="3" y="0" width="1.5" height="1.5"/><rect x="1.5" y="1.5" width="1.5" height="1.5"/><rect x="4.5" y="1.5" width="1.5" height="1.5"/><rect x="0" y="3" width="1.5" height="1.5"/><rect x="3" y="3" width="1.5" height="1.5"/><rect x="1.5" y="4.5" width="1.5" height="1.5"/><rect x="4.5" y="4.5" width="1.5" height="1.5"/><rect x="0" y="6" width="1.5" height="1.5"/><rect x="3" y="6" width="1.5" height="1.5"/><rect x="1.5" y="7.5" width="1.5" height="1.5"/></g></g></symbol>
+    <symbol id="fl-gb" viewBox="0 0 60 30"><clipPath id="gbc"><path d="M0 0 V30 H60 V0 Z"/></clipPath><clipPath id="gbt"><path d="M30 15 H60 V30 Z V30 H0 Z H0 V0 Z V0 H60 Z"/></clipPath><g clip-path="url(#gbc)"><path d="M0 0 V30 H60 V0 Z" fill="#012169"/><path d="M0 0 L60 30 M60 0 L0 30" stroke="#fff" stroke-width="6"/><path d="M0 0 L60 30 M60 0 L0 30" clip-path="url(#gbt)" stroke="#C8102E" stroke-width="4"/><path d="M30 0 V30 M0 15 H60" stroke="#fff" stroke-width="10"/><path d="M30 0 V30 M0 15 H60" stroke="#C8102E" stroke-width="6"/></g></symbol>
+    <symbol id="fl-de" viewBox="0 0 5 3"><rect width="5" height="3" fill="#FFCE00"/><rect width="5" height="2" fill="#DD0000"/><rect width="5" height="1" fill="#000"/></symbol>
+</defs></svg>
+<div class="concept" role="note"><div class="wrap"><span data-i18n="concept"></span><div class="langs" id="langs"><button type="button" class="lang-now" id="langNow" aria-expanded="false" aria-controls="langMenu" aria-label="Jezik / Language"><span id="langFlag"></span><span id="langCode"></span><svg class="arrow" viewBox="0 0 12 8" aria-hidden="true"><path d="M1.5 1.5 6 6l4.5-4.5" fill="none" stroke="currentColor" stroke-width="2"/></svg></button><div class="lang-menu" id="langMenu" hidden><button type="button" data-lang="hr" lang="hr"><svg aria-hidden="true"><use href="#fl-hr"/></svg>Hrvatski</button><button type="button" data-lang="en" lang="en"><svg aria-hidden="true" viewBox="0 0 60 30" preserveAspectRatio="none"><use href="#fl-gb"/></svg>English</button></div></div></div></div>
+<div class="hero" id="top"><img data-photo="hero" data-w="2000" alt="" fetchpriority="high">
+<header class="top"><div class="wrap"><a class="mark" href="#top">Vila Dalmatina</a><nav aria-label="Main"><a href="#dan" data-i18n="nDay"></a><a href="#ukljuceno" data-i18n="nInc"></a><a href="#polazak" data-i18n="nMeet"></a><a class="btn" href="#bar" data-i18n="book"></a></nav></div></header>
+<div class="wrap copy"><h1 data-i18n="h1"></h1><p data-i18n="lede"></p></div></div>
+<main><div class="wrap"><div class="barbox"><form class="bar" id="bar" novalidate><label><span data-i18n="tourL"></span><select id="tourSel"></select></label><label><span data-i18n="dayL"></span><input type="date" id="day"></label><label><span data-i18n="peopleL"></span><select id="people"></select></label><button type="submit" class="btn" data-i18n="checkBtn"></button></form><p class="msg" id="msg" role="alert" hidden></p></div><p class="note" data-i18n="photoNote"></p><div class="results" id="results" hidden><h3 id="resHead"></h3><p class="res-note" data-i18n="resNote"></p><ul class="rows" id="rows"></ul><div class="sum"><span id="status" aria-live="polite"></span><button type="button" class="btn" id="cont" data-i18n="contBtn"></button></div><p class="final" id="final" hidden data-i18n="final"></p></div></div>
+<div style="height:clamp(2.500rem,5vw,4.500rem)"></div>
+<section class="fac" id="dan"><div class="wrap"><div class="hd"><h2 data-i18n="dT"></h2><p data-i18n="dP"></p></div><div class="wins" id="wins"></div></div></section>
+<section class="inc" id="ukljuceno"><div class="wrap"><img data-photo="lunch" data-w="1200" alt="" loading="lazy"><div><h2 data-i18n="iT"></h2><p class="big"><span id="pr"></span><small data-i18n="iP"></small></p><ul id="inc"></ul></div></div></section>
+<section class="tt"><div class="wrap"><h2 data-i18n="tT"></h2><div class="scroll" tabindex="0" role="region" aria-label="Raspored / Timetable"><table><thead id="ch"></thead><tbody id="cb"></tbody></table></div><p class="note" data-i18n="tN"></p></div></section>
+<section class="ship"><img data-photo="ship" data-w="2000" alt="" loading="lazy"><div class="wrap"><h2 data-i18n="sT"></h2><p data-i18n="sP"></p></div></section>
+<section class="meet" id="polazak"><div class="wrap"><div><h2 data-i18n="wT"></h2><p class="intro">Liburnska obala, 23000 Zadar<br>+385 98 331 235</p><div class="btns"><a class="btn" data-wa href="#" data-i18n="waBtn"></a><a class="btn line" data-maps href="#" data-i18n="mapsBtn"></a></div><p class="note" data-i18n="gNote"></p></div><div><h2 data-i18n="kT"></h2><ul class="know" id="know"></ul></div></div></section>
+</main>
+<footer><div class="wrap"><div><strong>Vila Dalmatina</strong>Liburnska obala, 23000 Zadar<br>+385 98 331 235</div><div style="max-width:32rem"><span data-i18n="concept"></span> <span data-i18n="photoNote"></span></div></div></footer>
+<script>
+const SLUG = "vila-dalmatina", NAME = "Vila Dalmatina", WA = "38598331235";
+const MAPS_URL = "https://www.google.com/maps/search/?api=1&query=Vila+Dalmatina+tours&query_place_id=ChIJ22yOegD7YUcRd80iU_B2d00";
+const PHOTOS = { hero: "1659552400126-b3c833adf1dc", loj: "1673999298301-e225da1ba775", kor: "1599056571273-fe314175d221", lunch: "1665401015549-712c0dc5ef85", kuk: "1690260152558-552cec19ce70", ship: "1653480143550-f5bcf4f5b7b6" };
+const T = {
+  hr: { nDay: "Dan", nInc: "Uključeno", nMeet: "Polazak", h1: "Otvorite prozor na Kornate", lede: "Cijeli dan na moru iz Zadra: pješčana Lojena, otok Kornat i ribarska Kukljica.", checkBtn: "Provjeri mjesta", trip: "Kornati, Lojena i Kukljica", hrs: "cijeli dan", off: "Nema izleta",
+    resNote: "Primjer: slobodna mjesta ovdje su izmišljena. Na pravoj stranici dolaze iz vašeg kalendara.", choose: "Odaberite dan.",
+    dT: "Četiri prozora, jedan dan", dP: "Pritisnite škure i pogledajte što vas čeka.", wins: [["loj", "Lojena", "Pješčana plaža, vrijeme za kupanje i sunčanje."], ["kor", "Kornat", "Crkvica, utvrda i pogled na otoke."], ["lunch", "Ručak", "Riba, meso ili vegetarijanski, s vinom."], ["kuk", "Kukljica", "Šetnja ribarskim mjestom na Ugljanu."]],
+    iT: "Jedna cijena, sve u njoj", iP: "po odrasloj osobi. Djeca od 4 do 11 godina pola cijene, do 3 godine besplatno.", inc: ["Ulaznica za Nacionalni park Kornati", "Aperitiv i sendvič za doručak", "Ručak: riba, meso ili vegetarijanski", "Voda i vino", "Vodič"],
+    tT: "Koliko gdje ostajemo", th: ["", "Trajanje"], tt: [["Cijeli izlet", "9 – 10 h"], ["Kornat: crkvica i utvrda", "45 min"], ["Lojena: plaža i kupanje", "1 h 45 min"], ["Kukljica: šetnja", "1 h"]], tN: "Okvirna vremena s vašeg oglasa na GetYourGuideu (prosinac 2026.). [Potvrđuju vlasnici]",
+    sT: "Brod Vila Dalmatina", sP: "Salon, bar i sunčalište, do 60 gostiju na izletu. Dovoljno velik da bude miran, dovoljno malen da nađete svoje mjesto.",
+    wT: "Polazak iz Zadra", kT: "Dobro je znati", know: ["Ponesite kupaći kostim, ručnik i kremu za sunčanje.", "[Vrijeme polaska: potvrđuju vlasnici]", "[Uvjeti otkazivanja: potvrđuju vlasnici]"] },
+  en: { nDay: "The day", nInc: "Included", nMeet: "Departure", h1: "Open a window on Kornati", lede: "A full day at sea from Zadar: sandy Lojena, the island of Kornat and the fishing village of Kukljica.", checkBtn: "Check seats", trip: "Kornati, Lojena and Kukljica", hrs: "full day", off: "No trip",
+    resNote: "Example: free seats here are made up. On the live site they come from your calendar.", choose: "Choose a day.",
+    dT: "Four windows, one day", dP: "Press the shutters to see what's waiting.", wins: [["loj", "Lojena", "A sandy beach, with time to swim and lie in the sun."], ["kor", "Kornat", "A little church, a fortress and a view of the islands."], ["lunch", "Lunch", "Fish, meat or vegetarian, with wine."], ["kuk", "Kukljica", "A stroll around a fishing village on Ugljan."]],
+    iT: "One price, everything in it", iP: "per adult. Children aged 4 to 11 half price, up to 3 free.", inc: ["Kornati National Park ticket", "An aperitif and a sandwich for breakfast", "Lunch: fish, meat or vegetarian", "Water and wine", "A guide"],
+    tT: "How long we stay where", th: ["", "Time"], tt: [["The whole trip", "9 – 10 h"], ["Kornat: church and fortress", "45 min"], ["Lojena: beach and swimming", "1 h 45 min"], ["Kukljica: a stroll", "1 h"]], tN: "Approximate times from your GetYourGuide listing (December 2026). [Owners to confirm]",
+    sT: "The Vila Dalmatina", sP: "A lounge, a bar and a sun deck, with up to 60 guests on a tour. Big enough to be steady, small enough to find your own spot.",
+    wT: "Leaving from Zadar", kT: "Good to know", know: ["Bring a swimsuit, a towel and sunscreen.", "[Departure time: owners to confirm]", "[Cancellation terms: owners to confirm]"] }
+};
+// Facts: agency listings and the company's own GetYourGuide listing (December 2026). Seats are made up.
+const B = (hr, en) => ({ hr, en }), tdo = s => String(s).replace(/\[[^\]]+\]/g, m => `<span class="todo">${m}</span>`);
+const li = a => a.map(x => `<li>${tdo(x)}</li>`).join("");
+const shift = k => { const d = new Date($("day").value + "T12:00:00"); d.setDate(d.getDate() + k); return d; };
+const dayName = d => { const s = d.toLocaleDateString(T[lang].loc, { weekday: "long", day: "numeric", month: "long" }); return s[0].toUpperCase() + s.slice(1); };
+const tbl = (h, r) => { $("ch").innerHTML = `<tr>${h.map((x, i) => i ? `<th scope="col">${x}</th>` : "<td></td>").join("")}</tr>`; $("cb").innerHTML = r.map(q => `<tr>${q.map((x, i) => i ? `<td>${tdo(x)}</td>` : `<th scope="row">${x}</th>`).join("")}</tr>`).join(""); };
+const days = (n, p, h, base) => [0, 1, 2].map(k => { const L = T[lang], d = shift(k), s = base[(d.getDate() + d.getMonth()) % 7], q = typeof p === "function" ? p(d) : p; if (!q) return { id: "d" + k, title: dayName(d), meta: L.off, off: true, note: "" }; return { id: "d" + k, title: dayName(d), meta: `${h}, ${s ? L.seats(s) : L.sold.toLowerCase()}`, off: s < n, note: s < n ? (s ? L.few : "") : `<b>${eur(q * n)}</b><small>${eur(q)} × ${n}</small>`, sum: `${dayName(d)}, ${eur(q * n)}` }; });
+const tourOptions = () => [["trip", T[lang].trip]];
+const getRows = n => days(n, 65, T[lang].hrs, [28, 16, 44, 0, 11, 35, 7]);
+let opened = [];
+function render() {
+  const L = T[lang];
+  $("wins").innerHTML = L.wins.map(([k, t, d], i) => `<button type="button" class="win${opened[i] ? " op" : ""}" aria-pressed="${!!opened[i]}"><span class="fr">${pic(k, 700)}<span class="sh a"></span><span class="sh b"></span></span><span class="tx"><b>${t}</b><small>${d}</small></span></button>`).join("");
+  document.querySelectorAll(".win").forEach((w, i) => w.onclick = () => { opened[i] = !opened[i]; w.classList.toggle("op", opened[i]); w.setAttribute("aria-pressed", String(!!opened[i])); });
+  $("pr").textContent = eur(65); $("inc").innerHTML = li(L.inc); tbl(L.th, L.tt); $("know").innerHTML = li(L.know);
+}
+const AUTHOR = "Mauro Nicolau Rossi, Rossi Tech", DEFAULT_LANG = "hr"; // concept opens in the country's language; the final site opens in English
+const $ = id => document.getElementById(id), L2 = (hr, en) => ({ hr, en });
+const pl = (n, a, b, c) => { const x = n % 10, y = n % 100; return x === 1 && y !== 11 ? a : x >= 2 && x <= 4 && (y < 12 || y > 14) ? b : c; };
+const COMMON = {
+  hr: { concept: `Dizajnerski koncept za ${NAME}. Autor koncepta: ${AUTHOR}. Ovo nije službena web stranica ${NAME}.`, photoNote: "Fotografije su ilustrativne (Unsplash). Na pravoj stranici koriste se vaše fotografije.",
+    book: "Rezerviraj", tourL: "Izlet", dayL: "Datum", peopleL: "Osobe", needDay: "Odaberite datum izleta.", peopleN: n => `${n} ${pl(n, "osoba", "osobe", "osoba")}`,
+    seats: n => `slobodnih mjesta: ${n}`, sold: "Popunjeno za taj dan", few: "Premalo mjesta za vašu grupu", contBtn: "Nastavi na podatke gosta", final: "Pregled koncepta: u ovom koraku gost upisuje svoje podatke i potvrđuje rezervaciju. Ništa nije poslano.",
+    resHead: (d, n) => `${d}, ${n} ${pl(n, "osoba", "osobe", "osoba")}`, chosen: s => `Odabrano: ${s}`, waBtn: "Pišite na WhatsApp", mapsBtn: "Otvori kartu", gNote: "Karta se otvara na Googleu, koji pritom može postaviti kolačiće.", loc: "hr-HR" },
+  en: { concept: `Design concept for ${NAME}, prepared by ${AUTHOR}. This is not the official website of ${NAME}.`, photoNote: "Photos are illustrative (Unsplash). The live site uses your own photos.",
+    book: "Book", tourL: "Tour", dayL: "Date", peopleL: "People", needDay: "Please choose a date for your tour.", peopleN: n => `${n} ${n === 1 ? "person" : "people"}`,
+    seats: n => `${n} ${n === 1 ? "seat" : "seats"} left`, sold: "Fully booked that day", few: "Not enough seats for your group", contBtn: "Continue to guest details", final: "Concept preview: at this step the guest enters their details and confirms the booking. Nothing was sent.",
+    resHead: (d, n) => `${d}, ${n} ${n === 1 ? "person" : "people"}`, chosen: s => `Chosen: ${s}`, waBtn: "Message on WhatsApp", mapsBtn: "Open the map", gNote: "The map opens on Google, which may set cookies.", loc: "en-GB" }
+};
+for (const l of ["hr", "en"]) T[l] = { ...COMMON[l], ...T[l] };
+let lang = DEFAULT_LANG, pick = null;
+const eur = n => { const s = n.toLocaleString(T[lang].loc, { maximumFractionDigits: 0 }); return lang === "en" ? `€${s}` : `${s} €`; };
+const ph = s => s[0] === "[" ? `<span class="todo">${s}</span>` : s;
+const setPhoto = el => { const w = +el.dataset.w, u = n => `https://images.unsplash.com/photo-${PHOTOS[el.dataset.photo]}?auto=format&fit=crop&w=${n}&q=72`; el.sizes = el.dataset.sizes || (w >= 1600 ? "100vw" : "(max-width: 680px) 92vw, 600px"); el.srcset = `${u(w / 2)} ${w / 2}w, ${u(w)} ${w}w`; el.src = u(w); };
+const pic = (k, w = 1000) => `<img data-photo="${k}" data-w="${w}" alt="" loading="lazy">`;
+function results() {
+  const L = T[lang], n = +$("people").value, d = new Date($("day").value + "T12:00:00").toLocaleDateString(L.loc, { weekday: "long", day: "numeric", month: "long" });
+  $("resHead").textContent = L.resHead(d[0].toUpperCase() + d.slice(1), n);
+  const rows = getRows(n, $("tourSel").value);
+  if (pick === null || rows.every(r => r.id !== pick || r.off)) pick = rows.filter(r => !r.off).length === 1 ? rows.find(r => !r.off).id : null;
+  $("rows").innerHTML = rows.map(r => `<li class="${r.off ? "off" : ""}"><input type="radio" name="pick" id="r-${r.id}" value="${r.id}"${r.off ? " disabled" : ""}${pick === r.id ? " checked" : ""}><label for="r-${r.id}"><strong>${r.title}</strong><span class="meta">${r.meta}</span><span class="n">${r.note}</span></label></li>`).join("");
+  document.querySelectorAll("#rows input").forEach(i => i.onchange = () => { pick = i.value; sum(rows); }); sum(rows);
+}
+function sum(rows) { const r = rows.find(x => x.id === pick); $("status").textContent = r ? T[lang].chosen(r.sum || r.title) : T[lang].choose; $("cont").disabled = !r; $("final").hidden = true; }
+function applyLang(n) {
+  lang = n; document.documentElement.lang = n; const L = T[n];
+  document.querySelectorAll("[data-i18n]").forEach(el => { if (!(el.dataset.i18n in L)) console.error("missing " + el.dataset.i18n); el.innerHTML = String(L[el.dataset.i18n]).replace(/\[[^\]]+\]/g, m => `<span class="todo">${m}</span>`); });
+  const t = $("tourSel").value, p = $("people").value || 2;
+  $("tourSel").innerHTML = tourOptions().map(([v, x]) => `<option value="${v}">${x}</option>`).join(""); if (t) $("tourSel").value = t;
+  $("people").innerHTML = [...Array(12)].map((_, i) => `<option value="${i + 1}">${L.peopleN(i + 1)}</option>`).join(""); $("people").value = p;
+  render(); hook();
+  document.querySelectorAll("#langMenu button").forEach(b => { b.setAttribute("aria-current", String(b.dataset.lang === n)); if (b.dataset.lang === n) $("langFlag").innerHTML = b.querySelector("svg").outerHTML; });
+  $("langCode").textContent = n.toUpperCase(); $("msg").hidden = true; if (!$("results").hidden) results();
+  try { localStorage.setItem(SLUG + "-lang", n); } catch (e) {}
+}
+function hook() {
+  document.querySelectorAll("img[data-photo]:not([src])").forEach(setPhoto);
+  document.querySelectorAll("[data-tour]").forEach(a => a.onclick = () => { $("tourSel").value = a.dataset.tour; pick = null; if (!$("results").hidden) results(); });
+  document.querySelectorAll("[data-maps]").forEach(a => { a.href = MAPS_URL; a.target = "_blank"; a.rel = "noopener"; });
+  document.querySelectorAll("[data-wa]").forEach(a => { a.href = "https://wa.me/" + WA; a.target = "_blank"; a.rel = "noopener"; });
+}
+const menu = o => { $("langMenu").hidden = !o; $("langNow").setAttribute("aria-expanded", String(o)); };
+$("langNow").addEventListener("click", () => menu($("langMenu").hidden));
+document.querySelectorAll("#langMenu button").forEach(b => b.addEventListener("click", () => { applyLang(b.dataset.lang); menu(false); $("langNow").focus(); }));
+document.addEventListener("click", e => { if (!$("langs").contains(e.target)) menu(false); });
+document.addEventListener("keydown", e => { if (e.key === "Escape" && !$("langMenu").hidden) { menu(false); $("langNow").focus(); } });
+$("day").min = new Date().toISOString().slice(0, 10);
+$("bar").addEventListener("submit", e => { e.preventDefault(); if (!$("day").value) { $("msg").textContent = T[lang].needDay; $("msg").hidden = false; $("day").focus(); return; } $("msg").hidden = true; $("results").hidden = false; results(); $("results").scrollIntoView({ block: "nearest" }); });
+["people", "day", "tourSel"].forEach(i => $(i).addEventListener("change", () => { if ($("day").value && !$("results").hidden) results(); }));
+$("cont").addEventListener("click", () => { $("final").hidden = false; });
+let saved = DEFAULT_LANG; try { saved = localStorage.getItem(SLUG + "-lang") || DEFAULT_LANG; } catch (e) {}
+applyLang(T[saved] ? saved : DEFAULT_LANG);
+
+const openAll = () => [0, 1, 2, 3].forEach(i => setTimeout(() => { const w = document.querySelectorAll(".win")[i]; if (!opened[i]) { opened[i] = true; w.classList.add("op"); w.setAttribute("aria-pressed", "true"); } }, 400 + i * 450));
+if ("IntersectionObserver" in window) { const io = new IntersectionObserver(e => { if (e.some(x => x.isIntersecting)) { io.disconnect(); openAll(); } }, { threshold: .35 }); io.observe($("wins")); } else openAll();
+</script><script>
+const barTour = v => ["loj", T[lang].hrs];
+(() => {
+  const bar = document.getElementById("bar"), get = id => document.getElementById(id), up = s => s[0].toUpperCase() + s.slice(1);
+  const cal = '<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M2.5 4.5h15v13h-15zM2.5 8.5h15M6.5 2v4M13.5 2v4"/></svg>', dn = '<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M5 7.5l5 5 5-5"/></svg>', pin = '<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M10 18s6-5.6 6-10A6 6 0 0 0 4 8c0 4.400 6 10 6 10z"/><circle cx="10" cy="8" r="2.200"/></svg>';
+  const box = {};
+  ["tourSel", "from", "day", "people"].forEach(id => { const c = get(id); if (!c) return; const s = document.createElement("span"); s.className = "pick"; c.before(s);
+    s.innerHTML = (id === "tourSel" ? '<img alt="">' : id === "from" ? pin : "<b></b>") + "<i></i>" + (id === "day" ? cal : dn); s.append(c); box[id] = s; });
+  bar.classList.add("pretty");
+  const day = get("day");
+  if (!day.value) { // opens on tomorrow in season, otherwise on 1 June
+    const t = new Date(); t.setDate(t.getDate() + 1); const m = t.getMonth(), y = t.getFullYear(), p = n => String(n).padStart(2, "0");
+    day.value = m > 3 && m < 9 ? `${y}-${p(m + 1)}-${p(t.getDate())}` : `${m > 8 ? y + 1 : y}-06-01`;
+  }
+  day.addEventListener("click", () => { try { day.showPicker(); } catch (e) {} });
+  const text = c => c.options[c.selectedIndex] ? c.options[c.selectedIndex].text : "";
+  function draw() {
+    const loc = T[lang].loc || T[lang].dateLocale, d = day.value ? new Date(day.value + "T12:00:00") : null, tour = get("tourSel"), n = get("people").value;
+    const [photo, small] = barTour(tour.value), id = String(PHOTOS[photo]).replace(/^photo-/, ""), src = `https://images.unsplash.com/photo-${id}?auto=format&fit=crop&w=180&h=170&q=70`, im = box.tourSel.querySelector("img");
+    if (im.src !== src) im.src = src;
+    box.tourSel.querySelector("i").innerHTML = `<span>${text(tour)}</span>${small ? `<small>${small}</small>` : ""}`;
+    if (box.from) box.from.querySelector("i").textContent = text(get("from"));
+    box.day.querySelector("b").textContent = d ? d.getDate() : "–";
+    box.day.querySelector("i").innerHTML = d ? `${up(d.toLocaleDateString(loc, { month: "long" }))} ${d.getFullYear()}<small>${up(d.toLocaleDateString(loc, { weekday: "long" }))}</small>` : "";
+    box.people.querySelector("b").textContent = n; box.people.querySelector("i").textContent = text(get("people")).replace(/^\d+\s*/, "");
+  }
+  const before = applyLang; applyLang = l => { before(l); draw(); };
+  bar.addEventListener("change", draw); document.addEventListener("click", e => { if (e.target.closest("[data-tour]")) setTimeout(draw); }); draw();
+})();
+</script>
+</body></html>
