@@ -283,7 +283,7 @@ const T = { hr: {
     prev: "Prethodna soba", next: "Sljedeća soba", price: "[cijena po noći]", choose: "Provjeri dostupnost", roomsT: "Sobe",
     from: p => `od ${p} € po noći`, total: s => `, ukupno od ${eur(s, "hr-HR")} €`,
     quote: "[Rečenica vlasnika o kući i gostima]", quoteBy: "[Ime vlasnika]",
-    infoT: "Dobro je znati", whereT: "Kako do nas", waBtn: "Pišite na WhatsApp", mapsBtn: "Karta i recenzije na Googleu", gNote: "Karta se otvara na Googleu, koji pritom može postaviti kolačiće.",
+    infoT: "Dobro je znati", whereT: "Kako do nas", waBtn: "Pišite na WhatsApp", callBtn: "Nazovite nas", mapsBtn: "Karta i recenzije na Googleu", gNote: "Karta se otvara na Googleu, koji pritom može postaviti kolačiće.",
     resHead: (a, b, n) => `${a} – ${b}, ${n} ${pl(n, "noć", "noći", "noći")}`, resNote: "Primjer: dostupnost je ovdje izmišljena. Na pravoj stranici sobe i cijene dolaze izravno iz sustava za rezervacije.",
     upTo: n => `do ${n} ${pl(n, "osobe", "osobe", "osoba")}`, free: n => `slobodno: ${n}`, rooms: n => `${n} ${pl(n, "soba", "sobe", "soba")}`, roomI: i => `Soba ${i}:`, ppl: n => `${n} ${pl(n, "osoba", "osobe", "osoba")}`, less: "Jedna soba manje", more: "Jedna soba više",
     placed: (a, g) => `Raspoređeno gostiju: ${a} od ${g}`, contBtn: "Nastavi na podatke gosta", final: "Pregled koncepta: u ovom koraku gost upisuje svoje podatke i potvrđuje rezervaciju. Ništa nije poslano.",
@@ -296,7 +296,7 @@ const T = { hr: {
     prev: "Previous room", next: "Next room", price: "[price per night]", choose: "Check availability", roomsT: "Rooms",
     from: p => `from €${p} per night`, total: s => `, total from €${eur(s, "en-GB")}`,
     quote: "[A sentence from the owner about the house and its guests]", quoteBy: "[Owner's name]",
-    infoT: "Good to know", whereT: "Find us", waBtn: "Message on WhatsApp", mapsBtn: "Map and reviews on Google", gNote: "The map opens on Google, which may set cookies.",
+    infoT: "Good to know", whereT: "Find us", waBtn: "Message on WhatsApp", callBtn: "Call us", mapsBtn: "Map and reviews on Google", gNote: "The map opens on Google, which may set cookies.",
     resHead: (a, b, n) => `${a} – ${b}, ${n} ${n === 1 ? "night" : "nights"}`, resNote: "Example: the availability here is made up. On the live site, rooms and prices come straight from the booking system.",
     upTo: n => `up to ${n} ${n === 1 ? "guest" : "guests"}`, free: n => `${n} available`, rooms: n => `${n} ${n === 1 ? "room" : "rooms"}`, roomI: i => `Room ${i}:`, ppl: n => `${n} ${n === 1 ? "guest" : "guests"}`, less: "One room fewer", more: "One room more",
     placed: (a, g) => `Guests placed: ${a} of ${g}`, contBtn: "Continue to guest details", final: "Concept preview: this is where the guest enters their details and confirms the booking. Nothing has been sent.",
@@ -311,7 +311,7 @@ const $ = id => document.getElementById(id);
 // Each room shows several photos that cross-fade like the hero (illustrative until the hotel sends its own)
 const BATH = ["1797679330651-bdc4ae24a529", "1771681744660-d3ff70bc24a2", "1797673862480-1c2a74229ccb", "1714399417136-d328f3ea14c7", "1687951276836-06efbfda608b", "1619440322305-c1ee69001e1d"], DETAIL = ["1753932847231-7949af383b98", "1532344214108-1b6d425db572", "1630660664869-c9d3cc676880", "1570974802254-4b0ad1a755f5", "1496417263034-38ec4f0b665a"];
 const SHIFT = typeof ROOM_SHIFT === "number" ? ROOM_SHIFT : 0;
-ROOMS.forEach((r, i) => { PHOTOS[r.id + "_b"] = "photo-" + BATH[(i + SHIFT) % BATH.length]; PHOTOS[r.id + "_d"] = "photo-" + DETAIL[(i + SHIFT) % DETAIL.length]; });
+ROOMS.forEach((r, i) => { PHOTOS[r.id + "_b"] = PHOTOS[r.id + "_b"] || "photo-" + BATH[(i + SHIFT) % BATH.length]; PHOTOS[r.id + "_d"] = PHOTOS[r.id + "_d"] || "photo-" + DETAIL[(i + SHIFT) % DETAIL.length]; });
 const figure = r => `<figure class="fade"><img data-photo="${r.id}" data-w="1400" alt="" loading="lazy" class="on"><img data-photo="${r.id}_b" data-w="1000" alt="" loading="lazy"><img data-photo="${r.id}_d" data-w="1000" alt="" loading="lazy"><span class="ticks" aria-hidden="true"><i class="on"></i><i></i><i></i></span><figcaption>${r.tag[lang]}</figcaption></figure>`;
 let lang = DEFAULT_LANG, picks = {};
 const iso = d => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
