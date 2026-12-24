@@ -276,10 +276,12 @@ const EN = { heroTitle: "Park here, then see the town", heroText: "Rooms with fr
   bfT: "Breakfast from 7:30 to 10:30", bfP: "We serve it every morning. [Owners to confirm the price]",
   nearT: "Nearby", nearP: "Close to town and to Krka.", whereP: "Two kilometres from the old town.",
   facts: [["Check-in", "15:00 – 20:00"], ["Check-out", "8:00 – 10:30"], ["Parking", "free, at the house"], ["Breakfast", "7:30 – 10:30"], ["Quiet hours", "21:00 – 8:00"], ["Pets", "not allowed"], ["We speak", "Croatian and English"], ["Split Airport", "56 km"]] };
-const go = () => { $("car").style.left = (100 / 6) * (sel * 2 + 1) + "%"; };
+const go = () => { const b = $("bays").children[sel]; if (b) $("car").style.left = b.offsetLeft + b.offsetWidth / 2 + "px"; };
+addEventListener("resize", go); addEventListener("load", go);
 function extra(L) {
-  only(); go(); document.querySelector('[data-i18n="bfP"]').innerHTML = L.bfP.replace(/\[[^\]]+\]/, x => `<span class="todo">${x}</span>`);
+  only(); document.querySelector('[data-i18n="bfP"]').innerHTML = L.bfP.replace(/\[[^\]]+\]/, x => `<span class="todo">${x}</span>`);
   $("bays").innerHTML = ROOMS.map((r, i) => `<button type="button" class="bay" data-i="${i}" aria-pressed="${i === sel}"><b>${r.name[lang]}<small>${r.tag[lang]}</small></b></button>`).join("");
+  go();
   $("bays").querySelectorAll(".bay").forEach(b => b.onclick = () => { sel = +b.dataset.i; only(); go(); $("bays").querySelectorAll(".bay").forEach(x => x.setAttribute("aria-pressed", String(+x.dataset.i === sel))); });
 }
 

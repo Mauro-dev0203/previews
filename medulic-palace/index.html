@@ -196,7 +196,7 @@
   .easel { position: relative; } .easel::before { content: ""; position: absolute; top: -46px; left: 50%; width: 10px; height: 60px; background: #A97B4C; }
   .houses2 .g { display: grid; grid-template-columns: 1fr 1fr; gap: 0; margin-top: 2.6rem; border-top: 1px solid var(--line); } .houses2 .g > div { padding: 2rem 2.4rem 0 0; } .houses2 .g > div + div { border-left: 1px solid var(--line); padding: 2rem 0 0 2.4rem; } .houses2 p { margin: .7rem 0 0; }
   .near { background: #fff; padding-top: 0; }
-  @media (max-width: 680px) { .mark { font-size: 1.5rem; } .houses2 .g { grid-template-columns: minmax(0,1fr); } .houses2 .g > div + div { border-left: 0; border-top: 1px solid var(--line); margin-top: 2rem; padding-left: 0; } .houses2 .g > div { padding-right: 0; } }
+  @media (max-width: 680px) { .mark { font-size: 1.5rem; } .houses2 .g { grid-template-columns: minmax(0,1fr); } .houses2 .g > div + div { border-left: 0; border-top: 1px solid var(--line); margin-top: 2rem; padding-left: 0; } .houses2 .g > div { padding-right: 0; } } @media (max-width: 860px) { .easel::before { display: none; } }
 
   .solo #track { margin: 0; } .solo .room { display: block; text-align: left; } .solo .room img { width: 100%; height: clamp(280px, 34vw, 440px); object-fit: cover; } .solo .room h3 { margin-top: 1.3rem; } .solo .room p { margin: .5rem 0 1.2rem; max-width: 36rem; } .solo .pause.in { margin: 1.2rem 0 0; }
   .solo .duo { display: grid; grid-template-columns: 1fr 1.25fr; gap: clamp(2rem, 5vw, 4.5rem); align-items: center; margin-top: 2.8rem; } .lead { max-width: 40rem; margin: 1rem 0 0; }
