@@ -67,7 +67,7 @@ footer strong { display: block; font-family: var(--display); font-weight: var(--
 
 h1, h2 { letter-spacing: -.03em; }
 .top2 { background: #FFC72C; } .top2 .btn { background: var(--ink); color: #fff; } .top2 .copy { display: grid; grid-template-columns: 1.5fr 1fr; gap: 1rem 4rem; align-items: end; padding-block: 2.2rem 2.4rem; } .top2 h1 { font-size: clamp(3rem, 7.6vw, 6.6rem); line-height: .94; } .top2 .copy p { margin: 0 0 .4rem; font-size: 1.2rem; font-weight: 500; }
-.shot { width: 100%; height: min(52vh, 520px); min-height: 340px; object-fit: cover; object-position: 50% 72%; }
+.shot { width: 100%; height: min(52vh, 520px); min-height: 340px; object-fit: cover; object-position: 50% 40%; }
 .barbox { background: #fff; color: var(--ink); padding: 1.5rem; margin-top: -78px; position: relative; z-index: 2; }
 .barbox { border-radius: 18px; box-shadow: 0 24px 60px rgba(27,51,80,.22); }
 .perch { position: relative; height: 92px; margin-top: 1.6rem; } .perch svg { position: absolute; bottom: -7px; left: 0; width: 104px; height: 80px; transition: left .55s cubic-bezier(.3,1.5,.6,1); }
@@ -123,7 +123,7 @@ form.bar.pretty .btn { height: 78px; padding-inline: 1.7rem; font-size: 1.05rem;
 <script>
 const SLUG = "dubrovnik-boat-excursions", NAME = "Dubrovnik Boat Excursions", WA = "385981787177";
 const MAPS_URL = "https://www.google.com/maps/search/?api=1&query=Vrh+sela+9%2C+Zaton+Veliki";
-const PHOTOS = { hero: "1634577619871-293e993f467b", kol: "1654690678405-b38dd2fa5fe5", lop: "1661506664128-b77c237b70b4", sip: "1661591882910-826c5de39ead", fish: "1682970078946-22576389f45d", rent: "1783757248175-19d15e0b40f7", party: "1758632535370-f5954a9686c1" };
+const PHOTOS = { hero: "1741375003498-1173bb599f30", kol: "1654690678405-b38dd2fa5fe5", lop: "1661506664128-b77c237b70b4", sip: "1661591882910-826c5de39ead", fish: "1682970078946-22576389f45d", rent: "1783757248175-19d15e0b40f7", party: "1758632535370-f5954a9686c1" };
 const T = {
   hr: { nIsl: "Tri otoka", nEat: "Ručak", nMore: "Najam i zabava", h1: "Isključi mozak, danas si na moru", lede: "Koločep, Lopud i Šipan starinskim brodom, s ručkom, pićem i prijevozom od hotela.", checkBtn: "Provjeri mjesta",
     c3: "Tri otoka s ručkom", c3s: "Cijeli dan, Elafiti", rent: "Najam cijelog broda", rentS: "Ruta po dogovoru", party: "Zabava na brodu", partyS: "Za grupe, na upit", resNote: "Primjer: slobodna mjesta ovdje su izmišljena. Na pravoj stranici dolaze iz vašeg kalendara.", choose: "Odaberite dan.", chooseB: "Odaberite brod.", pp: "[cijena po osobi]", pb: "[cijena po brodu]", incl: "ručak, piće i prijevoz uključeni", cap: "[broj mjesta]",
