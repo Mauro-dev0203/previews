@@ -273,7 +273,7 @@ const EN = { heroTitle: "Up the steps, and you're home", heroText: "A small fami
   aT: "Fruit, biscuits and tea when you arrive", aP: "In their reviews, guests keep mentioning their host Anna and her welcome. [Owners to confirm the name and greeting]", inroom: ["Fridge, microwave and kettle", "Air conditioning, TV and Wi-Fi", "Beach towels", "A cot for €5 per night"],
   nearT: "Nearby", nearP: "Everything is on foot, and the sea is closer than you think.", whereP: "Old town, Antuninska street. Steps lead to the house, and cars stay outside the walls.",
   facts: [["Check-in", "from 14:00"], ["Check-out", "by 10:00"], ["Children", "welcome"], ["Pets", "not allowed"], ["Breakfast", "<span class='todo'>[owners to confirm]</span>"], ["We speak", "Croatian, English, Italian"]] };
-const upS = new Set();
+const upS = new Set([1]);
 function extra(L) {
   $("inroom").innerHTML = L.inroom.map(x => `<li>${x}</li>`).join(""); document.querySelector('[data-i18n="aP"]').innerHTML = mk(L.aP);
   [...$("track").children].forEach((c, i) => { c.classList.toggle("up", upS.has(i)); const b = document.createElement("button"); b.type = "button"; b.className = "sheet"; b.setAttribute("aria-label", `${L.lift}: ${ROOMS[i].name[lang]}`); b.innerHTML = `<span>${L.emb[i]}</span>`; b.onclick = () => { upS.add(i); c.classList.add("up"); c.querySelector("a").focus({ preventScroll: true }); }; c.append(b); });
