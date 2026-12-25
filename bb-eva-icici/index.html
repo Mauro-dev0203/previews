@@ -1,0 +1,423 @@
+<!DOCTYPE html>
+<html lang="hr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex, nofollow">
+<title>B&amp;B Eva, Ičići (design concept)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="preconnect" href="https://images.unsplash.com">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+  
+  * { box-sizing: border-box; }
+  [hidden] { display: none !important; }
+  html { scroll-behavior: smooth; scroll-padding-top: 84px; }
+  body { margin: 0; color: var(--text); background: #fff; font-family: var(--body); font-size: 1.12rem; line-height: 1.65; }
+  img { display: block; max-width: 100%; filter: saturate(.82); }
+  a { color: inherit; }
+  :focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; }
+  .wrap { width: min(1140px, 100% - 2.5rem); margin-inline: auto; }
+  h1, h2, h3 { font-family: var(--display); font-weight: 400; margin: 0; color: var(--main); line-height: 1.15; text-wrap: balance; }
+  h2 { font-size: clamp(1.9rem, 3.4vw, 2.7rem); }
+  h3 { font-size: 1.6rem; }
+  section { padding-block: clamp(4.5rem, 9vw, 7.5rem); }
+  .center { text-align: center; }
+  .center p { max-width: 38rem; margin: 1.3rem auto 0; }
+  .btn { display: inline-flex; align-items: center; justify-content: center; min-height: 48px; font: inherit; font-weight: 600; text-decoration: none; border: 1px solid var(--main); padding: .5rem 1.5rem; cursor: pointer; background: var(--main); color: #fff; }
+  .btn:hover { background: var(--dark); }
+  .btn.line { background: transparent; color: var(--main); }
+  .btn.line:hover { background: var(--main); color: #fff; }
+  .todo { color: #6A4E00; background: #FFF6D6; border: 1px dashed #C79A1B; padding: 0 .35rem; font-size: .92em; }
+
+  .concept { background: var(--main); color: #fff; font-size: .86rem; line-height: 1.45; }
+  .concept .wrap { display: flex; gap: 1rem; align-items: center; justify-content: space-between; padding-block: .45rem; }
+  .langs { position: relative; }
+  .langs button { display: flex; align-items: center; gap: .55rem; font: inherit; font-weight: 600; border: 0; cursor: pointer; }
+  .langs svg { width: 24px; height: 16px; box-shadow: 0 0 0 1px rgba(0,0,0,.18); flex: none; display: block; }
+  .langs .arrow { width: 12px; height: 8px; box-shadow: none; }
+  .lang-now { color: inherit; background: rgba(255,255,255,.12); padding: .4rem .7rem; min-height: 36px; }
+  .lang-now[aria-expanded="true"] .arrow { transform: rotate(180deg); }
+  .lang-menu { position: absolute; right: 0; top: calc(100% + 6px); z-index: 30; min-width: 170px; background: #fff; padding: .3rem; box-shadow: 0 14px 36px rgba(var(--sc),.25); font-size: 1rem; }
+  .lang-menu button { width: 100%; background: transparent; color: var(--main); padding: .6rem .7rem; }
+  .lang-menu button:hover, .lang-menu button[aria-current="true"] { background: var(--pale); }
+
+  .hero { position: relative; height: min(84vh, 800px); min-height: 600px; color: #fff; overflow: hidden; isolation: isolate; background: var(--main); }
+  .slide { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity 1.8s ease; z-index: -2; }
+  .slide.on { opacity: 1; }
+  .hero::after { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(180deg, rgba(var(--sc),.62), rgba(var(--sc),.22) 38%, rgba(var(--sc),.62)); }
+  .top { display: grid; grid-template-columns: 1fr auto 1fr; align-items: start; padding-top: 1.7rem; }
+  .top nav { display: flex; gap: 1.6rem; padding-top: .5rem; }
+  .top nav a { text-decoration: none; font-weight: 500; }
+  .top nav a:hover { text-decoration: underline; text-underline-offset: .35em; }
+  .mark { text-decoration: none; text-align: center; font-family: var(--display); font-size: 2.5rem; letter-spacing: .14em; line-height: 1; padding-left: .14em; }
+  .mark small { display: block; font-family: var(--body); font-size: .95rem; letter-spacing: 0; margin-top: .45rem; }
+  .top .btn { justify-self: end; background: #fff; color: var(--main); border-color: #fff; }
+  .top .btn:hover { background: #fff; }
+  .hero-copy { position: absolute; left: 0; right: 0; bottom: 9.5rem; text-align: center; padding-inline: 1.25rem; }
+  .hero h1 { color: #fff; font-size: clamp(2.4rem, 5.4vw, 4.2rem); }
+  .hero-copy p { margin: .8rem auto 0; max-width: 34rem; font-size: 1.2rem; }
+  .seal { position: absolute; right: max(1.25rem, calc((100% - 1140px) / 2)); top: 31%; width: 158px; height: 158px; border-radius: 50%; background: var(--main); color: #fff; display: grid; place-content: center; text-align: center; font-size: 1.05rem; line-height: 1.25; padding: .8rem; transform: rotate(-7deg); }
+  .seal .todo { margin-top: .4rem; font-size: .74rem; }
+  .pause { position: absolute; left: max(1.25rem, calc((100% - 1140px) / 2)); bottom: 7.6rem; width: 44px; height: 44px; border: 1px solid rgba(255,255,255,.7); background: rgba(var(--sc),.35); color: #fff; cursor: pointer; display: grid; place-content: center; }
+  .pause svg { width: 14px; height: 14px; }
+
+  .book { position: relative; z-index: 2; margin-top: -76px; }
+  form.card { background: #fff; box-shadow: 0 22px 60px rgba(var(--sc),.17); padding: 1.5rem; display: grid; grid-template-columns: 1.15fr 1.15fr 1fr auto; gap: 1rem; align-items: end; }
+  .f > span:first-child { display: block; font-weight: 500; margin-bottom: .35rem; }
+  .pick { position: relative; display: flex; align-items: center; gap: .8rem; height: 76px; border: 1px solid var(--line); padding: 0 1rem; color: var(--main); }
+  .pick:hover { border-color: var(--main); }
+  .pick:focus-within { outline: 3px solid var(--focus); outline-offset: 2px; }
+  .pick b { font-family: var(--display); font-weight: 400; font-size: 2.9rem; line-height: 1; min-width: 1.15em; font-variant-numeric: lining-nums; }
+  .pick i { font-style: normal; line-height: 1.25; font-weight: 600; flex: 1; }
+  .pick i small { display: block; font-weight: 400; color: var(--text); font-size: .98rem; }
+  .pick svg { width: 20px; height: 20px; flex: none; }
+  .pick input, .pick select { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer; font-size: 16px; }
+  form.card .btn { height: 76px; padding-inline: 1.8rem; }
+  .under { margin: .8rem 0 0; font-size: .95rem; text-align: center; }
+
+  .results { border: 1px solid var(--line); padding: 1.7rem; margin-top: 1.6rem; scroll-margin-top: 84px; }
+  .results > h3 { font-size: 1.7rem; }
+  .res-note { margin: .4rem 0 1rem; font-size: 1rem; }
+  .rows { list-style: none; margin: 0; padding: 0; }
+  .rows > li { display: grid; grid-template-columns: 96px 1fr auto; gap: .4rem 1.2rem; align-items: center; padding: 1rem 0; border-top: 1px solid var(--line); }
+  .rows img { width: 96px; height: 72px; object-fit: cover; }
+  .rows strong { display: block; color: var(--main); font-weight: 600; }
+  .rows .meta { font-size: 1rem; line-height: 1.4; }
+  .step { display: flex; align-items: center; gap: .4rem; }
+  .step button { width: 44px; height: 44px; font-size: 1.4rem; line-height: 1; border: 1px solid var(--main); background: #fff; color: var(--main); cursor: pointer; }
+  .step button:disabled { opacity: .35; cursor: not-allowed; }
+  .step output { min-width: 5.6rem; text-align: center; }
+  .occ { grid-column: 2 / -1; display: flex; flex-wrap: wrap; gap: .5rem 1.2rem; }
+  .occ:empty { display: none; }
+  .occ select { font: inherit; min-height: 40px; border: 1px solid var(--line); background: #fff; color: var(--main); padding: 0 .4rem; }
+  .sum { display: flex; flex-wrap: wrap; gap: .8rem 1.4rem; align-items: center; justify-content: space-between; border-top: 1px solid var(--main); padding-top: 1.2rem; }
+  .sum span { font-weight: 600; color: var(--main); }
+  .btn:disabled { background: #DCE2DF; border-color: #DCE2DF; color: #5C6863; cursor: not-allowed; }
+  .final { margin: 1rem 0 0; padding: .8rem 1rem; background: var(--pale); }
+
+  .rooms { background: var(--pale); padding-bottom: clamp(3.5rem, 7vw, 5.5rem); }
+  .track { display: flex; gap: 1.4rem; overflow-x: auto; scroll-snap-type: x mandatory; margin-top: 2.8rem; padding-inline: max(1.25rem, calc((100% - 980px) / 2)); scrollbar-width: none; }
+  .track::-webkit-scrollbar { display: none; }
+  .room { flex: 0 0 min(980px, 100%); scroll-snap-align: center; text-align: center; }
+  .room figure { margin: 0; position: relative; }
+  .room img { width: 100%; height: clamp(300px, 46vw, 540px); object-fit: cover; }
+  .room figcaption { position: absolute; right: 0; bottom: 0; background: var(--main); color: #fff; padding: .55rem 1.1rem; font-weight: 500; }
+  .room h3 { margin-top: 1.6rem; }
+  .room p { margin: .5rem auto 1.3rem; max-width: 34rem; }
+  .arrows { display: flex; justify-content: center; align-items: center; gap: 1.2rem; margin-top: 2rem; }
+  .arrows button { width: 48px; height: 48px; border: 1px solid var(--main); background: transparent; color: var(--main); cursor: pointer; display: grid; place-content: center; }
+  .arrows button:hover { background: var(--main); color: #fff; }
+  .arrows svg { width: 20px; height: 20px; }
+
+  .bf .wrap { display: grid; grid-template-columns: 1.15fr 1fr; gap: clamp(2rem, 6vw, 5rem); align-items: center; }
+  .bf img { width: 100%; aspect-ratio: 5 / 4; object-fit: cover; }
+  .bf p { margin: 1.2rem 0 0; }
+
+  .near { background: var(--pale); }
+  .cards { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 1.6rem; margin-top: 3rem; }
+  .cards figure { margin: 0; }
+  .cards img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; }
+  .cards strong { display: block; font-family: var(--display); font-weight: 400; font-size: 1.45rem; color: var(--main); margin-top: 1rem; line-height: 1.25; }
+
+  .quote p { font-family: var(--display); font-size: clamp(1.5rem, 2.8vw, 2.1rem); line-height: 1.6; }
+  .quote p + p { font-family: var(--body); font-size: 1.05rem; margin-top: 1rem; }
+  .quote { padding-block: clamp(4rem, 7vw, 6rem); }
+
+  .info { border-top: 1px solid var(--line); }
+  .info .wrap { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(2.5rem, 6vw, 5rem); }
+  dl { margin: 1.6rem 0 0; }
+  dl div { display: flex; justify-content: space-between; gap: 1.5rem; padding: .75rem 0; border-top: 1px solid var(--line); }
+  dt { font-weight: 600; color: var(--main); }
+  dd { margin: 0; text-align: right; }
+  .btns { display: flex; flex-wrap: wrap; gap: .8rem; margin-top: 1.6rem; }
+  .small { font-size: .95rem; margin-top: 1rem; }
+
+  footer { background: var(--main); color: #fff; font-size: 1rem; }
+  footer .wrap { padding-block: 2.8rem; display: flex; flex-wrap: wrap; gap: 1.5rem 4rem; justify-content: space-between; }
+  footer strong { display: block; font-family: var(--display); font-weight: 400; font-size: 1.9rem; letter-spacing: .14em; color: #fff; }
+
+  .stick { position: fixed; inset: 0 0 auto; z-index: 20; background: #fff; border-bottom: 1px solid var(--line); transform: translateY(-110%); visibility: hidden; transition: transform .25s, visibility .25s; }
+  .stick.on { transform: none; visibility: visible; }
+  .stick .wrap { display: flex; align-items: center; justify-content: space-between; height: 68px; }
+  .stick .mark { font-size: 1.5rem; color: var(--main); }
+
+  @media (max-width: 1080px) {
+    form.card { grid-template-columns: 1fr 1fr; }
+    form.card .btn { height: 60px; }
+    form.card .f:nth-child(3), form.card .btn { grid-column: auto; }
+    form.card .btn { height: 76px; padding-inline: 1rem; }
+  }
+  @media (max-width: 680px) {
+    body { font-size: 1.08rem; }
+    .top nav { display: none; }
+    .top { grid-template-columns: auto 1fr; align-items: center; }
+    .mark { text-align: left; font-size: 1.9rem; padding: 0; }
+    .hero { min-height: 640px; }
+    .hero-copy { bottom: 8.2rem; }
+    .hero-copy p { font-size: 1.1rem; }
+    .seal { width: 128px; height: 128px; font-size: .92rem; top: 21%; }
+    .pause { bottom: auto; top: 25%; }
+    .book { margin-top: -96px; }
+    form.card { padding: 1rem; gap: .8rem; }
+    .pick { padding: 0 .7rem; gap: .55rem; height: 70px; }
+    .pick b { font-size: 2.2rem; }
+    .pick i, .pick i small { font-size: .92rem; }
+    .pick svg { display: none; }
+    form.card .f:nth-child(3), form.card .btn { grid-column: 1 / -1; }
+    form.card .btn { height: 58px; }
+    .results { padding: 1.2rem; }
+    .rows > li { grid-template-columns: 72px 1fr; }
+    .rows img { width: 72px; }
+    .step, .occ { grid-column: 1 / -1; }
+    .bf .wrap, .info .wrap { grid-template-columns: minmax(0,1fr); }
+    .cards { grid-template-columns: minmax(0,1fr); gap: 2.4rem; }
+    .cards img { aspect-ratio: 1; }
+    .room { flex-basis: 100%; }
+  }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .slide, .stick { transition: none; } }
+  .room .fade { position: relative; overflow: hidden; } .fade img { opacity: 0; transition: opacity 1.4s ease; } .fade img:not(:first-child) { position: absolute; inset: 0; width: 100%; height: 100% !important; } .fade img.on { opacity: 1; }
+  .ticks { position: absolute; left: 1rem; bottom: 1rem; display: flex; gap: 6px; } .ticks i { width: 26px; height: 4px; border-radius: 2px; background: rgba(255,255,255,.55); box-shadow: 0 0 3px rgba(0,0,0,.4); } .ticks i.on { background: #fff; }
+  .pause.in { position: static; margin: 0; background: transparent; border-color: currentColor; color: var(--main); } #track + .pause.in { margin: 2rem auto 0; }
+  @media (prefers-reduced-motion: reduce) { .fade img { transition: none; } }
+
+  .grid-rooms { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 2rem 1.6rem; margin-top: 2.8rem; }
+  .grid-rooms .room { text-align: left; display: flex; flex-direction: column; align-items: flex-start; }
+  .grid-rooms .room figure { width: 100%; } .grid-rooms .room img { height: auto; aspect-ratio: 4 / 3; }
+  .grid-rooms .room p { margin: .5rem 0 1.2rem; } .grid-rooms .room .btn { margin-top: auto; }
+  .scroll { overflow-x: auto; margin-top: 2.4rem; }
+  table { border-collapse: collapse; width: 100%; min-width: 620px; background: #fff; text-align: left; }
+  th, td { border: 1px solid var(--line); padding: .8rem 1rem; vertical-align: top; } th { color: var(--main); font-weight: 600; }
+  @media (max-width: 680px) { .grid-rooms { grid-template-columns: minmax(0,1fr); } }
+
+  :root { --main: #12607F; --dark: #0B4660; --sc: 8,54,74; --text: #4C6069; --pale: #FFF9E3; --line: #D6E3E6; --focus: #E0701F; --display: 'Baloo 2', system-ui, sans-serif; --body: 'Nunito', system-ui, sans-serif; }
+  h1, h2, h3 { font-weight: 700; line-height: 1.08; } .mark { letter-spacing: -.01em; font-weight: 800; font-size: 4rem; line-height: .8; padding: 0; } .stick .mark { font-size: 1.9rem; line-height: 1; } footer strong { letter-spacing: 0; font-weight: 800; } .pick b { font-weight: 700; } .seal { background: #F4C52C; color: #0B4660; font-weight: 700; } .seal .todo { font-weight: 400; } h2 { font-size: clamp(2.1rem, 4vw, 3.1rem); }
+  .lawn { background: #fff; } .yard { position: relative; margin-top: 2.6rem; border-radius: 22px; overflow: hidden; padding: 2.2rem 1.4rem 1.8rem; background: repeating-linear-gradient(90deg, #7DB65A 0 60px, #74AD52 60px 120px); } .pool2 { position: relative; height: 150px; border-radius: 75px; border: 12px solid #F6F0DF; margin: 0 6% 1.6rem; background: #38B6D2; overflow: hidden; } .pool2 svg { position: absolute; inset: 0; width: 100%; height: 100%; } .pool2 path { animation: rip 6s ease-in-out infinite alternate; } @keyframes rip { to { transform: translateX(26px); } }
+  .umbs { display: grid; grid-template-columns: repeat(5, 1fr); gap: 1rem; } .um { font: inherit; font-weight: 700; color: #133F1B; background: none; border: 0; padding: 0; cursor: pointer; line-height: 1.2; } .um .o { position: relative; display: block; aspect-ratio: 1; max-width: 190px; margin: 0 auto .5rem; } .um svg { position: absolute; inset: 0; width: 100%; height: 100%; filter: drop-shadow(12px 16px 5px rgba(20,60,20,.4)); transition: transform .55s cubic-bezier(.3,1.5,.5,1), opacity .3s; } .um .op { transform: scale(.18) rotate(-70deg); opacity: 0; } .um .sh { transform: scale(1.5); } .um:hover .sh { transform: scale(1.75) rotate(12deg); } .um[aria-pressed="true"] .op { transform: none; opacity: 1; } .um[aria-pressed="true"] .sh { opacity: 0; } .um em { font-style: normal; background: #fff; border-radius: 20px; padding: .25rem .8rem; display: inline-block; } .um[aria-pressed="true"] em { background: #0B4660; color: #fff; }
+  .solo.lawn #track { margin-top: 2.4rem; }
+  .solo.lawn .room { display: grid; grid-template-columns: 1.45fr 1fr; gap: 0 3rem; } .solo.lawn .room[hidden] { display: none; } .solo.lawn .room figure { grid-row: 1 / 5; } .solo.lawn .room h3 { align-self: end; font-size: 2.1rem; } .solo.lawn .room .btn { justify-self: start; align-self: start; }
+  @media (max-width: 860px) { .solo.lawn .room { grid-template-columns: minmax(0,1fr); } .solo.lawn .room figure { grid-row: auto; } }
+  .bf { background: var(--pale); }
+  @media (max-width: 860px) { .umbs { grid-template-columns: repeat(6, 1fr); } .um { grid-column: span 2; } .um:nth-child(4) { grid-column: 2 / span 2; } }
+  @media (max-width: 680px) { .mark { font-size: 3.2rem; } .pool2 { height: 100px; } .yard { padding: 1.4rem .7rem; } .um { font-size: .9rem; } .um em { padding: .25rem .5rem; border-radius: 12px; } } @media (prefers-reduced-motion: reduce) { .pool2 path { animation: none; } .um svg { transition: none; } }
+
+  .solo #track { margin: 0; } .solo .room { display: block; text-align: left; } .solo .room img { width: 100%; height: clamp(280px, 34vw, 440px); object-fit: cover; } .solo .room h3 { margin-top: 1.3rem; } .solo .room p { margin: .5rem 0 1.2rem; max-width: 36rem; } .solo .pause.in { margin: 1.2rem 0 0; }
+  .solo .duo { display: grid; grid-template-columns: 1fr 1.25fr; gap: clamp(2rem, 5vw, 4.5rem); align-items: center; margin-top: 2.8rem; } .lead { max-width: 40rem; margin: 1rem 0 0; }
+  @media (max-width: 860px) { .solo .duo { grid-template-columns: minmax(0,1fr); } }
+</style></head><body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+    <!-- Flags -->
+    <symbol id="fl-hr" viewBox="0 0 30 20"><rect width="30" height="20" fill="#171796"/><rect width="30" height="13.33" fill="#fff"/><rect width="30" height="6.67" fill="#FF0000"/><g transform="translate(12 4.5)"><path d="M0 0 H6 V5 Q6 8.5 3 9.5 Q0 8.5 0 5 Z" fill="#fff" stroke="#FF0000" stroke-width=".4"/><g fill="#FF0000"><rect x="0" y="0" width="1.5" height="1.5"/><rect x="3" y="0" width="1.5" height="1.5"/><rect x="1.5" y="1.5" width="1.5" height="1.5"/><rect x="4.5" y="1.5" width="1.5" height="1.5"/><rect x="0" y="3" width="1.5" height="1.5"/><rect x="3" y="3" width="1.5" height="1.5"/><rect x="1.5" y="4.5" width="1.5" height="1.5"/><rect x="4.5" y="4.5" width="1.5" height="1.5"/><rect x="0" y="6" width="1.5" height="1.5"/><rect x="3" y="6" width="1.5" height="1.5"/><rect x="1.5" y="7.5" width="1.5" height="1.5"/></g></g></symbol>
+    <symbol id="fl-gb" viewBox="0 0 60 30"><clipPath id="gbc"><path d="M0 0 V30 H60 V0 Z"/></clipPath><clipPath id="gbt"><path d="M30 15 H60 V30 Z V30 H0 Z H0 V0 Z V0 H60 Z"/></clipPath><g clip-path="url(#gbc)"><path d="M0 0 V30 H60 V0 Z" fill="#012169"/><path d="M0 0 L60 30 M60 0 L0 30" stroke="#fff" stroke-width="6"/><path d="M0 0 L60 30 M60 0 L0 30" clip-path="url(#gbt)" stroke="#C8102E" stroke-width="4"/><path d="M30 0 V30 M0 15 H60" stroke="#fff" stroke-width="10"/><path d="M30 0 V30 M0 15 H60" stroke="#C8102E" stroke-width="6"/></g></symbol>
+    <symbol id="fl-de" viewBox="0 0 5 3"><rect width="5" height="3" fill="#FFCE00"/><rect width="5" height="2" fill="#DD0000"/><rect width="5" height="1" fill="#000"/></symbol>
+
+<symbol id="cal" viewBox="0 0 20 20"><path d="M2.5 4.5h15v13h-15zM2.5 8.5h15M6.5 2v4M13.5 2v4" fill="none" stroke="currentColor" stroke-width="1.4"/></symbol>
+<symbol id="dn" viewBox="0 0 20 20"><path d="M4 7.5l6 6 6-6" fill="none" stroke="currentColor" stroke-width="1.6"/></symbol>
+</defs></svg>
+
+<div class="concept" role="note"><div class="wrap">
+  <span data-i18n="concept"></span>
+  <div class="langs" id="langs">
+    <button type="button" class="lang-now" id="langNow" aria-expanded="false" aria-controls="langMenu" aria-label="Jezik / Language"><span id="langFlag"></span><span id="langCode"></span><svg class="arrow" viewBox="0 0 12 8" aria-hidden="true"><path d="M1.5 1.5 6 6l4.5-4.5" fill="none" stroke="currentColor" stroke-width="2"/></svg></button>
+    <div class="lang-menu" id="langMenu" hidden>
+      <button type="button" data-lang="hr" lang="hr"><svg aria-hidden="true"><use href="#fl-hr"/></svg>Hrvatski</button>
+      <button type="button" data-lang="en" lang="en"><svg aria-hidden="true" viewBox="0 0 60 30" preserveAspectRatio="none"><use href="#fl-gb"/></svg>English</button>
+    </div>
+  </div>
+</div></div>
+
+
+<div class="stick" id="stick"><div class="wrap"><a class="mark" href="#top">B&amp;B Eva</a><a class="btn" href="#book" data-i18n="bookBtn"></a></div></div>
+<div class="hero" id="top"><img class="slide on" data-photo="s1" data-w="2000" alt="" fetchpriority=high><img class="slide" data-photo="s2" data-w="2000" alt=""><img class="slide" data-photo="s3" data-w="2000" alt="">
+  <header class="top wrap"><nav aria-label="Main"><a href="#rooms" data-i18n="navRooms"></a><a href="#near" data-i18n="navNear"></a><a href="#info" data-i18n="navInfo"></a></nav>
+  <a class="mark" href="#top">Eva<small>Bed &amp; Breakfast, Ičići</small></a><a class="btn" href="#book" data-i18n="bookBtn"></a></header>
+  <div class="seal"><span data-i18n="seal"></span><span class="todo" data-i18n="sealTodo"></span></div>
+  <div class="hero-copy"><h1 data-i18n="heroTitle"></h1><p data-i18n="heroText"></p></div><button type="button" class="pause" id="pause"></button></div>
+<main><div class="wrap book" id="book">
+  <form class="card" id="form" novalidate>
+    <label class="f"><span data-i18n="inL"></span><span class="pick"><b id="inD"></b><i id="inM"></i><svg aria-hidden="true"><use href="#cal"/></svg><input type="date" id="arrive"></span></label>
+    <label class="f"><span data-i18n="outL"></span><span class="pick"><b id="outD"></b><i id="outM"></i><svg aria-hidden="true"><use href="#cal"/></svg><input type="date" id="depart"></span></label>
+    <label class="f"><span data-i18n="guestsL"></span><span class="pick"><b id="gN"></b><i id="gT"></i><svg aria-hidden="true"><use href="#dn"/></svg><select id="guests"></select></span></label>
+    <button type="submit" class="btn" data-i18n="checkBtn"></button>
+  </form>
+  <p class="under" data-i18n="photoNote"></p>
+  <div class="results" id="results" hidden>
+    <h3 id="resHead"></h3><p class="res-note" data-i18n="resNote"></p>
+    <ul class="rows" id="rows"></ul>
+    <div class="sum"><span id="status" aria-live="polite"></span><button type="button" class="btn" id="cont" data-i18n="contBtn" disabled></button></div>
+    <p class="final" id="final" hidden data-i18n="final"></p>
+  </div>
+</div>
+
+<section class="center intro"><div class="wrap"><h2 data-i18n="introT"></h2><p data-i18n="introP"></p></div></section><section class="solo lawn" id="rooms"><div class="wrap"><h2 data-i18n="roomsT"></h2><p class="lead" data-i18n="roomsP"></p><div class="yard"><div class="pool2"><svg viewBox="0 0 1000 130" preserveAspectRatio="none" aria-hidden="true"><g fill="none" stroke="#fff" stroke-opacity=".45" stroke-width="3"><path d="M-40 30c60-16 120 16 180 0s120 16 180 0 120 16 180 0 120 16 180 0 120 16 180 0 120 16 180 0"/><path d="M-60 66c60-16 120 16 180 0s120 16 180 0 120 16 180 0 120 16 180 0 120 16 180 0 120 16 180 0"/><path d="M-30 102c60-16 120 16 180 0s120 16 180 0 120 16 180 0 120 16 180 0 120 16 180 0 120 16 180 0"/></g></svg></div><div class="umbs" id="umbs"></div></div><div id="track"></div></div></section><section class="bf"><div class="wrap"><img data-photo="bf" data-w="1100" alt="" loading="lazy"><div><h2 data-i18n="bfT"></h2><p data-i18n="bfP"></p></div></div></section><section class="near" id="near"><div class="wrap"><div class="center"><h2 data-i18n="nearT"></h2><p data-i18n="nearP"></p></div><div class="cards" id="cards"></div></div></section><section class="center quote"><div class="wrap"><p><span class="todo" data-i18n="quote"></span></p><p><span class="todo" data-i18n="quoteBy"></span></p></div></section><section class="info" id="info"><div class="wrap"><div><h2 data-i18n="infoT"></h2><dl id="facts"></dl></div>
+<div><h2 data-i18n="whereT"></h2><p style="margin:1.6rem 0 0">B&amp;B Eva<br>Poljanska cesta 55d<br>51414 Ičići</p><p data-i18n="whereP"></p><div class="btns"><a class="btn" href="https://wa.me/385995111943" target="_blank" rel="noopener" data-i18n="waBtn"></a><a class="btn line" id="maps" target="_blank" rel="noopener" data-i18n="mapsBtn"></a></div><p class="small" data-i18n="gNote"></p></div></div></section></main>
+<footer><div class="wrap"><div><strong>B&amp;B Eva</strong>Poljanska cesta 55d, 51414 Ičići<br>+385 99 511 1943<br>+385 51 704 515</div><div style="max-width:32rem"><span data-i18n="concept"></span> <span data-i18n="photoNote"></span></div></div></footer>
+<script>
+const SLUG = "bb-eva-icici", NAME = "B&B Eva", CAROUSEL = false, MAPS_URL = "https://maps.google.com/maps?cid=9363422610977387953";
+const MAX_GUESTS = 10; const ROOM_SHIFT = 0;
+const PHOTOS = { s1: "photo-1581235854265-41981cb85c88", s2: "photo-1597822802634-185a122c5de7", s3: "photo-1726914745222-5b43500261f2", sea: "photo-1770232274485-b35ee5092cbe", bal: "photo-1781572725438-ac8c41476752", std: "photo-1796152479126-a9a24fa05f64", small: "photo-1698746044395-85beb2b04522", gr: "photo-1766431066492-9bec8410a57b", bf: "photo-1603826567611-b2db0416d0d4", n1: "photo-1649522326014-eda283042722", n2: "photo-1654901679289-2782bd59dd52", n3: "photo-1690255012314-d92d285d10f3" };
+const ROOMS = [
+  { id: "sea", cap: 2, free: 1, tag: { hr: "30 m², pogled na more", en: "30 m², sea view" }, name: { hr: "Soba s balkonom i pogledom na more", en: "Double with Balcony and Sea View" }, d: { hr: "Najveća soba, s Jadranom ispred balkona.", en: "The largest room, with the Adriatic beyond the balcony." } },
+  { id: "bal", cap: 2, free: 1, tag: { hr: "19 m², balkon", en: "19 m², balcony" }, name: { hr: "Soba s balkonom", en: "Double with Balcony" }, d: { hr: "Vlastiti balkon, klima-uređaj i kutak za sjedenje.", en: "Your own balcony, air conditioning and a sitting area." } },
+  { id: "std", cap: 2, free: 1, tag: { hr: "20 m²", en: "20 m²" }, name: { hr: "Standard soba", en: "Standard Double" }, d: { hr: "Bračni krevet, klima-uređaj i vlastita kupaonica.", en: "A double bed, air conditioning and a private bathroom." } },
+  { id: "small", cap: 2, free: 1, tag: { hr: "16 m², pogled na planinu", en: "16 m², mountain view" }, name: { hr: "Mala soba", en: "Small Double" }, d: { hr: "Manja i mirna, okrenuta prema Učki.", en: "Smaller and quiet, facing the mountain." } },
+  { id: "gr", cap: 2, free: 1, tag: { hr: "20 m², prizemlje", en: "20 m², ground floor" }, name: { hr: "Soba u prizemlju", en: "Ground-Floor Double" }, d: { hr: "Bez stuba, blizu vrta i bazena.", en: "No stairs, close to the garden and pool." } }
+];
+const NEAR = [
+  ["n1", { hr: "Plaža Ičići", en: "Ičići beach" }, { hr: "Oko 900 metara", en: "About 900 metres" }],
+  ["n2", { hr: "Opatija", en: "Opatija" }, { hr: "Manje od 5 km", en: "Less than 5 km" }],
+  ["n3", { hr: "Lovran", en: "Lovran" }, { hr: "Manje od 5 km, na drugu stranu", en: "Less than 5 km, the other way" }]
+];
+let sel = 0; const only = () => [...$("track").children].forEach((c, i) => { c.hidden = i !== sel; });
+const pickRoom = (box, f) => { const u = () => { only(); box.querySelectorAll("[data-i]").forEach(b => b.setAttribute("aria-pressed", String(+b.dataset.i === sel))); if (f) f(); }; box.querySelectorAll("[data-i]").forEach(b => b.onclick = () => { sel = +b.dataset.i; u(); }); u(); };
+const HR = { heroTitle: "Danas se ležaljka ne napušta", heroText: "Mali obiteljski B&B na padini u Ičićima, s bazenom, vrtom i pogledom na Jadran.",
+  introT: "Između Opatije i Lovrana, u hladu", introP: "Bazen, ležaljke, roštilj i nekoliko soba. Do plaže je oko 900 metara, ako vam se uopće bude dalo.",
+  roomsT: "Otvorite suncobran", roomsP: "Pet suncobrana oko bazena, pet vrsta soba. Dodirnite jedan i pogledajte što je u hladu.", sh: ["More", "Balkon", "Standard", "Mala", "Prizemlje"],
+  bfT: "Polako, uz doručak", bfP: "Gosti ga u recenzijama posebno hvale. Tu su i zajednička kuhinja i roštilj, kad poželite nešto svoje.",
+  nearT: "U blizini", nearP: "Lungomare povezuje cijelu obalu.", whereP: "Poljanska cesta, na padini iznad Ičića. Parking je besplatan.",
+  facts: [["Prijava", "15:00 – 21:00"], ["Odjava", "do 11:00"], ["Bazen", "sezonski"], ["Doručak", "<span class='todo'>[potvrđuju vlasnici]</span>"], ["Plaćanje", "gotovina"], ["Kućni ljubimci", "<span class='todo'>[potvrđuju vlasnici]</span>"], ["Prijevoz iz zračne luke", "uz nadoplatu"], ["Govorimo", "hrvatski, engleski, njemački, talijanski"]] };
+const EN = { heroTitle: "Today nobody leaves the sunbed", heroText: "A small family B&B on the hillside in Ičići, with a pool, a garden and a view of the Adriatic.",
+  introT: "Between Opatija and Lovran, in the shade", introP: "A pool, sunbeds, a barbecue and a few rooms. The beach is about 900 metres away, if you feel like moving at all.",
+  roomsT: "Open an umbrella", roomsP: "Five umbrellas around the pool, five kinds of room. Touch one and see what's in the shade.", sh: ["Sea view", "Balcony", "Standard", "Small", "Ground floor"],
+  bfT: "Slowly, over breakfast", bfP: "Guests praise it in their reviews. There's also a shared kitchen and a barbecue for when you'd like to make your own.",
+  nearT: "Nearby", nearP: "The Lungomare path links the whole coast.", whereP: "Poljanska cesta, on the hillside above Ičići. Parking is free.",
+  facts: [["Check-in", "15:00 – 21:00"], ["Check-out", "by 11:00"], ["Pool", "seasonal"], ["Breakfast", "<span class='todo'>[owners to confirm]</span>"], ["Payment", "cash"], ["Pets", "<span class='todo'>[owners to confirm]</span>"], ["Airport transfer", "for an extra charge"], ["We speak", "Croatian, English, German, Italian"]] };
+const OP = ['<path d="M100 100L185.0 135.2L135.2 185.0z" fill="#F4C52C"/><path d="M100 100L135.2 185.0L64.8 185.0z" fill="#FFFFFF"/><path d="M100 100L64.8 185.0L15.0 135.2z" fill="#F4C52C"/><path d="M100 100L15.0 135.2L15.0 64.8z" fill="#FFFFFF"/><path d="M100 100L15.0 64.8L64.8 15.0z" fill="#F4C52C"/><path d="M100 100L64.8 15.0L135.2 15.0z" fill="#FFFFFF"/><path d="M100 100L135.2 15.0L185.0 64.8z" fill="#F4C52C"/><path d="M100 100L185.0 64.8L185.0 135.2z" fill="#FFFFFF"/><circle cx="100" cy="100" r="6" fill="#fff"/>', '<path d="M100 100L185.0 135.2L135.2 185.0z" fill="#1E86B4"/><path d="M100 100L135.2 185.0L64.8 185.0z" fill="#FFFFFF"/><path d="M100 100L64.8 185.0L15.0 135.2z" fill="#1E86B4"/><path d="M100 100L15.0 135.2L15.0 64.8z" fill="#FFFFFF"/><path d="M100 100L15.0 64.8L64.8 15.0z" fill="#1E86B4"/><path d="M100 100L64.8 15.0L135.2 15.0z" fill="#FFFFFF"/><path d="M100 100L135.2 15.0L185.0 64.8z" fill="#1E86B4"/><path d="M100 100L185.0 64.8L185.0 135.2z" fill="#FFFFFF"/><circle cx="100" cy="100" r="6" fill="#fff"/>', '<path d="M100 100L185.0 135.2L135.2 185.0z" fill="#E0701F"/><path d="M100 100L135.2 185.0L64.8 185.0z" fill="#FFF3D0"/><path d="M100 100L64.8 185.0L15.0 135.2z" fill="#E0701F"/><path d="M100 100L15.0 135.2L15.0 64.8z" fill="#FFF3D0"/><path d="M100 100L15.0 64.8L64.8 15.0z" fill="#E0701F"/><path d="M100 100L64.8 15.0L135.2 15.0z" fill="#FFF3D0"/><path d="M100 100L135.2 15.0L185.0 64.8z" fill="#E0701F"/><path d="M100 100L185.0 64.8L185.0 135.2z" fill="#FFF3D0"/><circle cx="100" cy="100" r="6" fill="#fff"/>', '<path d="M100 100L185.0 135.2L135.2 185.0z" fill="#2F8F57"/><path d="M100 100L135.2 185.0L64.8 185.0z" fill="#FFFFFF"/><path d="M100 100L64.8 185.0L15.0 135.2z" fill="#2F8F57"/><path d="M100 100L15.0 135.2L15.0 64.8z" fill="#FFFFFF"/><path d="M100 100L15.0 64.8L64.8 15.0z" fill="#2F8F57"/><path d="M100 100L64.8 15.0L135.2 15.0z" fill="#FFFFFF"/><path d="M100 100L135.2 15.0L185.0 64.8z" fill="#2F8F57"/><path d="M100 100L185.0 64.8L185.0 135.2z" fill="#FFFFFF"/><circle cx="100" cy="100" r="6" fill="#fff"/>', '<path d="M100 100L185.0 135.2L135.2 185.0z" fill="#D8435A"/><path d="M100 100L135.2 185.0L64.8 185.0z" fill="#FFFFFF"/><path d="M100 100L64.8 185.0L15.0 135.2z" fill="#D8435A"/><path d="M100 100L15.0 135.2L15.0 64.8z" fill="#FFFFFF"/><path d="M100 100L15.0 64.8L64.8 15.0z" fill="#D8435A"/><path d="M100 100L64.8 15.0L135.2 15.0z" fill="#FFFFFF"/><path d="M100 100L135.2 15.0L185.0 64.8z" fill="#D8435A"/><path d="M100 100L185.0 64.8L185.0 135.2z" fill="#FFFFFF"/><circle cx="100" cy="100" r="6" fill="#fff"/>'], SH = '<path d="M109.0 100.0 L124.0 109.9 L106.4 106.4 L109.9 124.0 L100.0 109.0 L90.1 124.0 L93.6 106.4 L76.0 109.9 L91.0 100.0 L76.0 90.1 L93.6 93.6 L90.1 76.0 L100.0 91.0 L109.9 76.0 L106.4 93.6 L124.0 90.1z" fill="#F4C52C" stroke="#C99708" stroke-width="2"/><circle cx="100" cy="100" r="5" fill="#fff"/>';
+function extra(L) { $("umbs").innerHTML = ROOMS.map((r, i) => `<button type="button" class="um" data-i="${i}" aria-label="${r.name[lang]}"><span class="o"><svg class="sh" viewBox="0 0 200 200" aria-hidden="true">${SH}</svg><svg class="op" viewBox="0 0 200 200" aria-hidden="true">${OP[i]}</svg></span><em>${L.sh[i]}</em></button>`).join(""); pickRoom($("umbs")); }
+
+const DEFAULT_LANG = "hr", AUTHOR = "Mauro Nicolau Rossi, Rossi Tech";
+const eur = (n, l) => n.toLocaleString(l);
+const T = { hr: {
+    concept: `Dizajnerski koncept za ${NAME}. Autor koncepta: ${AUTHOR}. Ovo nije službena web stranica objekta.`,
+    photoNote: "Fotografije su ilustrativne (Unsplash). Na pravoj stranici stoje fotografije vaše kuće, izvana i iznutra.",
+    navRooms: "Sobe", navNear: "U blizini", navInfo: "Informacije", bookBtn: "Rezerviraj", seal: "Najbolja cijena izravno kod nas", sealTodo: "[potvrđuju vlasnici]",
+    inL: "Dolazak", outL: "Odlazak", guestsL: "Gosti", checkBtn: "Provjeri dostupnost", gWord: n => pl(n, "gost", "gosta", "gostiju"), gSub: "sobe birate zatim",
+    prev: "Prethodna soba", next: "Sljedeća soba", price: "[cijena po noći]", choose: "Provjeri dostupnost", roomsT: "Sobe",
+    from: p => `od ${p} € po noći`, total: s => `, ukupno od ${eur(s, "hr-HR")} €`,
+    quote: "[Rečenica vlasnika o kući i gostima]", quoteBy: "[Ime vlasnika]",
+    infoT: "Dobro je znati", whereT: "Kako do nas", waBtn: "Pišite na WhatsApp", callBtn: "Nazovite nas", mapsBtn: "Karta i recenzije na Googleu", gNote: "Karta se otvara na Googleu, koji pritom može postaviti kolačiće.",
+    resHead: (a, b, n) => `${a} – ${b}, ${n} ${pl(n, "noć", "noći", "noći")}`, resNote: "Primjer: dostupnost je ovdje izmišljena. Na pravoj stranici sobe i cijene dolaze izravno iz sustava za rezervacije.",
+    upTo: n => `do ${n} ${pl(n, "osobe", "osobe", "osoba")}`, free: n => `slobodno: ${n}`, rooms: n => `${n} ${pl(n, "soba", "sobe", "soba")}`, roomI: i => `Soba ${i}:`, ppl: n => `${n} ${pl(n, "osoba", "osobe", "osoba")}`, less: "Jedna soba manje", more: "Jedna soba više",
+    placed: (a, g) => `Raspoređeno gostiju: ${a} od ${g}`, contBtn: "Nastavi na podatke gosta", final: "Pregled koncepta: u ovom koraku gost upisuje svoje podatke i potvrđuje rezervaciju. Ništa nije poslano.",
+    pause: "Zaustavi izmjenu fotografija", play: "Pokreni izmjenu fotografija", loc: "hr-HR"
+  }, en: {
+    concept: `Design concept for ${NAME}, prepared by ${AUTHOR}. This is not the official website.`,
+    photoNote: "Photos are illustrative (Unsplash). The live site shows photos of your house, outside and inside.",
+    navRooms: "Rooms", navNear: "Nearby", navInfo: "Information", bookBtn: "Book", seal: "Best price when you book with us", sealTodo: "[owners to confirm]",
+    inL: "Check-in", outL: "Check-out", guestsL: "Guests", checkBtn: "Check availability", gWord: n => n === 1 ? "guest" : "guests", gSub: "rooms come next",
+    prev: "Previous room", next: "Next room", price: "[price per night]", choose: "Check availability", roomsT: "Rooms",
+    from: p => `from €${p} per night`, total: s => `, total from €${eur(s, "en-GB")}`,
+    quote: "[A sentence from the owner about the house and its guests]", quoteBy: "[Owner's name]",
+    infoT: "Good to know", whereT: "Find us", waBtn: "Message on WhatsApp", callBtn: "Call us", mapsBtn: "Map and reviews on Google", gNote: "The map opens on Google, which may set cookies.",
+    resHead: (a, b, n) => `${a} – ${b}, ${n} ${n === 1 ? "night" : "nights"}`, resNote: "Example: the availability here is made up. On the live site, rooms and prices come straight from the booking system.",
+    upTo: n => `up to ${n} ${n === 1 ? "guest" : "guests"}`, free: n => `${n} available`, rooms: n => `${n} ${n === 1 ? "room" : "rooms"}`, roomI: i => `Room ${i}:`, ppl: n => `${n} ${n === 1 ? "guest" : "guests"}`, less: "One room fewer", more: "One room more",
+    placed: (a, g) => `Guests placed: ${a} of ${g}`, contBtn: "Continue to guest details", final: "Concept preview: this is where the guest enters their details and confirms the booking. Nothing has been sent.",
+    pause: "Pause the slideshow", play: "Play the slideshow", loc: "en-GB"
+  } };
+Object.assign(T.hr, HR); Object.assign(T.en, EN);
+
+const url = (k, w) => `https://images.unsplash.com/${PHOTOS[k]}?auto=format&fit=crop&w=${w}&q=72`;
+const setPhoto = el => { const w = +el.dataset.w, k = el.dataset.photo; el.sizes = w >= 1600 ? "100vw" : "(max-width: 680px) 94vw, 980px"; el.srcset = `${url(k, w / 2)} ${w / 2}w, ${url(k, w)} ${w}w`; el.src = url(k, w); };
+const pl = (n, a, b, c) => { const x = n % 10, y = n % 100; return x === 1 && y !== 11 ? a : x >= 2 && x <= 4 && (y < 12 || y > 14) ? b : c; };
+const $ = id => document.getElementById(id);
+// Each room shows several photos that cross-fade like the hero (illustrative until the hotel sends its own)
+const BATH = ["1797679330651-bdc4ae24a529", "1771681744660-d3ff70bc24a2", "1797673862480-1c2a74229ccb", "1714399417136-d328f3ea14c7", "1687951276836-06efbfda608b", "1619440322305-c1ee69001e1d"], DETAIL = ["1753932847231-7949af383b98", "1532344214108-1b6d425db572", "1630660664869-c9d3cc676880", "1570974802254-4b0ad1a755f5", "1496417263034-38ec4f0b665a"];
+const SHIFT = typeof ROOM_SHIFT === "number" ? ROOM_SHIFT : 0;
+ROOMS.forEach((r, i) => { PHOTOS[r.id + "_b"] = PHOTOS[r.id + "_b"] || "photo-" + BATH[(i + SHIFT) % BATH.length]; PHOTOS[r.id + "_d"] = PHOTOS[r.id + "_d"] || "photo-" + DETAIL[(i + SHIFT) % DETAIL.length]; });
+const figure = r => `<figure class="fade"><img data-photo="${r.id}" data-w="1400" alt="" loading="lazy" class="on"><img data-photo="${r.id}_b" data-w="1000" alt="" loading="lazy"><img data-photo="${r.id}_d" data-w="1000" alt="" loading="lazy"><span class="ticks" aria-hidden="true"><i class="on"></i><i></i><i></i></span><figcaption>${r.tag[lang]}</figcaption></figure>`;
+let lang = DEFAULT_LANG, picks = {};
+const iso = d => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+const day = (s, n = 0) => { const d = new Date(s + "T12:00:00"); d.setDate(d.getDate() + n); return d; };
+const nice = s => day(s).toLocaleDateString(T[lang].loc, { day: "numeric", month: "long" });
+
+function showBar() {
+  const L = T[lang];
+  [["arrive", "in"], ["depart", "out"]].forEach(([id, k]) => {
+    const d = day($(id).value), cap = s => s[0].toUpperCase() + s.slice(1);
+    $(k + "D").textContent = d.getDate();
+    $(k + "M").innerHTML = `${cap(d.toLocaleDateString(L.loc, { month: "long" }))} ${d.getFullYear()}<small>${cap(d.toLocaleDateString(L.loc, { weekday: "long" }))}</small>`;
+  });
+  const g = +$("guests").value;
+  $("gN").textContent = g; $("gT").innerHTML = `${L.gWord(g)}<small>${L.gSub}</small>`;
+}
+const placed = () => Object.values(picks).flat().reduce((s, n) => s + n, 0);
+const priceTag = r => r.p ? T[lang].from(r.p) : `<span class="todo">${T[lang].price}</span>`;
+const total = () => { if (!ROOMS[0].p || !placed()) return ""; const n = Math.round((day($("depart").value) - day($("arrive").value)) / 864e5); return T[lang].total(n * ROOMS.reduce((s, r) => s + r.p * (picks[r.id] || []).length, 0)); };
+function status() { const g = +$("guests").value, p = placed(); $("status").textContent = T[lang].placed(p, g) + total(); $("cont").disabled = p !== g; $("final").hidden = true; }
+function results() {
+  const L = T[lang], a = $("arrive").value, b = $("depart").value;
+  $("resHead").textContent = L.resHead(nice(a), nice(b), Math.round((day(b) - day(a)) / 864e5));
+  $("rows").innerHTML = ROOMS.map(r => { const c = picks[r.id] || []; return `<li data-room="${r.id}"><img src="${url(r.id, 300)}" alt=""><div><strong>${r.name[lang]}</strong><span class="meta">${L.upTo(r.cap)}, ${L.free(r.free)}<br>${priceTag(r)}</span></div>
+    <div class="step"><button type="button" data-d="-1" aria-label="${L.less}: ${r.name[lang]}"${c.length ? "" : " disabled"}>−</button><output>${L.rooms(c.length)}</output><button type="button" data-d="1" aria-label="${L.more}: ${r.name[lang]}"${c.length < r.free ? "" : " disabled"}>+</button></div>
+    <div class="occ">${c.map((g, i) => `<label>${L.roomI(i + 1)} <select data-i="${i}">${[...Array(r.cap)].map((_, n) => `<option value="${n + 1}"${n + 1 === g ? " selected" : ""}>${L.ppl(n + 1)}</option>`).join("")}</select></label>`).join("")}</div></li>`; }).join("");
+  status();
+}
+$("rows").addEventListener("click", e => {
+  const b = e.target.closest(".step button"); if (!b) return;
+  const id = b.closest("li").dataset.room, r = ROOMS.find(x => x.id === id), arr = picks[id] || (picks[id] = []);
+  if (b.dataset.d === "1") arr.push(Math.max(1, Math.min(r.cap, $("guests").value - placed()))); else arr.pop();
+  results();
+  const li = document.querySelector(`[data-room="${id}"]`), again = li.querySelector(`[data-d="${b.dataset.d}"]`);
+  (again.disabled ? li.querySelector(".step button:not(:disabled)") : again).focus();
+});
+$("rows").addEventListener("change", e => { const s = e.target; picks[s.closest("li").dataset.room][s.dataset.i] = +s.value; status(); });
+$("cont").addEventListener("click", () => { $("final").hidden = false; });
+const refresh = () => { showBar(); if (!$("results").hidden) results(); };
+$("arrive").addEventListener("change", () => { if (!$("arrive").value) $("arrive").value = $("arrive").min; $("depart").min = iso(day($("arrive").value, 1)); if ($("depart").value <= $("arrive").value) $("depart").value = $("depart").min; refresh(); });
+$("depart").addEventListener("change", () => { if (!$("depart").value || $("depart").value <= $("arrive").value) $("depart").value = $("depart").min; refresh(); });
+$("guests").addEventListener("change", () => { picks = {}; refresh(); });
+["arrive", "depart"].forEach(id => $(id).addEventListener("click", () => { try { $(id).showPicker(); } catch (e) {} }));
+$("form").addEventListener("submit", e => { e.preventDefault(); $("results").hidden = false; results(); $("results").scrollIntoView({ block: "start" }); });
+
+function render() {
+  const L = T[lang];
+  document.querySelectorAll("[data-i18n]").forEach(el => { el.textContent = L[el.dataset.i18n]; });
+  document.querySelectorAll("[data-i18n-label]").forEach(el => el.setAttribute("aria-label", L[el.dataset.i18nLabel]));
+  $("track").innerHTML = ROOMS.filter(r => PHOTOS[r.id] && !r.listOnly).map(r => `<article class="room">${figure(r)}<h3>${r.name[lang]}</h3><p>${r.d[lang]}<br>${priceTag(r)}</p><a class="btn line" href="#book">${L.choose}</a></article>`).join("");
+  if (typeof extra === "function") extra(L);
+  $("cards").innerHTML = NEAR.map(([k, n, d]) => `<figure><img data-photo="${k}" data-w="800" alt="" loading="lazy"><figcaption><strong>${n[lang]}</strong>${d[lang]}</figcaption></figure>`).join("");
+  $("facts").innerHTML = L.facts.map(([a, b]) => `<div><dt>${a}</dt><dd>${b}</dd></div>`).join("");
+  const g = +$("guests").value || 2;
+  $("guests").innerHTML = [...Array(MAX_GUESTS)].map((_, i) => `<option value="${i + 1}"${i + 1 === g ? " selected" : ""}>${i + 1} ${L.gWord(i + 1)}</option>`).join("");
+  document.querySelectorAll("img[data-photo]:not([src])").forEach(el => { if (!el.classList.contains("slide") || el.classList.contains("on")) setPhoto(el); });
+  if (CAROUSEL) goRoom(room, false); refresh(); pauseIcon();
+}
+function applyLang(n) {
+  lang = n; document.documentElement.lang = n; render();
+  document.querySelectorAll("#langMenu button").forEach(b => { b.setAttribute("aria-current", String(b.dataset.lang === n)); if (b.dataset.lang === n) $("langFlag").innerHTML = b.querySelector("svg").outerHTML; });
+  $("langCode").textContent = n.toUpperCase();
+  try { localStorage.setItem(SLUG+"-lang", n); } catch (e) {}
+}
+function menu(o) { $("langMenu").hidden = !o; $("langNow").setAttribute("aria-expanded", String(o)); }
+$("langNow").addEventListener("click", () => menu($("langMenu").hidden));
+document.querySelectorAll("#langMenu button").forEach(b => b.addEventListener("click", () => { applyLang(b.dataset.lang); menu(false); $("langNow").focus(); }));
+document.addEventListener("click", e => { if (!$("langs").contains(e.target)) menu(false); });
+document.addEventListener("keydown", e => { if (e.key === "Escape" && !$("langMenu").hidden) { menu(false); $("langNow").focus(); } });
+
+// Rooms carousel
+let room = 0;
+const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+function goRoom(i, smooth = true) {
+  room = (i + $("track").children.length) % $("track").children.length; const t = $("track"), el = t.children[room];
+  t.scrollTo({ left: el.offsetLeft - t.offsetLeft - (t.clientWidth - el.offsetWidth) / 2, behavior: smooth && !still ? "smooth" : "instant" }); count();
+}
+const count = () => { $("count").textContent = `${room + 1} / ${$("track").children.length}`; };
+if (CAROUSEL) { $("prev").addEventListener("click", () => goRoom(room - 1)); $("next").addEventListener("click", () => goRoom(room + 1));
+let st; $("track").addEventListener("scroll", () => { clearTimeout(st); st = setTimeout(() => { const t = $("track"), m = t.scrollLeft + t.clientWidth / 2; let best = 0, bd = 1e9; [...t.children].forEach((c, i) => { const d = Math.abs(c.offsetLeft - t.offsetLeft + c.offsetWidth / 2 - m); if (d < bd) { bd = d; best = i; } }); room = best; count(); }, 120); }); }
+
+// Hero slideshow: exterior photos only, slow cross-fade, can be paused
+const slides = [...document.querySelectorAll(".slide")]; let cur = 0, playing = !still;
+{ const b = document.createElement("button"); b.type = "button"; b.className = "pause in"; const a = document.querySelector(".arrows"); a ? a.append(b) : $("track").after(b); }
+function pauseIcon() { document.querySelectorAll(".pause").forEach(b => { b.innerHTML = playing ? '<svg viewBox="0 0 14 14" aria-hidden="true"><path d="M3 1h3v12H3zM8 1h3v12H8z" fill="currentColor"/></svg>' : '<svg viewBox="0 0 14 14" aria-hidden="true"><path d="M3 1l9 6-9 6z" fill="currentColor"/></svg>'; b.setAttribute("aria-label", playing ? T[lang].pause : T[lang].play); }); }
+document.querySelectorAll(".pause").forEach(b => b.addEventListener("click", () => { playing = !playing; pauseIcon(); }));
+addEventListener("load", () => slides.forEach(s => { if (!s.src) setPhoto(s); }));
+setInterval(() => { if (!playing || document.hidden) return; const n = (cur + 1) % slides.length; if (!slides[n].complete || !slides[n].naturalWidth) return; slides[cur].classList.remove("on"); slides[n].classList.add("on"); cur = n; }, 6000);
+// Room photos: one card after the other, so they never all change at once
+let beat = -1;
+setInterval(() => { if (!playing || document.hidden) return; const seen = [...document.querySelectorAll(".fade")].filter(f => { const b = f.getBoundingClientRect(); return b.bottom > 80 && b.top < innerHeight - 80 && b.right > 80 && b.left < innerWidth - 80; }); if (!seen.length) return;
+  beat++; const gap = Math.max(3, seen.length); if (beat % gap >= seen.length) return; const f = seen[beat % gap], im = [...f.querySelectorAll("img")], order = [0, 1, 0, 2]; // bed, bathroom, bed, detail
+  const at = +(f.dataset.at || 0); if (!f.dataset.at && beat % gap % 2 && seen.length > 1) { f.dataset.at = "0"; return; } // neighbours take turns, so beds are always in view
+  const n = order[(at + 1) % 4]; if (!im[n].complete || !im[n].naturalWidth) return; f.dataset.at = (at + 1) % 4; [im, [...f.querySelectorAll(".ticks i")]].forEach(a => a.forEach((x, k) => x.classList.toggle("on", k === n))); }, 1700);
+new IntersectionObserver(([e]) => $("stick").classList.toggle("on", !e.isIntersecting), { rootMargin: "-1px" }).observe($("top"));
+
+$("maps").href = MAPS_URL;
+const t0 = iso(new Date()); $("arrive").min = t0; $("arrive").value = iso(day(t0, 1)); $("depart").min = iso(day(t0, 2)); $("depart").value = iso(day(t0, 3));
+let saved = DEFAULT_LANG; try { saved = localStorage.getItem(SLUG+"-lang") || DEFAULT_LANG; } catch (e) {}
+applyLang(T[saved] ? saved : DEFAULT_LANG);
+
+</script></body></html>
