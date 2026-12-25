@@ -150,11 +150,11 @@ const TOURS = [
   { id: "museum", s: [[9, 17]], p: 550, t: B("Podvodni muzej", "Underwater Museum"), d: B("Križni put pod morem i kip Krista visok osam metara, pa Plava laguna.", "The Stations of the Cross under the sea and an eight-metre statue of Christ, then the Blue Lagoon.") },
   { id: "half", s: [[9, 14], [14.5, 19.5]], p: 460, t: B("Pola dana", "Half day"), d: B("Plava laguna i tri otoka u pet sati, ujutro ili poslijepodne.", "The Blue Lagoon and three islands in five hours, morning or afternoon.") },
   { id: "sunset", s: [[18.5, 21]], p: 240, t: B("Zalazak", "Sunset"), d: B("Trogir s mora, uvale Čiova, bijelo vino, domaći sir i masline.", "Trogir from the sea, the bays of Čiovo, white wine, local cheese and olives.") }];
-let cur = "sunset"; const hh = x => `${Math.floor(x)}:${x % 1 ? "30" : "00"}`, X = h => (h - 7.5) / 14 * 100;
+let cur = "sunset"; const hh = x => `${Math.floor(x)}:${x % 1 ? "30" : "00"}`, X = h => (h - 8) / 14 * 100;
 const tourOptions = () => TOURS.map(x => [x.id, x.t[lang]]);
 function getRows(n, id) { const L = T[lang], x = TOURS.find(q => q.id === id), p = id === "sunset" && n > 4 ? 280 : x.p; return [0, 1, 2].flatMap(k => { const d = shift(k), m = d.getMonth() + 1; if (m < 5 || m > 10) return [{ id: "x" + k, title: dayName(d), meta: L.off, off: true, note: "" }]; return x.s.map(([a, b], j) => { const free = (d.getDate() + j * 2) % 5 !== 1; return { id: `s${k}${j}`, title: dayName(d), meta: `${L.back(hh(a), hh(b))}${free ? "" : ", " + L.sold.toLowerCase()}`, off: !free || n > 8, note: n > 8 ? L.big(8) : free ? `<b>${eur(p)}</b><small>${L.whole}</small>` : "", sum: `${dayName(d)}, ${hh(a)}, ${eur(p)}` }; }); }); }
 function show(id, st) {
-  cur = id; const L = T[lang], x = TOURS.find(q => q.id === id), h = st || x.s[0][0], f = (h - 7.5) / 14; $("sun").style.left = `${8 + f * 84}%`; $("sun").style.top = `${76 - Math.sin(f * Math.PI) * 74}px`;
+  cur = id; const L = T[lang], x = TOURS.find(q => q.id === id), h = st || x.s[0][0]; $("sun").style.left = `${Math.max(5, X(h))}%`; $("sun").style.top = `${84 - Math.sin((h - 6) / 15 * Math.PI) * 82}px`;
   document.querySelectorAll("#lines button").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.d === id)));
   $("det").innerHTML = `${pic(id, 1200)}<div><h3>${x.t[lang]}</h3><p>${x.d[lang]}</p><p>${x.s.map(([a, b]) => L.back(hh(a), hh(b))).join(lang === "hr" ? " ili " : " or ")}</p><div class="q"><b>${eur(x.p)}<small>${id === "sunset" ? L.up4 : L.up8}</small></b><a class="btn" href="#bar" data-tour="${id}">${L.go}</a></div></div>`; hook();
 }
