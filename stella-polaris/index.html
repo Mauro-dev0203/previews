@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="hr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Stella Polaris (design concept)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://images.unsplash.com">
+<link href="https://fonts.googleapis.com/css2?family=Forum&family=Lato:wght@400;700;900&display=swap" rel="stylesheet">
+<style>
+:root { --bg: #fff; --card: #fff; --ink: #1D1F45; --soft: #5A5C80; --line: #D8D8E8; --pale: #EFEEF8; --dark: #14163A; --act: #F2C14E; --act2: #FFD36B; --on-act: #1D1F45; --pick: #FDF3D6; --mark: #6A4FA3; --focus: #6A4FA3; --r: 2px; --display: 'Forum', Georgia, serif; --body: 'Lato', system-ui, sans-serif; --dw: 400; }
+* { box-sizing: border-box; } [hidden] { display: none !important; }
+html { scroll-behavior: smooth; scroll-padding-top: 1rem; }
+body { margin: 0; color: var(--ink); background: var(--bg); font-family: var(--body); font-size: 1.08rem; line-height: 1.6; }
+img { display: block; max-width: 100%; } a { color: inherit; }
+:focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; }
+.wrap { width: min(1180px, 100% - 2.5rem); margin-inline: auto; }
+h1, h2, h3 { font-family: var(--display); font-weight: var(--dw); margin: 0; line-height: 1.08; text-wrap: balance; }
+h2 { font-size: clamp(2rem, 4.2vw, 3.3rem); max-width: 20ch; } h3 { font-size: 1.6rem; }
+.intro { color: var(--soft); max-width: 38rem; margin: 1rem 0 0; font-size: 1.14rem; }
+section { padding-block: clamp(4rem, 8vw, 6.5rem); }
+.btn { display: inline-flex; align-items: center; justify-content: center; min-height: 48px; font: inherit; font-weight: 600; text-decoration: none; text-align: center; border: 0; border-radius: var(--r); padding: .5rem 1.4rem; cursor: pointer; background: var(--act); color: var(--on-act); }
+.btn:hover { background: var(--act2); } .btn.line { background: transparent; color: inherit; box-shadow: inset 0 0 0 1.5px currentColor; }
+.btn:disabled { opacity: .45; cursor: not-allowed; }
+.todo { color: #5E4500; background: #FFF3CC; border: 1px dashed #C79A1B; border-radius: 3px; padding: 0 .35rem; font-size: .92em; }
+.concept { background: var(--dark); color: #DDE6EA; font-size: .86rem; line-height: 1.45; }
+.concept .wrap { display: flex; gap: 1rem; align-items: center; justify-content: space-between; padding-block: .45rem; }
+.langs { position: relative; } .langs button { display: flex; align-items: center; gap: .55rem; font: inherit; font-weight: 600; border: 0; cursor: pointer; }
+.langs svg { width: 24px; height: 16px; box-shadow: 0 0 0 1px rgba(0,0,0,.18); flex: none; display: block; } .langs .arrow { width: 12px; height: 8px; box-shadow: none; }
+.lang-now { color: inherit; background: rgba(255,255,255,.13); border-radius: var(--r); padding: .4rem .7rem; min-height: 36px; } .lang-now[aria-expanded="true"] .arrow { transform: rotate(180deg); }
+.lang-menu { position: absolute; right: 0; top: calc(100% + 6px); z-index: 30; min-width: 170px; background: #fff; border-radius: var(--r); padding: .3rem; box-shadow: 0 14px 36px rgba(0,0,0,.3); font-size: 1rem; }
+.lang-menu button { width: 100%; background: transparent; color: #1B2B3A; padding: .6rem .7rem; } .lang-menu button:hover, .lang-menu button[aria-current="true"] { background: #EDF2F5; }
+header.top .wrap { display: flex; align-items: center; justify-content: space-between; gap: 1rem 2rem; padding-block: 1.1rem; }
+.mark { text-decoration: none; font-family: var(--display); font-weight: var(--dw); font-size: 1.6rem; line-height: 1; }
+header nav { display: flex; gap: 1.6rem; align-items: center; font-weight: 500; } header nav a { text-decoration: none; } header nav a:not(.btn):hover { text-decoration: underline; text-underline-offset: .3em; }
+form.bar { display: grid; grid-template-columns: 1.7fr 1fr 1fr auto; gap: .9rem; align-items: end; }
+form.bar label { display: grid; gap: .3rem; font-size: .92rem; font-weight: 600; min-width: 0; }
+form.bar select, form.bar input { font: inherit; font-size: 1rem; color: #14222E; background: #fff; border: 1px solid var(--fline, #C8D3DA); border-radius: var(--r); height: 50px; padding: 0 .75rem; width: 100%; min-width: 0; }
+form.bar .btn { height: 50px; white-space: nowrap; }
+.msg { margin: .8rem 0 0; font-weight: 600; }
+.note { font-size: .9rem; color: var(--soft); margin: .8rem 0 0; }
+.results { background: var(--card); color: var(--ink); border: 1px solid var(--line); border-radius: var(--r); padding: 1.5rem; margin-top: 1.5rem; max-width: 880px; }
+.res-note { margin: .4rem 0 1rem; font-size: .97rem; color: var(--soft); }
+.rows { list-style: none; margin: 0; padding: 0; } .rows li { border-top: 1px solid var(--line); position: relative; }
+.rows input { position: absolute; opacity: 0; } .rows label { display: grid; grid-template-columns: 1fr auto; gap: .1rem 1rem; padding: .85rem .6rem .85rem 2.4rem; cursor: pointer; position: relative; }
+.rows label::before { content: ""; position: absolute; left: .55rem; top: 1.15rem; width: 18px; height: 18px; border-radius: 50%; border: 2px solid var(--mark); }
+.rows input:checked + label { background: var(--pick); } .rows input:checked + label::before { background: var(--mark); box-shadow: inset 0 0 0 3px var(--card); }
+.rows input:focus-visible + label { outline: 3px solid var(--focus); outline-offset: -3px; }
+.rows .meta { grid-column: 1; color: var(--soft); font-size: .98rem; line-height: 1.4; } .rows .n { grid-column: 2; grid-row: 1 / span 2; align-self: center; text-align: right; line-height: 1.35; }
+.rows .n b { font-size: 1.3rem; } .rows .n small { display: block; color: var(--soft); }
+.rows .off label { cursor: not-allowed; } .rows .off strong, .rows .off .n { opacity: .6; } .rows .off label::before { opacity: .35; }
+.sum { display: flex; flex-wrap: wrap; gap: .8rem 1.2rem; align-items: center; justify-content: space-between; border-top: 2px solid var(--ink); padding-top: 1rem; font-weight: 600; }
+.final { margin: 1rem 0 0; padding: .8rem 1rem; background: var(--pick); border-radius: var(--r); }
+.scroll { overflow-x: auto; margin-top: 1.8rem; border: 1px solid var(--line); border-radius: var(--r); background: var(--card); }
+table { border-collapse: separate; border-spacing: 0; width: 100%; font-size: 1rem; line-height: 1.45; }
+th, td { text-align: left; vertical-align: top; padding: .8rem .95rem; border-bottom: 1px solid var(--line); } tr > * + * { border-left: 1px solid var(--line); } tbody tr:last-child > * { border-bottom: 0; }
+thead > tr > * { background: var(--pale); font-weight: 700; } tbody th { font-weight: 600; position: sticky; left: 0; background: var(--card); z-index: 1; }
+footer { background: var(--dark); color: #C9D6DC; font-size: .97rem; } footer .wrap { padding-block: 2.6rem; display: flex; flex-wrap: wrap; gap: 1.5rem 4rem; justify-content: space-between; }
+footer strong { display: block; font-family: var(--display); font-weight: var(--dw); font-size: 1.7rem; color: #fff; margin-bottom: .4rem; line-height: 1.1; }
+.know { list-style: none; margin: 1.6rem 0 0; padding: 0; } .know li { padding: .75rem 0; border-top: 1px solid var(--line); }
+.btns { display: flex; flex-wrap: wrap; gap: .8rem; margin-top: 1.6rem; }
+@media (max-width: 900px) { form.bar { grid-template-columns: 1fr 1fr; } form.bar label:first-child, form.bar .btn { grid-column: 1 / -1; } }
+@media (max-width: 680px) { header nav a:not(.btn) { display: none; } .rows label { grid-template-columns: 1fr; } .rows .n { grid-column: 1; grid-row: auto; text-align: left; } .mark { font-size: 1.35rem; } }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+
+h2 { font-size: clamp(2.4rem, 5vw, 4rem); } h3 { font-size: 2rem; } .hero { background: var(--dark); color: #fff; } .hero .g { display: grid; grid-template-columns: 1.35fr 1fr; min-height: min(78vh, 720px); } .hero .g img { width: 100%; height: 100%; object-fit: cover; object-position: 30% 50%; } .hero .l { display: flex; flex-direction: column; justify-content: center; padding: 2.5rem max(1.25rem, calc((100vw - 1180px) / 2)) 7rem clamp(1.5rem, 4vw, 4rem); } .hero h1 { font-size: clamp(3.2rem, 6.2vw, 6rem); line-height: .95; } .hero p { font-size: 1.22rem; color: #D5D5EE; margin: 1.4rem 0 0; }
+.barbox { background: #fff; color: var(--ink); padding: 1.5rem; margin-top: -78px; position: relative; z-index: 2; }
+.barbox { box-shadow: 0 24px 60px rgba(20,22,58,.28); }
+.sky { color: #fff; background: linear-gradient(180deg, #14163A, #2E2B66 46%, #6D4C97 78%, #B97BA4); overflow: hidden; } .sky .intro { color: #D5D5EE; } .sky .g { display: grid; grid-template-columns: 1.15fr 1fr; gap: 2rem 4rem; align-items: center; margin-top: 1.5rem; } .dome { width: 100%; height: auto; display: block; overflow: visible; } #turn { transform-origin: 300px 330px; transition: transform 1.6s cubic-bezier(.45,.05,.2,1); } .dome .tm { cursor: pointer; } .dome .tm text { font: 700 20px 'Lato', sans-serif; fill: #C9C8E6; } .dome .tm[aria-pressed="true"] text { fill: #F2C14E; font-size: 25px; } .dome .tm circle { fill: #8E8CC4; } .dome .tm[aria-pressed="true"] circle { fill: #F2C14E; } .dome .tm:focus-visible { outline: 3px solid #F2C14E; }
+#stage img { width: 100%; height: 270px; object-fit: cover; } #stage h3 { font-size: 2.6rem; line-height: 1; margin-top: 1.4rem; } #stage .h { color: #F2C14E; font-weight: 700; margin: .5rem 0 0; } #stage p { margin: .6rem 0 0; } .step { display: flex; gap: .8rem; flex-wrap: wrap; margin-top: 1.5rem; }
+.more .cards { display: grid; grid-template-columns: 1.25fr 1fr 1fr; gap: 1.6rem; margin-top: 2.4rem; } .more article img { width: 100%; height: 380px; object-fit: cover; } .more article h3 { margin-top: 1.1rem; } .more article p { margin: .5rem 0 0; color: var(--soft); } .more .btn { margin-top: 1rem; }
+.px { background: var(--pale); } .px table { min-width: 760px; }
+.priv .wrap { display: grid; grid-template-columns: 1.1fr 1fr; gap: 3rem 5rem; align-items: center; } .priv img { width: 100%; height: 480px; object-fit: cover; } .priv ul { list-style: none; margin: 1.6rem 0 0; padding: 0; } .priv li { border-top: 1px solid var(--line); padding: .7rem 0; font-weight: 700; } .meet { padding-top: 0; }
+@media (max-width: 860px) { .hero .g, .sky .g, .priv .wrap { grid-template-columns: minmax(0,1fr); } .hero .g { min-height: 0; } .hero .g img { height: 340px; } .hero .l { padding: 2rem 1.25rem 5.5rem; } .more .cards { grid-template-columns: minmax(0,1fr); } .more article img { height: 260px; } .priv img { height: 300px; } .dome .tm text { font-size: 25px; } .dome .tm[aria-pressed="true"] text { font-size: 30px; } }
+@media (prefers-reduced-motion: reduce) { #turn { transition: none; } }
+.meet .wrap { display: grid; grid-template-columns: 1fr 1fr; gap: 3rem 5rem; } @media (max-width: 860px) { .meet .wrap { grid-template-columns: minmax(0,1fr); } } @media (max-width: 680px) { .barbox { padding: 1.1rem; margin-top: -54px; } }
+
+/* booking card: big day, photo of the tour, whole field is clickable */
+form.bar.pretty { grid-template-columns: 1.55fr 1.2fr .85fr auto; gap: 1rem; align-items: end; }
+form.bar.pretty label { display: grid; gap: .4rem; font-size: 1rem; font-weight: 500; color: var(--b-lab); min-width: 0; }
+.pretty .pick { position: relative; display: flex; align-items: center; gap: .85rem; height: 78px; padding: 0 1rem; background: var(--b-field); border: 1px solid var(--b-line); border-radius: var(--b-r); color: var(--b-ink); min-width: 0; }
+.pretty .pick:hover { border-color: var(--b-ink); } .pretty .pick:focus-within { outline: 3px solid var(--b-focus); outline-offset: 2px; }
+.pretty .pick b { font-family: var(--display); font-weight: var(--b-w); font-size: var(--b-size, 2.9rem); line-height: 1; min-width: 1.1em; font-variant-numeric: lining-nums; color: var(--b-num, var(--b-ink)); }
+.pretty .pick i { font-style: normal; flex: 1; min-width: 0; font-size: 1.08rem; font-weight: 600; line-height: 1.25; }
+.pretty .pick i span { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; }
+.pretty .pick i small { display: block; font-size: .95rem; font-weight: 400; color: var(--b-lab); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.pretty .pick img { width: 62px; height: 58px; object-fit: cover; border-radius: var(--b-ri); flex: none; margin-left: -.35rem; }
+.pretty .pick svg { width: 20px; height: 20px; flex: none; }
+form.bar.pretty .pick select, form.bar.pretty .pick input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; padding: 0; opacity: 0; cursor: pointer; font-size: 16px; }
+form.bar.pretty .btn { height: 78px; padding-inline: 1.7rem; font-size: 1.05rem; border-radius: var(--b-r); }
+@media (max-width: 1080px) { form.bar.pretty { grid-template-columns: 1fr 1fr; } form.bar.pretty label:first-child, form.bar.pretty .btn { grid-column: auto; } }
+@media (max-width: 680px) { form.bar.pretty { gap: .8rem; } form.bar.pretty label:first-child, form.bar.pretty .btn { grid-column: 1 / -1; } form.bar.pretty .btn { height: 60px; } .pretty .pick { height: 72px; padding: 0 .75rem; gap: .55rem; } .pretty .pick b { font-size: calc(var(--b-size, 2.9rem) * .78); } .pretty .pick i { font-size: 1rem; } .pretty .pick i small { font-size: .9rem; } .pretty label:not(:first-child) .pick svg { display: none; } }
+
+.pretty { --b-lab: #5A5C80; --b-field: #EFEEF8; --b-line: transparent; --b-r: 2px; --b-ri: 1px; --b-ink: #1D1F45; --b-num: #6A4FA3; --b-focus: #6A4FA3; --b-w: 400; --b-size: 3.7rem; }
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>    <!-- Flags -->
+    <symbol id="fl-hr" viewBox="0 0 30 20"><rect width="30" height="20" fill="#171796"/><rect width="30" height="13.33" fill="#fff"/><rect width="30" height="6.67" fill="#FF0000"/><g transform="translate(12 4.5)"><path d="M0 0 H6 V5 Q6 8.5 3 9.5 Q0 8.5 0 5 Z" fill="#fff" stroke="#FF0000" stroke-width=".4"/><g fill="#FF0000"><rect x="0" y="0" width="1.5" height="1.5"/><rect x="3" y="0" width="1.5" height="1.5"/><rect x="1.5" y="1.5" width="1.5" height="1.5"/><rect x="4.5" y="1.5" width="1.5" height="1.5"/><rect x="0" y="3" width="1.5" height="1.5"/><rect x="3" y="3" width="1.5" height="1.5"/><rect x="1.5" y="4.5" width="1.5" height="1.5"/><rect x="4.5" y="4.5" width="1.5" height="1.5"/><rect x="0" y="6" width="1.5" height="1.5"/><rect x="3" y="6" width="1.5" height="1.5"/><rect x="1.5" y="7.5" width="1.5" height="1.5"/></g></g></symbol>
+    <symbol id="fl-gb" viewBox="0 0 60 30"><clipPath id="gbc"><path d="M0 0 V30 H60 V0 Z"/></clipPath><clipPath id="gbt"><path d="M30 15 H60 V30 Z V30 H0 Z H0 V0 Z V0 H60 Z"/></clipPath><g clip-path="url(#gbc)"><path d="M0 0 V30 H60 V0 Z" fill="#012169"/><path d="M0 0 L60 30 M60 0 L0 30" stroke="#fff" stroke-width="6"/><path d="M0 0 L60 30 M60 0 L0 30" clip-path="url(#gbt)" stroke="#C8102E" stroke-width="4"/><path d="M30 0 V30 M0 15 H60" stroke="#fff" stroke-width="10"/><path d="M30 0 V30 M0 15 H60" stroke="#C8102E" stroke-width="6"/></g></symbol>
+    <symbol id="fl-de" viewBox="0 0 5 3"><rect width="5" height="3" fill="#FFCE00"/><rect width="5" height="2" fill="#DD0000"/><rect width="5" height="1" fill="#000"/></symbol>
+</defs></svg>
+<div class="concept" role="note"><div class="wrap"><span data-i18n="concept"></span><div class="langs" id="langs"><button type="button" class="lang-now" id="langNow" aria-expanded="false" aria-controls="langMenu" aria-label="Jezik / Language"><span id="langFlag"></span><span id="langCode"></span><svg class="arrow" viewBox="0 0 12 8" aria-hidden="true"><path d="M1.5 1.5 6 6l4.5-4.5" fill="none" stroke="currentColor" stroke-width="2"/></svg></button><div class="lang-menu" id="langMenu" hidden><button type="button" data-lang="hr" lang="hr"><svg aria-hidden="true"><use href="#fl-hr"/></svg>Hrvatski</button><button type="button" data-lang="en" lang="en"><svg aria-hidden="true" viewBox="0 0 60 30" preserveAspectRatio="none"><use href="#fl-gb"/></svg>English</button></div></div></div></div>
+<div class="hero" id="top"><header class="top"><div class="wrap"><a class="mark" href="#top">Stella Polaris</a><nav aria-label="Main"><a href="#dan" data-i18n="nD"></a><a href="#izleti" data-i18n="nT"></a><a href="#cijene" data-i18n="nP"></a><a class="btn" href="#bar" data-i18n="book"></a></nav></div></header><div class="g"><img data-photo="ship" data-w="1700" data-sizes="(max-width: 860px) 100vw, 60vw" alt="" fetchpriority="high"><div class="l"><h1 data-i18n="h1"></h1><p data-i18n="lede"></p></div></div></div>
+<main><div class="wrap"><div class="barbox"><form class="bar" id="bar" novalidate><label><span data-i18n="tourL"></span><select id="tourSel"></select></label><label><span data-i18n="dayL"></span><input type="date" id="day"></label><label><span data-i18n="peopleL"></span><select id="people"></select></label><button type="submit" class="btn" data-i18n="checkBtn"></button></form><p class="msg" id="msg" role="alert" hidden></p></div><p class="note" data-i18n="photoNote"></p><div class="results" id="results" hidden><h3 id="resHead"></h3><p class="res-note" data-i18n="resNote"></p><ul class="rows" id="rows"></ul><div class="sum"><span id="status" aria-live="polite"></span><button type="button" class="btn" id="cont" data-i18n="contBtn"></button></div><p class="final" id="final" hidden data-i18n="final"></p></div></div>
+<div style="height:clamp(3rem,6vw,5rem)"></div>
+<section class="sky" id="dan"><div class="wrap"><h2 data-i18n="sT"></h2><p class="intro" data-i18n="sP"></p><div class="g">
+<svg class="dome" viewBox="0 0 600 520" role="group" aria-label="Stella Polaris"><g id="trails" fill="none" stroke="#fff"></g><g id="turn"><g id="field" fill="#fff"></g><g id="dip"></g></g><path d="M300 296l8 26 26 8-26 8-8 26-8-26-26-8 26-8z" fill="#F2C14E"/><circle cx="300" cy="330" r="30" fill="#F2C14E" opacity=".18"/><path d="M-200 520V452l70-22 62-6 58-46 44 10 52-34 60 30 48-22 62 44 70-16 54 34 66-40 52 22 74-8 54 40 74 6 100 26v50z" fill="#1B1840"/><path d="M-200 486h1000v40H-200z" fill="#3A2C6B"/><g transform="translate(236 462)" fill="#F7F3FF"><path d="M0 14h128c-8 16-20 22-36 22H34C16 36 4 28 0 14z"/><path d="M40 0h52v12H40z"/><path d="M62-52h4v54h-4z"/></g><g id="times"></g></svg>
+<div><div id="stage" aria-live="polite"></div><div class="step"><button type="button" class="btn line" id="prev" data-i18n="prev"></button><button type="button" class="btn" id="next" data-i18n="next"></button></div></div></div></div></section>
+<section class="more" id="izleti"><div class="wrap"><h2 data-i18n="mT"></h2><div class="cards" id="cards"></div></div></section>
+<section class="px" id="cijene"><div class="wrap"><h2 data-i18n="pT"></h2><p class="intro" data-i18n="pP"></p><div class="scroll" tabindex="0" role="region" aria-label="Cijene / Prices"><table><thead id="ch"></thead><tbody id="cb"></tbody></table></div></div></section>
+<section class="priv"><div class="wrap"><img data-photo="bow" data-w="1300" alt="" loading="lazy"><div><h2 data-i18n="vT"></h2><p class="intro" data-i18n="vP"></p><ul id="occ"></ul></div></div></section>
+<section class="meet"><div class="wrap"><div><h2 data-i18n="wT"></h2><p class="intro">Dračevice 23, 21325 Tučepi<br>+385 99 640 8113 (WhatsApp)<br>polaris.tucepi@gmail.com</p><div class="btns"><a class="btn" data-wa href="#" data-i18n="waBtn"></a><a class="btn line" data-maps href="#" data-i18n="mapsBtn"></a></div><p class="note" data-i18n="gNote"></p></div><div><h2 data-i18n="kT"></h2><ul class="know" id="know"></ul></div></div></section>
+</main>
+<footer><div class="wrap"><div><strong>Stella Polaris</strong>Dračevice 23, 21325 Tučepi<br>+385 99 640 8113</div><div style="max-width:32rem"><span data-i18n="concept"></span> <span data-i18n="photoNote"></span></div></div></footer>
+<script>
+const SLUG = "stella-polaris", NAME = "Stella Polaris", WA = "385996408113";
+const MAPS_URL = "https://www.google.com/maps/search/?api=1&query=Stella+Polaris+Tu%C4%8Depi";
+const PHOTOS = { ship: "1653480143550-f5bcf4f5b7b6", horn: "1537353825146-9f2f61475590", lunch: "1682970078946-22576389f45d", sunset: "1628492930611-e9af62e6f1ba", swim: "1639515948494-dc75074ab7eb", town: "1663673816915-6be1dc90a8ba", bow: "1576848303708-ce5fe2aa2f75" };
+const T = {
+  hr: { nD: "Dan na brodu", nT: "Izleti", nP: "Cijene", h1: "Slijedi Sjevernjaču na otoke", lede: "Drveni brod iz Tučepa, do 80 putnika, s ručkom koji se sprema na palubi.", checkBtn: "Provjeri mjesta", off: "Tada ovaj izlet ne vozi",
+    resNote: "Primjer: slobodni termini ovdje su izmišljeni. Na pravoj stranici dolaze iz vašeg kalendara.", choose: "Odaberite dan.", big: c => `Prima najviše ${c} osoba`, whole: "po osobi", pp: "po osobi", go: "Rezerviraj izlet", from: s => `od ${s}`,
+    sT: "Nebo se okreće, Polaris stoji", sP: "Velika kola prijeđu oko Sjevernjače 15 stupnjeva na sat. Okrenite nebo i pratite dan na Fish pikniku.", prev: "Ranije", next: "Kasnije",
+    mT: "Ostali izleti s istog pristaništa", pT: "Cijene i dani", pP: "Ručak, vino i voda uključeni su u cijenu Fish piknika.", ph: ["", "Vozi", "Trajanje", "Odrasli", "Djeca"], half: "pola cijene", k30: "30 % manje", k0: "do 12 godina", paused: "[Privremeno ne vozi: radovi u luci Omiš]",
+    vT: "Cijeli brod za vašu prigodu", vP: "Pošaljite datum i broj gostiju, a mi vam složimo plovidbu.", occ: ["Privatna zabava", "Djevojačka večer", "Vjenčanje", "Poslovno druženje", "Team building"],
+    wT: "Ukrcaj u središnjoj luci Tučepa", kT: "Dobro je znati", know: ["Pristanište je ispod restorana Rosos. Dođite 10 do 15 minuta ranije.", "Otkazivanje do 48 sati prije polaska: povrat cijelog iznosa.", "Kasnije otkazivanje i nedolazak: bez povrata.", "Ako je loše vrijeme ili nema dovoljno putnika, birate drugi dan ili povrat cijelog iznosa."] },
+  en: { nD: "A day on board", nT: "Tours", nP: "Prices", h1: "Follow the North Star to the islands", lede: "A wooden ship from Tučepi for up to 80 passengers, with lunch cooked on deck.", checkBtn: "Check seats", off: "This tour does not run then",
+    resNote: "Example: free dates here are made up. On the live site they come from your calendar.", choose: "Choose a day.", big: c => `Takes ${c} people at most`, whole: "per person", pp: "per person", go: "Book this tour", from: s => `from ${s}`,
+    sT: "The sky turns, Polaris stays", sP: "The Big Dipper moves 15 degrees an hour around the North Star. Turn the sky and follow a day on the Fish picnic.", prev: "Earlier", next: "Later",
+    mT: "Other tours from the same pier", pT: "Prices and days", pP: "Lunch, wine and water are included in the price of the Fish picnic.", ph: ["", "Runs", "Duration", "Adults", "Children"], half: "half price", k30: "30% off", k0: "up to 12", paused: "[Paused for now: works in Omiš port]",
+    vT: "The whole ship for your occasion", vP: "Send a date and the number of guests and we will plan the cruise.", occ: ["Private party", "Bachelorette", "Wedding", "Corporate event", "Team building"],
+    wT: "Board in the central port of Tučepi", kT: "Good to know", know: ["The pier is below restaurant Rosos. Please come 10 to 15 minutes early.", "Cancel up to 48 hours before departure: full refund.", "Later cancellation or no-show: no refund.", "In bad weather or with too few passengers, you choose another date or a full refund."] }
+};
+// Facts and prices: the company's own website (December 2026). Seats are made up.
+const B = (hr, en) => ({ hr, en }), tdo = s => String(s).replace(/\[[^\]]+\]/g, m => `<span class="todo">${m}</span>`);
+const li = a => a.map(x => `<li>${tdo(x)}</li>`).join("");
+const shift = k => { const d = new Date($("day").value + "T12:00:00"); d.setDate(d.getDate() + k); return d; };
+const dayName = d => { const s = d.toLocaleDateString(T[lang].loc, { weekday: "long", day: "numeric", month: "long" }); return s[0].toUpperCase() + s.slice(1); };
+const tbl = (h, r) => { $("ch").innerHTML = `<tr>${h.map((x, i) => i ? `<th scope="col">${x}</th>` : "<td></td>").join("")}</tr>`; $("cb").innerHTML = r.map(q => `<tr>${q.map((x, i) => i ? `<td>${tdo(x)}</td>` : `<th scope="row">${x}</th>`).join("")}</tr>`).join(""); };
+const days = (n, p, h, base) => [0, 1, 2].map(k => { const L = T[lang], d = shift(k), s = base[(d.getDate() + d.getMonth()) % 7], q = typeof p === "function" ? p(d) : p; if (!q) return { id: "d" + k, title: dayName(d), meta: L.off, off: true, note: "" }; return { id: "d" + k, title: dayName(d), meta: `${h}, ${s ? L.seats(s) : L.sold.toLowerCase()}`, off: s < n, note: s < n ? (s ? L.few : "") : `<b>${eur(q * n)}</b><small>${eur(q)} × ${n}</small>`, sum: `${dayName(d)}, ${eur(q * n)}` }; });
+const own = (n, cap, p, h, base) => [0, 1, 2].map(k => { const L = T[lang], d = shift(k), s = base[(d.getDate() + d.getMonth()) % 7], big = n > cap, q = typeof p === "function" ? p(d) : p; if (!q) return { id: "w" + k, title: dayName(d), meta: L.off, off: true, note: "" }; return { id: "w" + k, title: dayName(d), meta: s ? h : L.sold.toLowerCase(), off: !s || big, note: big ? L.big(cap) : s ? `<b>${typeof q === "number" ? eur(q) : q}</b><small>${L.whole}</small>` : "", sum: `${dayName(d)}, ${typeof q === "number" ? eur(q) : q}` }; });
+const DAY = [
+  { h: 8.75, e: "8:45 – 10:45", p: "ship", t: B("Isplovljavanje iz Tučepa", "Leaving Tučepi"), d: B("Dva sata vožnje do Jelse na Hvaru, uz piće dobrodošlice.", "Two hours to Jelsa on Hvar, with a welcome drink.") },
+  { h: 10.83, e: "10:50 – 11:50", p: "town", t: B("Šetnja Jelsom", "A walk in Jelsa"), d: B("Sat vremena za kavu na rivi i uske ulice.", "An hour for coffee on the waterfront and the narrow streets.") },
+  { h: 11.83, e: "11:50 – 12:50", p: "lunch", t: B("Ručak na palubi", "Lunch on deck"), d: B("Birate ribu, meso ili povrće. Vino i voda su bez ograničenja.", "Choose fish, meat or vegetables. Wine and water are unlimited.") },
+  { h: 12.83, e: "12:50 – 16:00", p: "horn", t: B("Bol i Zlatni rat", "Bol and the Golden Horn"), d: B("Popodne za kupanje na najpoznatijoj plaži na Braču.", "The afternoon for a swim at Brač's best-known beach.") },
+  { h: 16, e: "16:00 – 18:00", p: "bow", t: B("Povratak kući", "Heading home"), d: B("Dva sata na palubi, s Biokovom ispred pramca.", "Two hours on deck, with Biokovo ahead of the bow.") }];
+const md = d => (d.getMonth() + 1) * 100 + d.getDate();
+const TOURS = [
+  { id: "picnic", ph: "horn", t: B("Fish piknik: Jelsa i Bol", "Fish picnic: Jelsa and Bol"), h: B("8:45 – 18:00", "8:45 – 18:00"), a: 415, b: 1101, r: B("15. 4. – 1. 11.", "15 Apr – 1 Nov"), p: 60, k: "half" },
+  { id: "swim", ph: "swim", t: B("Kupanje u uvali Pokrivenik", "Swimming in Pokrivenik bay"), h: B("pola dana", "half day"), a: 615, b: 1001, r: B("15. 6. – 1. 10.", "15 Jun – 1 Oct"), p: 60, f: 1, d: B("Pola dana u uvali na Hvaru, s ručkom na brodu.", "Half a day in a bay on Hvar, with lunch on board.") },
+  { id: "sunset", ph: "sunset", t: B("Zalazak i večer u Makarskoj", "Sunset and an evening in Makarska"), h: B("od 19:30", "from 19:30"), a: 701, b: 901, r: B("1. 7. – 1. 9.", "1 Jul – 1 Sep"), p: 25, k: "k30", d: B("Glazba, piće dobrodošlice i dva i pol sata slobodno u gradu.", "Music, a welcome drink and two and a half hours free in town.") }];
+const seat = { picnic: [38, 12, 51, 0, 27, 44, 6], swim: [21, 0, 33, 14, 40, 9, 26], sunset: [30, 18, 0, 42, 11, 25, 36] };
+const tourOptions = () => TOURS.map(x => [x.id, x.t[lang]]);
+function getRows(n, id) { const x = TOURS.find(q => q.id === id); return days(n, d => md(d) >= x.a && md(d) <= x.b ? x.p : 0, x.h[lang], seat[id]); }
+let cur = 0; const A0 = 70, ang = h => A0 - (h - DAY[0].h) * 15, pt = (a, r) => [300 + r * Math.sin(a * Math.PI / 180), 330 - r * Math.cos(a * Math.PI / 180)];
+function stage(i) {
+  cur = i; const x = DAY[i]; $("turn").style.transform = `rotate(${ang(x.h)}deg)`; $("prev").disabled = !i; $("next").disabled = i === DAY.length - 1;
+  document.querySelectorAll("#times .tm").forEach((g, k) => g.setAttribute("aria-pressed", String(k === i)));
+  $("stage").innerHTML = `${pic(x.p, 1100)}<h3>${x.t[lang]}</h3><p class="h">${x.e}</p><p>${x.d[lang]}</p>`; hook();
+}
+function render() {
+  const L = T[lang]; let s = 7; const rnd = () => (s = (s * 16807) % 2147483647) / 2147483647;
+  $("trails").innerHTML = [60, 95, 128, 165, 205].map((r, i) => `<circle cx="300" cy="330" r="${r}" stroke-width="1" opacity="${.3 - i * .04}" stroke-dasharray="${r * .9} ${r * .35}"/>`).join("");
+  $("field").innerHTML = [...Array(70)].map(() => { const [x, y] = pt(rnd() * 360, 48 + rnd() * 168); return `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${(.7 + rnd() * 1.5).toFixed(1)}" opacity="${(.35 + rnd() * .6).toFixed(2)}"/>`; }).join("");
+  const D = [[-14, 148], [-12, 118], [7, 113], [12, 137], [27, 143], [38, 150], [53, 140]].map(([a, r]) => pt(a, r)); $("dip").innerHTML = `<path d="M${D[0]}L${D[1]}L${D[2]}L${D[3]}L${D[0]}M${D[3]}L${D[4]}L${D[5]}L${D[6]}" fill="none" stroke="#F2C14E" stroke-width="1.6" opacity=".75"/>` + D.map(p => `<circle cx="${p[0]}" cy="${p[1]}" r="5" fill="#FFF3CF"/>`).join("");
+  $("times").innerHTML = DAY.map((x, i) => { const [a, b] = pt(ang(x.h), 224), [c, d] = pt(ang(x.h), 262); return `<g class="tm" role="button" tabindex="0" aria-label="${x.e} ${x.t[lang]}"><circle cx="${a}" cy="${b}" r="7"/><path d="M${a} ${b}L${c} ${d}" stroke="#fff" stroke-opacity="0" stroke-width="44" stroke-linecap="round" pointer-events="all"/><text x="${c}" y="${d + 7}" text-anchor="middle">${x.e.split(" ")[0]}</text></g>`; }).join("");
+  document.querySelectorAll("#times .tm").forEach((g, i) => { g.onclick = () => stage(i); g.onkeydown = e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); stage(i); } }; });
+  $("prev").onclick = () => stage(Math.max(0, cur - 1)); $("next").onclick = () => stage(Math.min(DAY.length - 1, cur + 1)); stage(cur);
+  const pr = x => x.f ? L.from(eur(x.p)) : eur(x.p);
+  $("cards").innerHTML = [TOURS[2], TOURS[1]].map(x => `<article>${pic(x.ph, 1100)}<h3>${x.t[lang]}</h3><p>${x.d[lang]}</p><p><b>${pr(x)}</b> ${L.pp}, ${x.r[lang]}</p><a class="btn" href="#bar" data-tour="${x.id}">${L.go}</a></article>`).join("") + `<article>${pic("ship", 900)}<h3>${lang === "hr" ? "Omiš, gusarski grad" : "Omiš, the pirate town"}</h3><p>${lang === "hr" ? "Doručak na brodu, čamcem kanjonom Cetine do Radmanovih mlinica i ručak na povratku." : "Breakfast on board, a small boat up the Cetina canyon to Radman's Mills, and lunch on the way back."}</p><p>${tdo(L.paused)}</p></article>`;
+  tbl(L.ph, [...TOURS.map(x => [x.t[lang], x.r[lang], x.h[lang], `<b>${pr(x)}</b>`, x.k ? `${L[x.k]}, ${L.k0}` : (lang === "hr" ? "[cijena]" : "[price]")]), [lang === "hr" ? "Omiš i Radmanove mlinice" : "Omiš and Radman's Mills", L.paused, "8:30 – 18:30", lang === "hr" ? "[cijena]" : "[price]", `${L.half}, 3 – 12`]]);
+  $("occ").innerHTML = li(L.occ); $("know").innerHTML = li(L.know);
+}
+const AUTHOR = "Mauro Nicolau Rossi, Rossi Tech", DEFAULT_LANG = "hr"; // concept opens in the country's language; the final site opens in English
+const $ = id => document.getElementById(id), L2 = (hr, en) => ({ hr, en });
+const pl = (n, a, b, c) => { const x = n % 10, y = n % 100; return x === 1 && y !== 11 ? a : x >= 2 && x <= 4 && (y < 12 || y > 14) ? b : c; };
+const COMMON = {
+  hr: { concept: `Dizajnerski koncept za ${NAME}. Autor koncepta: ${AUTHOR}. Ovo nije službena web stranica ${NAME}.`, photoNote: "Fotografije su ilustrativne (Unsplash). Na pravoj stranici koriste se vaše fotografije.",
+    book: "Rezerviraj", tourL: "Izlet", dayL: "Datum", peopleL: "Osobe", needDay: "Odaberite datum izleta.", peopleN: n => `${n} ${pl(n, "osoba", "osobe", "osoba")}`,
+    seats: n => `slobodnih mjesta: ${n}`, sold: "Popunjeno za taj dan", few: "Premalo mjesta za vašu grupu", contBtn: "Nastavi na podatke gosta", final: "Pregled koncepta: u ovom koraku gost upisuje svoje podatke i potvrđuje rezervaciju. Ništa nije poslano.",
+    resHead: (d, n) => `${d}, ${n} ${pl(n, "osoba", "osobe", "osoba")}`, chosen: s => `Odabrano: ${s}`, waBtn: "Pišite na WhatsApp", mapsBtn: "Otvori kartu", gNote: "Karta se otvara na Googleu, koji pritom može postaviti kolačiće.", loc: "hr-HR" },
+  en: { concept: `Design concept for ${NAME}, prepared by ${AUTHOR}. This is not the official website of ${NAME}.`, photoNote: "Photos are illustrative (Unsplash). The live site uses your own photos.",
+    book: "Book", tourL: "Tour", dayL: "Date", peopleL: "People", needDay: "Please choose a date for your tour.", peopleN: n => `${n} ${n === 1 ? "person" : "people"}`,
+    seats: n => `${n} ${n === 1 ? "seat" : "seats"} left`, sold: "Fully booked that day", few: "Not enough seats for your group", contBtn: "Continue to guest details", final: "Concept preview: at this step the guest enters their details and confirms the booking. Nothing was sent.",
+    resHead: (d, n) => `${d}, ${n} ${n === 1 ? "person" : "people"}`, chosen: s => `Chosen: ${s}`, waBtn: "Message on WhatsApp", mapsBtn: "Open the map", gNote: "The map opens on Google, which may set cookies.", loc: "en-GB" }
+};
+for (const l of ["hr", "en"]) T[l] = { ...COMMON[l], ...T[l] };
+let lang = DEFAULT_LANG, pick = null;
+const eur = n => { const s = n.toLocaleString(T[lang].loc, { maximumFractionDigits: 0 }); return lang === "en" ? `€${s}` : `${s} €`; };
+const ph = s => s[0] === "[" ? `<span class="todo">${s}</span>` : s;
+const setPhoto = el => { const w = +el.dataset.w, u = n => `https://images.unsplash.com/photo-${PHOTOS[el.dataset.photo]}?auto=format&fit=crop&w=${n}&q=72`; el.sizes = el.dataset.sizes || (w >= 1600 ? "100vw" : "(max-width: 680px) 92vw, 600px"); el.srcset = `${u(w / 2)} ${w / 2}w, ${u(w)} ${w}w`; el.src = u(w); };
+const pic = (k, w = 1000) => `<img data-photo="${k}" data-w="${w}" alt="" loading="lazy">`;
+function results() {
+  const L = T[lang], n = +$("people").value, d = new Date($("day").value + "T12:00:00").toLocaleDateString(L.loc, { weekday: "long", day: "numeric", month: "long" });
+  $("resHead").textContent = L.resHead(d[0].toUpperCase() + d.slice(1), n);
+  const rows = getRows(n, $("tourSel").value);
+  if (pick === null || rows.every(r => r.id !== pick || r.off)) pick = rows.filter(r => !r.off).length === 1 ? rows.find(r => !r.off).id : null;
+  $("rows").innerHTML = rows.map(r => `<li class="${r.off ? "off" : ""}"><input type="radio" name="pick" id="r-${r.id}" value="${r.id}"${r.off ? " disabled" : ""}${pick === r.id ? " checked" : ""}><label for="r-${r.id}"><strong>${r.title}</strong><span class="meta">${r.meta}</span><span class="n">${r.note}</span></label></li>`).join("");
+  document.querySelectorAll("#rows input").forEach(i => i.onchange = () => { pick = i.value; sum(rows); }); sum(rows);
+}
+function sum(rows) { const r = rows.find(x => x.id === pick); $("status").textContent = r ? T[lang].chosen(r.sum || r.title) : T[lang].choose; $("cont").disabled = !r; $("final").hidden = true; }
+function applyLang(n) {
+  lang = n; document.documentElement.lang = n; const L = T[n];
+  document.querySelectorAll("[data-i18n]").forEach(el => { if (!(el.dataset.i18n in L)) console.error("missing " + el.dataset.i18n); el.innerHTML = String(L[el.dataset.i18n]).replace(/\[[^\]]+\]/g, m => `<span class="todo">${m}</span>`); });
+  const t = $("tourSel").value, p = $("people").value || 2;
+  $("tourSel").innerHTML = tourOptions().map(([v, x]) => `<option value="${v}">${x}</option>`).join(""); if (t) $("tourSel").value = t;
+  $("people").innerHTML = [...Array(12)].map((_, i) => `<option value="${i + 1}">${L.peopleN(i + 1)}</option>`).join(""); $("people").value = p;
+  render(); hook();
+  document.querySelectorAll("#langMenu button").forEach(b => { b.setAttribute("aria-current", String(b.dataset.lang === n)); if (b.dataset.lang === n) $("langFlag").innerHTML = b.querySelector("svg").outerHTML; });
+  $("langCode").textContent = n.toUpperCase(); $("msg").hidden = true; if (!$("results").hidden) results();
+  try { localStorage.setItem(SLUG + "-lang", n); } catch (e) {}
+}
+function hook() {
+  document.querySelectorAll("img[data-photo]:not([src])").forEach(setPhoto);
+  document.querySelectorAll("[data-tour]").forEach(a => a.onclick = () => { $("tourSel").value = a.dataset.tour; pick = null; if (!$("results").hidden) results(); });
+  document.querySelectorAll("[data-maps]").forEach(a => { a.href = MAPS_URL; a.target = "_blank"; a.rel = "noopener"; });
+  document.querySelectorAll("[data-wa]").forEach(a => { a.href = "https://wa.me/" + WA; a.target = "_blank"; a.rel = "noopener"; });
+}
+const menu = o => { $("langMenu").hidden = !o; $("langNow").setAttribute("aria-expanded", String(o)); };
+$("langNow").addEventListener("click", () => menu($("langMenu").hidden));
+document.querySelectorAll("#langMenu button").forEach(b => b.addEventListener("click", () => { applyLang(b.dataset.lang); menu(false); $("langNow").focus(); }));
+document.addEventListener("click", e => { if (!$("langs").contains(e.target)) menu(false); });
+document.addEventListener("keydown", e => { if (e.key === "Escape" && !$("langMenu").hidden) { menu(false); $("langNow").focus(); } });
+$("day").min = new Date().toISOString().slice(0, 10);
+$("bar").addEventListener("submit", e => { e.preventDefault(); if (!$("day").value) { $("msg").textContent = T[lang].needDay; $("msg").hidden = false; $("day").focus(); return; } $("msg").hidden = true; $("results").hidden = false; results(); $("results").scrollIntoView({ block: "nearest" }); });
+["people", "day", "tourSel"].forEach(i => $(i).addEventListener("change", () => { if ($("day").value && !$("results").hidden) results(); }));
+$("cont").addEventListener("click", () => { $("final").hidden = false; });
+let saved = DEFAULT_LANG; try { saved = localStorage.getItem(SLUG + "-lang") || DEFAULT_LANG; } catch (e) {}
+applyLang(T[saved] ? saved : DEFAULT_LANG);
+
+</script><script>
+const barTour = v => { const x = TOURS.find(q => q.id === v); return [x.ph, x.r[lang]]; };
+(() => {
+  const bar = document.getElementById("bar"), get = id => document.getElementById(id), up = s => s[0].toUpperCase() + s.slice(1);
+  const cal = '<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M2.5 4.5h15v13h-15zM2.5 8.5h15M6.5 2v4M13.5 2v4"/></svg>', dn = '<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M5 7.5l5 5 5-5"/></svg>', pin = '<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M10 18s6-5.6 6-10A6 6 0 0 0 4 8c0 4.400 6 10 6 10z"/><circle cx="10" cy="8" r="2.200"/></svg>';
+  const box = {};
+  ["tourSel", "from", "day", "people"].forEach(id => { const c = get(id); if (!c) return; const s = document.createElement("span"); s.className = "pick"; c.before(s);
+    s.innerHTML = (id === "tourSel" ? '<img alt="">' : id === "from" ? pin : "<b></b>") + "<i></i>" + (id === "day" ? cal : dn); s.append(c); box[id] = s; });
+  bar.classList.add("pretty");
+  const day = get("day");
+  if (!day.value) { // opens on tomorrow in season, otherwise on 1 June
+    const t = new Date(); t.setDate(t.getDate() + 1); const m = t.getMonth(), y = t.getFullYear(), p = n => String(n).padStart(2, "0");
+    day.value = m > 3 && m < 9 ? `${y}-${p(m + 1)}-${p(t.getDate())}` : `${m > 8 ? y + 1 : y}-06-01`;
+  }
+  day.addEventListener("click", () => { try { day.showPicker(); } catch (e) {} });
+  const text = c => c.options[c.selectedIndex] ? c.options[c.selectedIndex].text : "";
+  function draw() {
+    const loc = T[lang].loc || T[lang].dateLocale, d = day.value ? new Date(day.value + "T12:00:00") : null, tour = get("tourSel"), n = get("people").value;
+    const [photo, small] = barTour(tour.value), id = String(PHOTOS[photo]).replace(/^photo-/, ""), src = `https://images.unsplash.com/photo-${id}?auto=format&fit=crop&w=180&h=170&q=70`, im = box.tourSel.querySelector("img");
+    if (im.src !== src) im.src = src;
+    box.tourSel.querySelector("i").innerHTML = `<span>${text(tour)}</span>${small ? `<small>${small}</small>` : ""}`;
+    if (box.from) box.from.querySelector("i").textContent = text(get("from"));
+    box.day.querySelector("b").textContent = d ? d.getDate() : "–";
+    box.day.querySelector("i").innerHTML = d ? `${up(d.toLocaleDateString(loc, { month: "long" }))} ${d.getFullYear()}<small>${up(d.toLocaleDateString(loc, { weekday: "long" }))}</small>` : "";
+    box.people.querySelector("b").textContent = n; box.people.querySelector("i").textContent = text(get("people")).replace(/^\d+\s*/, "");
+  }
+  const before = applyLang; applyLang = l => { before(l); draw(); };
+  bar.addEventListener("change", draw); document.addEventListener("click", e => { if (e.target.closest("[data-tour]")) setTimeout(draw); }); draw();
+})();
+</script>
+</body></html>
