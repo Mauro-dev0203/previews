@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="hr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Pula Boat Excursions (design concept)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://images.unsplash.com">
+<link href="https://fonts.googleapis.com/css2?family=Sofia+Sans+Extra+Condensed:wght@800&family=Sofia+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root { --bg: #fff; --card: #fff; --ink: #16282F; --soft: #536870; --line: #CBD7DB; --pale: #EAF1F3; --dark: #11212A; --act: #CB4210; --act2: #AE350A; --on-act: #fff; --pick: #FCEDE6; --mark: #CB4210; --focus: #0C8F94; --r: 5px; --display: 'Sofia Sans Extra Condensed', system-ui, sans-serif; --body: 'Sofia Sans', system-ui, sans-serif; --dw: 800; }
+* { box-sizing: border-box; } [hidden] { display: none !important; }
+html { scroll-behavior: smooth; scroll-padding-top: 1rem; }
+body { margin: 0; color: var(--ink); background: var(--bg); font-family: var(--body); font-size: 1.08rem; line-height: 1.6; }
+img { display: block; max-width: 100%; } a { color: inherit; }
+:focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; }
+.wrap { width: min(1180px, 100% - 2.5rem); margin-inline: auto; }
+h1, h2, h3 { font-family: var(--display); font-weight: var(--dw); margin: 0; line-height: 1.08; text-wrap: balance; }
+h2 { font-size: clamp(2rem, 4.2vw, 3.3rem); max-width: 20ch; } h3 { font-size: 1.6rem; }
+.intro { color: var(--soft); max-width: 38rem; margin: 1rem 0 0; font-size: 1.14rem; }
+section { padding-block: clamp(4rem, 8vw, 6.5rem); }
+.btn { display: inline-flex; align-items: center; justify-content: center; min-height: 48px; font: inherit; font-weight: 600; text-decoration: none; text-align: center; border: 0; border-radius: var(--r); padding: .5rem 1.4rem; cursor: pointer; background: var(--act); color: var(--on-act); }
+.btn:hover { background: var(--act2); } .btn.line { background: transparent; color: inherit; box-shadow: inset 0 0 0 1.5px currentColor; }
+.btn:disabled { opacity: .45; cursor: not-allowed; }
+.todo { color: #5E4500; background: #FFF3CC; border: 1px dashed #C79A1B; border-radius: 3px; padding: 0 .35rem; font-size: .92em; }
+.concept { background: var(--dark); color: #DDE6EA; font-size: .86rem; line-height: 1.45; }
+.concept .wrap { display: flex; gap: 1rem; align-items: center; justify-content: space-between; padding-block: .45rem; }
+.langs { position: relative; } .langs button { display: flex; align-items: center; gap: .55rem; font: inherit; font-weight: 600; border: 0; cursor: pointer; }
+.langs svg { width: 24px; height: 16px; box-shadow: 0 0 0 1px rgba(0,0,0,.18); flex: none; display: block; } .langs .arrow { width: 12px; height: 8px; box-shadow: none; }
+.lang-now { color: inherit; background: rgba(255,255,255,.13); border-radius: var(--r); padding: .4rem .7rem; min-height: 36px; } .lang-now[aria-expanded="true"] .arrow { transform: rotate(180deg); }
+.lang-menu { position: absolute; right: 0; top: calc(100% + 6px); z-index: 30; min-width: 170px; background: #fff; border-radius: var(--r); padding: .3rem; box-shadow: 0 14px 36px rgba(0,0,0,.3); font-size: 1rem; }
+.lang-menu button { width: 100%; background: transparent; color: #1B2B3A; padding: .6rem .7rem; } .lang-menu button:hover, .lang-menu button[aria-current="true"] { background: #EDF2F5; }
+header.top .wrap { display: flex; align-items: center; justify-content: space-between; gap: 1rem 2rem; padding-block: 1.1rem; }
+.mark { text-decoration: none; font-family: var(--display); font-weight: var(--dw); font-size: 1.6rem; line-height: 1; }
+header nav { display: flex; gap: 1.6rem; align-items: center; font-weight: 500; } header nav a { text-decoration: none; } header nav a:not(.btn):hover { text-decoration: underline; text-underline-offset: .3em; }
+form.bar { display: grid; grid-template-columns: 1.7fr 1fr 1fr auto; gap: .9rem; align-items: end; }
+form.bar label { display: grid; gap: .3rem; font-size: .92rem; font-weight: 600; min-width: 0; }
+form.bar select, form.bar input { font: inherit; font-size: 1rem; color: #14222E; background: #fff; border: 1px solid var(--fline, #C8D3DA); border-radius: var(--r); height: 50px; padding: 0 .75rem; width: 100%; min-width: 0; }
+form.bar .btn { height: 50px; white-space: nowrap; }
+.msg { margin: .8rem 0 0; font-weight: 600; }
+.note { font-size: .9rem; color: var(--soft); margin: .8rem 0 0; }
+.results { background: var(--card); color: var(--ink); border: 1px solid var(--line); border-radius: var(--r); padding: 1.5rem; margin-top: 1.5rem; max-width: 880px; }
+.res-note { margin: .4rem 0 1rem; font-size: .97rem; color: var(--soft); }
+.rows { list-style: none; margin: 0; padding: 0; } .rows li { border-top: 1px solid var(--line); position: relative; }
+.rows input { position: absolute; opacity: 0; } .rows label { display: grid; grid-template-columns: 1fr auto; gap: .1rem 1rem; padding: .85rem .6rem .85rem 2.4rem; cursor: pointer; position: relative; }
+.rows label::before { content: ""; position: absolute; left: .55rem; top: 1.15rem; width: 18px; height: 18px; border-radius: 50%; border: 2px solid var(--mark); }
+.rows input:checked + label { background: var(--pick); } .rows input:checked + label::before { background: var(--mark); box-shadow: inset 0 0 0 3px var(--card); }
+.rows input:focus-visible + label { outline: 3px solid var(--focus); outline-offset: -3px; }
+.rows .meta { grid-column: 1; color: var(--soft); font-size: .98rem; line-height: 1.4; } .rows .n { grid-column: 2; grid-row: 1 / span 2; align-self: center; text-align: right; line-height: 1.35; }
+.rows .n b { font-size: 1.3rem; } .rows .n small { display: block; color: var(--soft); }
+.rows .off label { cursor: not-allowed; } .rows .off strong, .rows .off .n { opacity: .6; } .rows .off label::before { opacity: .35; }
+.sum { display: flex; flex-wrap: wrap; gap: .8rem 1.2rem; align-items: center; justify-content: space-between; border-top: 2px solid var(--ink); padding-top: 1rem; font-weight: 600; }
+.final { margin: 1rem 0 0; padding: .8rem 1rem; background: var(--pick); border-radius: var(--r); }
+.scroll { overflow-x: auto; margin-top: 1.8rem; border: 1px solid var(--line); border-radius: var(--r); background: var(--card); }
+table { border-collapse: separate; border-spacing: 0; width: 100%; font-size: 1rem; line-height: 1.45; }
+th, td { text-align: left; vertical-align: top; padding: .8rem .95rem; border-bottom: 1px solid var(--line); } tr > * + * { border-left: 1px solid var(--line); } tbody tr:last-child > * { border-bottom: 0; }
+thead > tr > * { background: var(--pale); font-weight: 700; } tbody th { font-weight: 600; position: sticky; left: 0; background: var(--card); z-index: 1; }
+footer { background: var(--dark); color: #C9D6DC; font-size: .97rem; } footer .wrap { padding-block: 2.6rem; display: flex; flex-wrap: wrap; gap: 1.5rem 4rem; justify-content: space-between; }
+footer strong { display: block; font-family: var(--display); font-weight: var(--dw); font-size: 1.7rem; color: #fff; margin-bottom: .4rem; line-height: 1.1; }
+.know { list-style: none; margin: 1.6rem 0 0; padding: 0; } .know li { padding: .75rem 0; border-top: 1px solid var(--line); }
+.btns { display: flex; flex-wrap: wrap; gap: .8rem; margin-top: 1.6rem; }
+@media (max-width: 900px) { form.bar { grid-template-columns: 1fr 1fr; } form.bar label:first-child, form.bar .btn { grid-column: 1 / -1; } }
+@media (max-width: 680px) { header nav a:not(.btn) { display: none; } .rows label { grid-template-columns: 1fr; } .rows .n { grid-column: 1; grid-row: auto; text-align: left; } .mark { font-size: 1.35rem; } }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+
+h1, h2, h3 { letter-spacing: -.01em; } h2 { font-size: clamp(2.8rem, 6vw, 5rem); line-height: .95; max-width: 16ch; } h3 { font-size: 2.2rem; line-height: .98; } .mark { font-size: 1.9rem; }
+.hero { position: relative; } .hero .shot { height: min(44vh, 430px); overflow: hidden; } .hero .shot img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 60%; } .hero .copy { display: grid; grid-template-columns: 1.5fr 1fr; gap: 1rem 4rem; align-items: end; padding-block: 2.4rem 1.6rem; } .hero h1 { font-size: clamp(4rem, 10.5vw, 9.4rem); line-height: .82; } .hero p { font-size: 1.24rem; color: var(--soft); margin: 0 0 .4rem; }
+.barbox { background: #fff; color: var(--ink); padding: 1.5rem; margin-top: -78px; position: relative; z-index: 2; }
+.barbox { border-radius: 8px; margin-top: 0; background: var(--pale); }
+.build { background: linear-gradient(180deg, #DDE6E9, #EFF4F5 62%, #7CCFD0 62%, #1F9AA0 86%, #117A82); overflow: hidden; padding-bottom: 3.5rem; } .build .head { display: grid; grid-template-columns: 1.3fr 1fr; gap: 1rem 4rem; align-items: end; } .cw { display: block; width: 100%; height: auto; margin-top: 1.5rem; overflow: visible; } .cw .p { opacity: 0; transform: translate(var(--x, 0), -90px); transition: transform .9s cubic-bezier(.2,.8,.25,1), opacity .45s; } .cw .p.on { opacity: 1; transform: none; } .cw .p.hot { filter: drop-shadow(0 0 10px #FF7A3D); } .cw .dim { stroke: #16282F; stroke-width: 2; fill: none; } .cw .dim + text { font: 700 24px 'Sofia Sans', sans-serif; fill: #16282F; } .cw #swell { animation: none; } .cw.afloat #ship { animation: rock 5s ease-in-out infinite; transform-origin: 520px 400px; } @keyframes rock { 50% { transform: translateY(5px) rotate(-.9deg); } }
+.bits { list-style: none; margin: 1.4rem 0 0; padding: 0; display: grid; grid-template-columns: repeat(6, 1fr); gap: 1px; background: rgba(255,255,255,.4); border-radius: 8px; overflow: hidden; } .bits button { font: inherit; font-size: 1rem; line-height: 1.35; text-align: left; border: 0; width: 100%; height: 100%; padding: 1rem 1rem 1.2rem; background: #0E6C74; color: #DDF3F3; cursor: pointer; opacity: .45; transition: opacity .5s, background .3s; } .bits button b { display: block; font-family: var(--display); font-weight: 800; font-size: 1.7rem; line-height: 1; color: #fff; margin-bottom: .35rem; } .bits li.on button { opacity: 1; } .bits button:hover, .bits button[aria-pressed="true"] { background: #0A535A; }
+.build .btns { margin-top: 1.4rem; } .build .btn.line { color: #fff; }
+.way .wrap { display: grid; grid-template-columns: 1fr 1fr; gap: 3rem 5rem; align-items: center; } .way img { width: 100%; height: 620px; object-fit: cover; border-radius: 8px; } .way ol { list-style: none; margin: 2rem 0 0; padding: 0; } .way li { display: grid; grid-template-columns: 2.6rem 1fr; padding-bottom: 1.3rem; position: relative; } .way li::before { content: ""; width: 14px; height: 14px; border-radius: 50%; background: var(--act); margin-top: .35rem; } .way li:not(:last-child)::after { content: ""; position: absolute; left: 6px; top: 1.6rem; bottom: -.1rem; width: 2px; background: var(--line); } .way li b { font-size: 1.15rem; } .way li span { display: block; color: var(--soft); }
+.trips { padding-top: 0; } .trips .g { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.6rem; margin-top: 2.4rem; } .trips article { display: flex; flex-direction: column; align-items: flex-start; } .trips article img { width: 100%; height: 330px; object-fit: cover; border-radius: 8px; } .trips article h3 { margin-top: 1.1rem; } .trips article p { margin: .5rem 0 1.1rem; color: var(--soft); } .trips article p.h { color: var(--ink); font-weight: 700; margin-bottom: 0; } .trips article .btn { margin-top: auto; }
+.px { background: var(--pale); } .px table { min-width: 760px; }
+@media (max-width: 860px) { .hero .copy, .build .head, .way .wrap, .trips .g { grid-template-columns: minmax(0,1fr); } .hero .shot { height: 340px; } .way img { height: 320px; } .trips article img { height: 240px; } .bits { grid-template-columns: 1fr 1fr; } .cw { width: 128%; margin-left: -14%; } .cw .dim + text { font-size: 34px; } .barbox { margin-top: 0 !important; } }
+@media (prefers-reduced-motion: reduce) { .cw .p { transition: none; } .cw.afloat #ship { animation: none; } }
+.meet .wrap { display: grid; grid-template-columns: 1fr 1fr; gap: 3rem 5rem; } @media (max-width: 860px) { .meet .wrap { grid-template-columns: minmax(0,1fr); } } @media (max-width: 680px) { .barbox { padding: 1.1rem; margin-top: -54px; } }
+
+/* booking card: big day, photo of the tour, whole field is clickable */
+form.bar.pretty { grid-template-columns: 1.55fr 1.2fr .85fr auto; gap: 1rem; align-items: end; }
+form.bar.pretty label { display: grid; gap: .4rem; font-size: 1rem; font-weight: 500; color: var(--b-lab); min-width: 0; }
+.pretty .pick { position: relative; display: flex; align-items: center; gap: .85rem; height: 78px; padding: 0 1rem; background: var(--b-field); border: 1px solid var(--b-line); border-radius: var(--b-r); color: var(--b-ink); min-width: 0; }
+.pretty .pick:hover { border-color: var(--b-ink); } .pretty .pick:focus-within { outline: 3px solid var(--b-focus); outline-offset: 2px; }
+.pretty .pick b { font-family: var(--display); font-weight: var(--b-w); font-size: var(--b-size, 2.9rem); line-height: 1; min-width: 1.1em; font-variant-numeric: lining-nums; color: var(--b-num, var(--b-ink)); }
+.pretty .pick i { font-style: normal; flex: 1; min-width: 0; font-size: 1.08rem; font-weight: 600; line-height: 1.25; }
+.pretty .pick i span { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; }
+.pretty .pick i small { display: block; font-size: .95rem; font-weight: 400; color: var(--b-lab); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.pretty .pick img { width: 62px; height: 58px; object-fit: cover; border-radius: var(--b-ri); flex: none; margin-left: -.35rem; }
+.pretty .pick svg { width: 20px; height: 20px; flex: none; }
+form.bar.pretty .pick select, form.bar.pretty .pick input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; padding: 0; opacity: 0; cursor: pointer; font-size: 16px; }
+form.bar.pretty .btn { height: 78px; padding-inline: 1.7rem; font-size: 1.05rem; border-radius: var(--b-r); }
+@media (max-width: 1080px) { form.bar.pretty { grid-template-columns: 1fr 1fr; } form.bar.pretty label:first-child, form.bar.pretty .btn { grid-column: auto; } }
+@media (max-width: 680px) { form.bar.pretty { gap: .8rem; } form.bar.pretty label:first-child, form.bar.pretty .btn { grid-column: 1 / -1; } form.bar.pretty .btn { height: 60px; } .pretty .pick { height: 72px; padding: 0 .75rem; gap: .55rem; } .pretty .pick b { font-size: calc(var(--b-size, 2.9rem) * .78); } .pretty .pick i { font-size: 1rem; } .pretty .pick i small { font-size: .9rem; } .pretty label:not(:first-child) .pick svg { display: none; } }
+
+.pretty { --b-lab: #536870; --b-field: #fff; --b-line: transparent; --b-r: 5px; --b-ri: 3px; --b-ink: #16282F; --b-num: #CB4210; --b-focus: #0C8F94; --b-w: 800; --b-size: 4.2rem; }
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>    <!-- Flags -->
+    <symbol id="fl-hr" viewBox="0 0 30 20"><rect width="30" height="20" fill="#171796"/><rect width="30" height="13.33" fill="#fff"/><rect width="30" height="6.67" fill="#FF0000"/><g transform="translate(12 4.5)"><path d="M0 0 H6 V5 Q6 8.5 3 9.5 Q0 8.5 0 5 Z" fill="#fff" stroke="#FF0000" stroke-width=".4"/><g fill="#FF0000"><rect x="0" y="0" width="1.5" height="1.5"/><rect x="3" y="0" width="1.5" height="1.5"/><rect x="1.5" y="1.5" width="1.5" height="1.5"/><rect x="4.5" y="1.5" width="1.5" height="1.5"/><rect x="0" y="3" width="1.5" height="1.5"/><rect x="3" y="3" width="1.5" height="1.5"/><rect x="1.5" y="4.5" width="1.5" height="1.5"/><rect x="4.5" y="4.5" width="1.5" height="1.5"/><rect x="0" y="6" width="1.5" height="1.5"/><rect x="3" y="6" width="1.5" height="1.5"/><rect x="1.5" y="7.5" width="1.5" height="1.5"/></g></g></symbol>
+    <symbol id="fl-gb" viewBox="0 0 60 30"><clipPath id="gbc"><path d="M0 0 V30 H60 V0 Z"/></clipPath><clipPath id="gbt"><path d="M30 15 H60 V30 Z V30 H0 Z H0 V0 Z V0 H60 Z"/></clipPath><g clip-path="url(#gbc)"><path d="M0 0 V30 H60 V0 Z" fill="#012169"/><path d="M0 0 L60 30 M60 0 L0 30" stroke="#fff" stroke-width="6"/><path d="M0 0 L60 30 M60 0 L0 30" clip-path="url(#gbt)" stroke="#C8102E" stroke-width="4"/><path d="M30 0 V30 M0 15 H60" stroke="#fff" stroke-width="10"/><path d="M30 0 V30 M0 15 H60" stroke="#C8102E" stroke-width="6"/></g></symbol>
+    <symbol id="fl-de" viewBox="0 0 5 3"><rect width="5" height="3" fill="#FFCE00"/><rect width="5" height="2" fill="#DD0000"/><rect width="5" height="1" fill="#000"/></symbol>
+</defs></svg>
+<div class="concept" role="note"><div class="wrap"><span data-i18n="concept"></span><div class="langs" id="langs"><button type="button" class="lang-now" id="langNow" aria-expanded="false" aria-controls="langMenu" aria-label="Jezik / Language"><span id="langFlag"></span><span id="langCode"></span><svg class="arrow" viewBox="0 0 12 8" aria-hidden="true"><path d="M1.5 1.5 6 6l4.5-4.5" fill="none" stroke="currentColor" stroke-width="2"/></svg></button><div class="lang-menu" id="langMenu" hidden><button type="button" data-lang="hr" lang="hr"><svg aria-hidden="true"><use href="#fl-hr"/></svg>Hrvatski</button><button type="button" data-lang="en" lang="en"><svg aria-hidden="true" viewBox="0 0 60 30" preserveAspectRatio="none"><use href="#fl-gb"/></svg>English</button></div></div></div></div>
+<div class="hero" id="top"><header class="top"><div class="wrap"><a class="mark" href="#top">Pula Boat Excursions</a><nav aria-label="Main"><a href="#brod" data-i18n="nB"></a><a href="#izleti" data-i18n="nT"></a><a href="#cijene" data-i18n="nP"></a><a class="btn" href="#bar" data-i18n="book"></a></nav></div></header><div class="shot"><img data-photo="hero" data-w="2000" alt="" fetchpriority="high"></div>
+<div class="wrap copy"><h1 data-i18n="h1"></h1><p data-i18n="lede"></p></div></div>
+<main><div class="wrap"><div class="barbox"><form class="bar" id="bar" novalidate><label><span data-i18n="tourL"></span><select id="tourSel"></select></label><label><span data-i18n="dayL"></span><input type="date" id="day"></label><label><span data-i18n="peopleL"></span><select id="people"></select></label><button type="submit" class="btn" data-i18n="checkBtn"></button></form><p class="msg" id="msg" role="alert" hidden></p></div><p class="note" data-i18n="photoNote"></p><div class="results" id="results" hidden><h3 id="resHead"></h3><p class="res-note" data-i18n="resNote"></p><ul class="rows" id="rows"></ul><div class="sum"><span id="status" aria-live="polite"></span><button type="button" class="btn" id="cont" data-i18n="contBtn"></button></div><p class="final" id="final" hidden data-i18n="final"></p></div></div>
+<div style="height:clamp(3rem,6vw,5rem)"></div>
+<section class="build" id="brod"><div class="wrap"><div class="head"><h2 data-i18n="bT"></h2><p class="intro" data-i18n="bP"></p></div>
+<svg class="cw" id="cw" viewBox="0 0 1040 500" role="img" aria-label="Coastworker"><g id="ship">
+<g class="p" id="p0"><path d="M96 300H806c60-6 112-30 158-66-14 78-66 146-150 176H176c-44 0-74-34-80-110z" fill="#C3CED3"/><path d="M96 300H806c60-6 112-30 158-66l-6 26c-46 34-98 56-152 62H98z" fill="#E7EDEF"/><path d="M108 356h776" stroke="#8FA1A9" stroke-width="4"/><path d="M190 322v84M330 322v88M470 322v88M610 322v88M750 322v86" stroke="#AAB8BE" stroke-width="3"/><path d="M118 386h736l-36 22H176c-24 0-44-6-58-22z" fill="#CB4210"/><text x="640" y="350" font-family="Sofia Sans Extra Condensed, sans-serif" font-weight="800" font-size="40" fill="#16282F" letter-spacing="1">COASTWORKER</text></g>
+<g class="p" id="p1" style="--x:-80px"><path d="M20 336h92v18H20z" fill="#9FB0B7"/><path d="M34 354v34M100 354v30M34 384h66" stroke="#9FB0B7" stroke-width="7" fill="none"/><path d="M28 330h76" stroke="#CB4210" stroke-width="6"/></g>
+<g class="p" id="p2"><path d="M250 170v132M400 170v132M560 170v132" stroke="#7F929A" stroke-width="9"/><path d="M212 152h392l24 24H200z" fill="#F7F9FA"/><path d="M200 176h428v10H200z" fill="#CB4210"/></g>
+<g class="p" id="p3"><path d="M288 250h78v52h-78z" fill="#1F9AA0"/><path d="M282 238h90v16h-90z" fill="#F7F9FA"/><path d="M314 238v-12h26v12" stroke="#16282F" stroke-width="5" fill="none"/></g>
+<g class="p" id="p4"><path d="M436 214h60c8 0 12 6 12 14v10c0 10-8 16-18 16h-10l-12-10-12 10h-10c-10 0-18-6-18-16v-10c0-8 2-14 8-14z" fill="#8FDCE2" stroke="#16282F" stroke-width="5"/><path d="M516 206v58c0 14-20 14-20 2" stroke="#CB4210" stroke-width="8" fill="none" stroke-linecap="round"/></g>
+<g class="p" id="p5" style="--x:60px"><path d="M628 196h110l44 60v46H628z" fill="#E7EDEF"/><path d="M646 212h80l30 44H646z" fill="#4B97A6"/><path d="M628 296h154v8H628z" fill="#8FA1A9"/><path d="M700 196v-54" stroke="#7F929A" stroke-width="6"/><path d="M700 142l46 14-46 16z" fill="#CB4210"/><path d="M800 298c44-6 88-24 128-50" stroke="#7F929A" stroke-width="6" fill="none"/><path d="M840 292v-34M884 274v-34" stroke="#7F929A" stroke-width="5"/></g></g>
+<path d="M-900 402c40 0 40 12 80 12s40-12 80-12 40 12 80 12 40-12 80-12 40 12 80 12 40-12 80-12 40 12 80 12 40-12 80-12 40 12 80 12 40-12 80-12 40 12 80 12 40-12 80-12 40 12 80 12 40-12 80-12 40 12 80 12 40-12 80-12 40 12 80 12 40-12 80-12 40 12 80 12 40-12 80-12 40 12 80 12 40-12 80-12 40 12 80 12 40-12 80-12 40 12 80 12 40-12 80-12 40 12 80 12 40-12 80-12 40 12 80 12 40-12 80-12V900H-900z" fill="#1F9AA0" opacity=".86"/>
+<path class="dim" d="M96 110h868M96 98v24M964 98v24"/><text x="530" y="98" text-anchor="middle" id="dimL"></text></svg>
+<ul class="bits" id="bits"></ul><div class="btns"><a class="btn" href="#bar" data-tour="kam" data-i18n="bB"></a><button type="button" class="btn line" id="again" data-i18n="again"></button></div></div></section>
+<section class="way"><div class="wrap"><img data-photo="kam" data-w="1300" alt="" loading="lazy"><div><h2 data-i18n="rT"></h2><p class="intro" data-i18n="rP"></p><ol id="stops"></ol></div></div></section>
+<section class="trips" id="izleti"><div class="wrap"><h2 data-i18n="tT"></h2><div class="g" id="cards"></div></div></section>
+<section class="px" id="cijene"><div class="wrap"><h2 data-i18n="pT"></h2><p class="intro" data-i18n="pP"></p><div class="scroll" tabindex="0" role="region" aria-label="Cijene / Prices"><table><thead id="ch"></thead><tbody id="cb"></tbody></table></div><p class="note" data-i18n="pN"></p></div></section>
+<section class="meet"><div class="wrap"><div><h2 data-i18n="wT"></h2><p class="intro">Ribarska koliba, Verudela 3, 52100 Pula<br>+385 98 911 2085 (WhatsApp)<br>+385 98 184 7622<br>pulaboattrips@gmail.com</p><div class="btns"><a class="btn" data-wa href="#" data-i18n="waBtn"></a><a class="btn line" data-maps href="#" data-i18n="mapsBtn"></a></div><p class="note" data-i18n="gNote"></p></div><div><h2 data-i18n="kT"></h2><ul class="know" id="know"></ul></div></div></section>
+</main>
+<footer><div class="wrap"><div><strong>Pula Boat Excursions</strong>Verudela 3, 52100 Pula<br>+385 98 911 2085</div><div style="max-width:32rem"><span data-i18n="concept"></span> <span data-i18n="photoNote"></span></div></div></footer>
+<script>
+const SLUG = "pula-boat-excursions", NAME = "Pula Boat Excursions", WA = "385989112085";
+const MAPS_URL = "https://www.google.com/maps/search/?api=1&query=Pula+Boat+Excursions+Verudela+3+Pula";
+const PHOTOS = { hero: "1742045802787-8fd87a394a91", kam: "1566357024162-6b73b8a8303f", eve: "1555341271-4d07915672b1", full: "1671915606780-20b62912c008", rent: "1534196143787-f563337ca933" };
+const T = {
+  hr: { nB: "Brod", nT: "Izleti", nP: "Cijene", h1: "Brod smo napravili sami", lede: "Aluminijski Coastworker vozi do 12 ljudi iz Pule do Kamenjaka, špilje i svjetionika Porer.", checkBtn: "Provjeri mjesta", off: "Nema polaska",
+    resNote: "Primjer: slobodni termini ovdje su izmišljeni. Na pravoj stranici dolaze iz vašeg kalendara.", choose: "Odaberite polazak.", big: c => `Prima najviše ${c} osoba`, whole: "za cijeli brod", req: "Cijena na upit", go: "Odaberi izlet", pr: "[cijena]",
+    bT: "Dio po dio, zaplovio je 2011.", bP: "Pogledajte što vam koji dio broda donosi na izletu.", dim: "9,57 m duljine, 3,35 m širine", bB: "Popni se na brod", again: "Sastavi ponovno",
+    bits: [["Trup", "Aluminij, ručni rad. Prima do 12 putnika."], ["Platforma", "Sjednete na krmu, noge su vam u moru."], ["Krov", "Hlad za cijelo društvo i kad je podne."], ["Hladnjak", "Voda, sok, pivo i nešto za prigristi."], ["Maske", "Za dva do tri kupanja u uvalama."], ["Kabina", "Kormilo i WC na brodu."]],
+    rT: "Četiri sata do Porera", rP: "Polazak u 10:00 i u 14:00 iz Verudele, u grupi ili privatno.", stops: [["Fratarski otok i Frašker", "Tri otočića odmah ispred Verudele."], ["Crvene stijene", "Visoka obala koja pada ravno u more."], ["Rt Kamenjak", "Uvale za kupanje i ronjenje na dah."], ["Golumbera", "Špilja u koju se ulazi plivajući i stijene za skokove."], ["Svjetionik Porer", "Kamena kula od 35 metara iz 1846. godine."]],
+    tT: "Kad želite drukčiji dan", pT: "Što je u cijeni", pP: "Skiper, piće i oprema za ronjenje na dah idu uz izlet na Kamenjak.", ph: ["", "Polazak", "Trajanje", "Uključeno", "Cijena"], pN: "Cijena za Kamenjak je s vašeg oglasa na CheckYetiju, od 72 € po osobi. [Izravnu cijenu upisuju vlasnici]", pp: "po osobi", arr: "po dogovoru", rd: "4 sata, 7 sati ili na sat", sk: "skiper",
+    wT: "Nađimo se ispod Ribarske kolibe", kT: "Dobro je znati", know: ["Dođite 15 minuta prije polaska.", "Parkiranje u blizini je besplatno.", "Sezona 2027: od 10. svibnja do 5. listopada.", "Besplatno otkazivanje do 24 sata prije polaska. [Potvrđuju vlasnici]", "Uz malo sreće vidite i dupine, ali ih ne jamčimo."] },
+  en: { nB: "The boat", nT: "Trips", nP: "Prices", h1: "We built the boat ourselves", lede: "Coastworker, made of aluminium, takes up to 12 people from Pula to Kamenjak, the cave and Porer lighthouse.", checkBtn: "Check seats", off: "No departure",
+    resNote: "Example: free dates here are made up. On the live site they come from your calendar.", choose: "Choose a departure.", big: c => `Takes ${c} people at most`, whole: "for the whole boat", req: "Price on request", go: "Choose this trip", pr: "[price]",
+    bT: "Piece by piece, afloat since 2011", bP: "See what each part of the boat brings to your trip.", dim: "9.57 m long, 3.35 m wide", bB: "Come on board", again: "Build it again",
+    bits: [["Hull", "Aluminium, made by hand. Carries up to 12 passengers."], ["Platform", "Sit at the stern with your feet in the sea."], ["Roof", "Shade for everyone, even at noon."], ["Cooler", "Water, juice, beer and something to nibble."], ["Masks", "For two or three swims in the bays."], ["Cabin", "The helm, and a toilet on board."]],
+    rT: "Four hours to Porer and back", rP: "We leave Verudela at 10:00 and 14:00, in a group or privately.", stops: [["Fratarski island and Frašker", "Three small islands just off Verudela."], ["The Red Cliffs", "A high coast that drops straight into the sea."], ["Cape Kamenjak", "Bays for swimming and snorkelling."], ["Golumbera", "A cave you swim into, and rocks to jump from."], ["Porer lighthouse", "A 35-metre stone tower from 1846."]],
+    tT: "When you want a different day", pT: "What the price covers", pP: "The Kamenjak trip comes with a skipper, drinks and snorkelling gear.", ph: ["", "Departure", "Duration", "Included", "Price"], pN: "The Kamenjak price comes from your CheckYeti listing, from €72 per person. [Owners to set the direct price]", pp: "per person", arr: "by arrangement", rd: "4 hours, 7 hours or by the hour", sk: "skipper",
+    wT: "Meet us below Ribarska koliba", kT: "Good to know", know: ["Please come 15 minutes before departure.", "Parking nearby is free.", "Season 2027: 10 May to 5 October.", "Free cancellation up to 24 hours before departure. [Owners to confirm]", "With a little luck you will see dolphins, but we can't promise them."] }
+};
+// Facts: the company's own website and its CheckYeti listing (December 2026). Seats are made up.
+const B = (hr, en) => ({ hr, en }), tdo = s => String(s).replace(/\[[^\]]+\]/g, m => `<span class="todo">${m}</span>`);
+const li = a => a.map(x => `<li>${tdo(x)}</li>`).join("");
+const shift = k => { const d = new Date($("day").value + "T12:00:00"); d.setDate(d.getDate() + k); return d; };
+const dayName = d => { const s = d.toLocaleDateString(T[lang].loc, { weekday: "long", day: "numeric", month: "long" }); return s[0].toUpperCase() + s.slice(1); };
+const tbl = (h, r) => { $("ch").innerHTML = `<tr>${h.map((x, i) => i ? `<th scope="col">${x}</th>` : "<td></td>").join("")}</tr>`; $("cb").innerHTML = r.map(q => `<tr>${q.map((x, i) => i ? `<td>${tdo(x)}</td>` : `<th scope="row">${x}</th>`).join("")}</tr>`).join(""); };
+const days = (n, p, h, base) => [0, 1, 2].map(k => { const L = T[lang], d = shift(k), s = base[(d.getDate() + d.getMonth()) % 7], q = typeof p === "function" ? p(d) : p; if (!q) return { id: "d" + k, title: dayName(d), meta: L.off, off: true, note: "" }; return { id: "d" + k, title: dayName(d), meta: `${h}, ${s ? L.seats(s) : L.sold.toLowerCase()}`, off: s < n, note: s < n ? (s ? L.few : "") : `<b>${eur(q * n)}</b><small>${eur(q)} × ${n}</small>`, sum: `${dayName(d)}, ${eur(q * n)}` }; });
+const own = (n, cap, p, h, base) => [0, 1, 2].map(k => { const L = T[lang], d = shift(k), s = base[(d.getDate() + d.getMonth()) % 7], big = n > cap, q = typeof p === "function" ? p(d) : p; if (!q) return { id: "w" + k, title: dayName(d), meta: L.off, off: true, note: "" }; return { id: "w" + k, title: dayName(d), meta: s ? h : L.sold.toLowerCase(), off: !s || big, note: big ? L.big(cap) : s ? `<b>${typeof q === "number" ? eur(q) : q}</b><small>${L.whole}</small>` : "", sum: `${dayName(d)}, ${typeof q === "number" ? eur(q) : q}` }; });
+const at = (n, list, base, cap) => { const L = T[lang], d = shift(0); return list.map(([h, p, x, kid], k) => { const s = base[(d.getDate() + d.getMonth() + k * 2) % 7], big = cap && n > cap, off = !s || big || (!cap && s < n); return { id: "s" + k, title: x ? `${h}, ${x}` : h, meta: cap ? (big ? L.big(cap) : s ? L.free : L.sold.toLowerCase()) : s ? (s < n ? L.few : L.seats(s)) : L.sold.toLowerCase(), off, note: off ? "" : cap ? `<b>${eur(p)}</b><small>${L.whole}</small>` : `<b>${eur(p * n)}</b><small>${eur(p)} × ${n}</small>`, sum: `${dayName(d)}, ${h}, ${eur(cap ? p : p * n)}` }; }); };
+const TOURS = [
+  { id: "kam", t: B("Kamenjak i svjetionik Porer", "Kamenjak and Porer lighthouse"), at: "10:00, 14:00", h: B("4 sata", "4 hours"), i: B("piće, grickalice, maske", "drinks, snacks, masks") },
+  { id: "eve", t: B("Večer, zalazak i kupanje", "Evening, sunset and a swim"), at: "18:00", h: B("3 – 4 sata", "3 – 4 hours"), i: B("piće i grickalice", "drink and snack"), d: B("Uz Verudelu, Galebove stijene i Muzil prema Brijunima, kupanje pred sam zalazak i Pula noću s mora.", "Past Verudela, Seagull's Rocks and Muzil towards Brijuni, a swim right before sunset and Pula by night from the sea.") },
+  { id: "full", t: B("Cijeli dan do Medulina", "All day to Medulin"), at: "10:00", h: B("do 17:00", "until 17:00"), i: B("skiper", "skipper"), d: B("Kamenjak i Porer, pa medulinski otoci: ručak na Ceji i pijesak na Levanu.", "Kamenjak and Porer, then the Medulin islands: lunch on Ceja and sand on Levan.") },
+  { id: "rent", t: B("Brod sa skiperom", "Boat with a skipper"), at: "", h: B("4 ili 7 sati, ili na sat", "4 or 7 hours, or by the hour"), i: B("skiper", "skipper"), d: B("Rođendan, godišnjica ili samo kupanje. Vi kažete kamo.", "A birthday, an anniversary or just a swim. You say where.") }];
+const tourOptions = () => TOURS.map(x => [x.id, x.t[lang]]);
+function getRows(n, id) { const x = TOURS.find(q => q.id === id); return id === "kam" ? at(n, [["10:00", 72], ["14:00", 72]], [6, 10, 0, 4, 12, 8, 3]) : own(n, 12, T[lang].req, [x.at, x.h[lang]].filter(Boolean).join(", "), [1, 1, 0, 1, 1, 0, 1]); }
+let got = 0, timer;
+function parts(k) { got = k; for (let i = 0; i < 6; i++) { $("p" + i).classList.toggle("on", i < k); const l = $("bits").children[i]; if (l) l.classList.toggle("on", i < k); } $("cw").classList.toggle("afloat", k > 5); }
+function build() { clearInterval(timer); if (matchMedia("(prefers-reduced-motion: reduce)").matches) return parts(6); parts(0); timer = setInterval(() => { parts(got + 1); if (got > 5) clearInterval(timer); }, 750); }
+let begun = false; new IntersectionObserver((es, o) => { if (es[0].isIntersecting) { o.disconnect(); begun = true; build(); } }, { threshold: .3 }).observe(document.getElementById("cw"));
+function render() {
+  const L = T[lang]; $("dimL").textContent = L.dim;
+  $("bits").innerHTML = L.bits.map(([a, b]) => `<li><button type="button" aria-pressed="false"><b>${a}</b>${b}</button></li>`).join(""); parts(got);
+  document.querySelectorAll("#bits button").forEach((b, i) => b.onclick = () => { const on = b.getAttribute("aria-pressed") !== "true"; if (got < 6) { clearInterval(timer); parts(6); } document.querySelectorAll("#bits button").forEach((q, j) => { q.setAttribute("aria-pressed", String(on && j === i)); $("p" + j).classList.toggle("hot", on && j === i); }); });
+  $("again").onclick = () => { document.querySelectorAll("#bits button").forEach((q, j) => { q.setAttribute("aria-pressed", "false"); $("p" + j).classList.remove("hot"); }); build(); };
+  $("stops").innerHTML = L.stops.map(([a, b]) => `<li><div><b>${a}</b><span>${b}</span></div></li>`).join("");
+  $("cards").innerHTML = TOURS.slice(1).map(x => `<article>${pic(x.id, 1000)}<h3>${x.t[lang]}</h3><p class="h">${[x.at, x.h[lang]].filter(Boolean).join(", ")}</p><p>${x.d[lang]}</p><a class="btn" href="#bar" data-tour="${x.id}">${L.go}</a></article>`).join("");
+  tbl(L.ph, TOURS.map(x => [x.t[lang], x.at || L.arr, x.id === "rent" ? L.rd : x.h[lang], x.i[lang], x.id === "kam" ? `<b>${eur(72)}</b> ${L.pp}` : L.pr])); $("know").innerHTML = li(L.know);
+}
+const AUTHOR = "Mauro Nicolau Rossi, Rossi Tech", DEFAULT_LANG = "hr"; // concept opens in the country's language; the final site opens in English
+const $ = id => document.getElementById(id), L2 = (hr, en) => ({ hr, en });
+const pl = (n, a, b, c) => { const x = n % 10, y = n % 100; return x === 1 && y !== 11 ? a : x >= 2 && x <= 4 && (y < 12 || y > 14) ? b : c; };
+const COMMON = {
+  hr: { concept: `Dizajnerski koncept za ${NAME}. Autor koncepta: ${AUTHOR}. Ovo nije službena web stranica ${NAME}.`, photoNote: "Fotografije su ilustrativne (Unsplash). Na pravoj stranici koriste se vaše fotografije.",
+    book: "Rezerviraj", tourL: "Izlet", dayL: "Datum", peopleL: "Osobe", needDay: "Odaberite datum izleta.", peopleN: n => `${n} ${pl(n, "osoba", "osobe", "osoba")}`,
+    seats: n => `slobodnih mjesta: ${n}`, sold: "Popunjeno za taj dan", few: "Premalo mjesta za vašu grupu", contBtn: "Nastavi na podatke gosta", final: "Pregled koncepta: u ovom koraku gost upisuje svoje podatke i potvrđuje rezervaciju. Ništa nije poslano.",
+    resHead: (d, n) => `${d}, ${n} ${pl(n, "osoba", "osobe", "osoba")}`, chosen: s => `Odabrano: ${s}`, waBtn: "Pišite na WhatsApp", mapsBtn: "Otvori kartu", gNote: "Karta se otvara na Googleu, koji pritom može postaviti kolačiće.", loc: "hr-HR" },
+  en: { concept: `Design concept for ${NAME}, prepared by ${AUTHOR}. This is not the official website of ${NAME}.`, photoNote: "Photos are illustrative (Unsplash). The live site uses your own photos.",
+    book: "Book", tourL: "Tour", dayL: "Date", peopleL: "People", needDay: "Please choose a date for your tour.", peopleN: n => `${n} ${n === 1 ? "person" : "people"}`,
+    seats: n => `${n} ${n === 1 ? "seat" : "seats"} left`, sold: "Fully booked that day", few: "Not enough seats for your group", contBtn: "Continue to guest details", final: "Concept preview: at this step the guest enters their details and confirms the booking. Nothing was sent.",
+    resHead: (d, n) => `${d}, ${n} ${n === 1 ? "person" : "people"}`, chosen: s => `Chosen: ${s}`, waBtn: "Message on WhatsApp", mapsBtn: "Open the map", gNote: "The map opens on Google, which may set cookies.", loc: "en-GB" }
+};
+for (const l of ["hr", "en"]) T[l] = { ...COMMON[l], ...T[l] };
+let lang = DEFAULT_LANG, pick = null;
+const eur = n => { const s = n.toLocaleString(T[lang].loc, { maximumFractionDigits: 0 }); return lang === "en" ? `€${s}` : `${s} €`; };
+const ph = s => s[0] === "[" ? `<span class="todo">${s}</span>` : s;
+const setPhoto = el => { const w = +el.dataset.w, u = n => `https://images.unsplash.com/photo-${PHOTOS[el.dataset.photo]}?auto=format&fit=crop&w=${n}&q=72`; el.sizes = el.dataset.sizes || (w >= 1600 ? "100vw" : "(max-width: 680px) 92vw, 600px"); el.srcset = `${u(w / 2)} ${w / 2}w, ${u(w)} ${w}w`; el.src = u(w); };
+const pic = (k, w = 1000) => `<img data-photo="${k}" data-w="${w}" alt="" loading="lazy">`;
+function results() {
+  const L = T[lang], n = +$("people").value, d = new Date($("day").value + "T12:00:00").toLocaleDateString(L.loc, { weekday: "long", day: "numeric", month: "long" });
+  $("resHead").textContent = L.resHead(d[0].toUpperCase() + d.slice(1), n);
+  const rows = getRows(n, $("tourSel").value);
+  if (pick === null || rows.every(r => r.id !== pick || r.off)) pick = rows.filter(r => !r.off).length === 1 ? rows.find(r => !r.off).id : null;
+  $("rows").innerHTML = rows.map(r => `<li class="${r.off ? "off" : ""}"><input type="radio" name="pick" id="r-${r.id}" value="${r.id}"${r.off ? " disabled" : ""}${pick === r.id ? " checked" : ""}><label for="r-${r.id}"><strong>${r.title}</strong><span class="meta">${r.meta}</span><span class="n">${r.note}</span></label></li>`).join("");
+  document.querySelectorAll("#rows input").forEach(i => i.onchange = () => { pick = i.value; sum(rows); }); sum(rows);
+}
+function sum(rows) { const r = rows.find(x => x.id === pick); $("status").textContent = r ? T[lang].chosen(r.sum || r.title) : T[lang].choose; $("cont").disabled = !r; $("final").hidden = true; }
+function applyLang(n) {
+  lang = n; document.documentElement.lang = n; const L = T[n];
+  document.querySelectorAll("[data-i18n]").forEach(el => { if (!(el.dataset.i18n in L)) console.error("missing " + el.dataset.i18n); el.innerHTML = String(L[el.dataset.i18n]).replace(/\[[^\]]+\]/g, m => `<span class="todo">${m}</span>`); });
+  const t = $("tourSel").value, p = $("people").value || 2;
+  $("tourSel").innerHTML = tourOptions().map(([v, x]) => `<option value="${v}">${x}</option>`).join(""); if (t) $("tourSel").value = t;
+  $("people").innerHTML = [...Array(12)].map((_, i) => `<option value="${i + 1}">${L.peopleN(i + 1)}</option>`).join(""); $("people").value = p;
+  render(); hook();
+  document.querySelectorAll("#langMenu button").forEach(b => { b.setAttribute("aria-current", String(b.dataset.lang === n)); if (b.dataset.lang === n) $("langFlag").innerHTML = b.querySelector("svg").outerHTML; });
+  $("langCode").textContent = n.toUpperCase(); $("msg").hidden = true; if (!$("results").hidden) results();
+  try { localStorage.setItem(SLUG + "-lang", n); } catch (e) {}
+}
+function hook() {
+  document.querySelectorAll("img[data-photo]:not([src])").forEach(setPhoto);
+  document.querySelectorAll("[data-tour]").forEach(a => a.onclick = () => { $("tourSel").value = a.dataset.tour; pick = null; if (!$("results").hidden) results(); });
+  document.querySelectorAll("[data-maps]").forEach(a => { a.href = MAPS_URL; a.target = "_blank"; a.rel = "noopener"; });
+  document.querySelectorAll("[data-wa]").forEach(a => { a.href = "https://wa.me/" + WA; a.target = "_blank"; a.rel = "noopener"; });
+}
+const menu = o => { $("langMenu").hidden = !o; $("langNow").setAttribute("aria-expanded", String(o)); };
+$("langNow").addEventListener("click", () => menu($("langMenu").hidden));
+document.querySelectorAll("#langMenu button").forEach(b => b.addEventListener("click", () => { applyLang(b.dataset.lang); menu(false); $("langNow").focus(); }));
+document.addEventListener("click", e => { if (!$("langs").contains(e.target)) menu(false); });
+document.addEventListener("keydown", e => { if (e.key === "Escape" && !$("langMenu").hidden) { menu(false); $("langNow").focus(); } });
+$("day").min = new Date().toISOString().slice(0, 10);
+$("bar").addEventListener("submit", e => { e.preventDefault(); if (!$("day").value) { $("msg").textContent = T[lang].needDay; $("msg").hidden = false; $("day").focus(); return; } $("msg").hidden = true; $("results").hidden = false; results(); $("results").scrollIntoView({ block: "nearest" }); });
+["people", "day", "tourSel"].forEach(i => $(i).addEventListener("change", () => { if ($("day").value && !$("results").hidden) results(); }));
+$("cont").addEventListener("click", () => { $("final").hidden = false; });
+let saved = DEFAULT_LANG; try { saved = localStorage.getItem(SLUG + "-lang") || DEFAULT_LANG; } catch (e) {}
+applyLang(T[saved] ? saved : DEFAULT_LANG);
+
+</script><script>
+const barTour = v => [v, TOURS.find(x => x.id === v).h[lang]];
+(() => {
+  const bar = document.getElementById("bar"), get = id => document.getElementById(id), up = s => s[0].toUpperCase() + s.slice(1);
+  const cal = '<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M2.5 4.5h15v13h-15zM2.5 8.5h15M6.5 2v4M13.5 2v4"/></svg>', dn = '<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M5 7.5l5 5 5-5"/></svg>', pin = '<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M10 18s6-5.6 6-10A6 6 0 0 0 4 8c0 4.400 6 10 6 10z"/><circle cx="10" cy="8" r="2.200"/></svg>';
+  const box = {};
+  ["tourSel", "from", "day", "people"].forEach(id => { const c = get(id); if (!c) return; const s = document.createElement("span"); s.className = "pick"; c.before(s);
+    s.innerHTML = (id === "tourSel" ? '<img alt="">' : id === "from" ? pin : "<b></b>") + "<i></i>" + (id === "day" ? cal : dn); s.append(c); box[id] = s; });
+  bar.classList.add("pretty");
+  const day = get("day");
+  if (!day.value) { // opens on tomorrow in season, otherwise on 1 June
+    const t = new Date(); t.setDate(t.getDate() + 1); const m = t.getMonth(), y = t.getFullYear(), p = n => String(n).padStart(2, "0");
+    day.value = m > 3 && m < 9 ? `${y}-${p(m + 1)}-${p(t.getDate())}` : `${m > 8 ? y + 1 : y}-06-01`;
+  }
+  day.addEventListener("click", () => { try { day.showPicker(); } catch (e) {} });
+  const text = c => c.options[c.selectedIndex] ? c.options[c.selectedIndex].text : "";
+  function draw() {
+    const loc = T[lang].loc || T[lang].dateLocale, d = day.value ? new Date(day.value + "T12:00:00") : null, tour = get("tourSel"), n = get("people").value;
+    const [photo, small] = barTour(tour.value), id = String(PHOTOS[photo]).replace(/^photo-/, ""), src = `https://images.unsplash.com/photo-${id}?auto=format&fit=crop&w=180&h=170&q=70`, im = box.tourSel.querySelector("img");
+    if (im.src !== src) im.src = src;
+    box.tourSel.querySelector("i").innerHTML = `<span>${text(tour)}</span>${small ? `<small>${small}</small>` : ""}`;
+    if (box.from) box.from.querySelector("i").textContent = text(get("from"));
+    box.day.querySelector("b").textContent = d ? d.getDate() : "–";
+    box.day.querySelector("i").innerHTML = d ? `${up(d.toLocaleDateString(loc, { month: "long" }))} ${d.getFullYear()}<small>${up(d.toLocaleDateString(loc, { weekday: "long" }))}</small>` : "";
+    box.people.querySelector("b").textContent = n; box.people.querySelector("i").textContent = text(get("people")).replace(/^\d+\s*/, "");
+  }
+  const before = applyLang; applyLang = l => { before(l); draw(); };
+  bar.addEventListener("change", draw); document.addEventListener("click", e => { if (e.target.closest("[data-tour]")) setTimeout(draw); }); draw();
+})();
+</script>
+</body></html>
