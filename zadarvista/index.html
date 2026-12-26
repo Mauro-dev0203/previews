@@ -217,6 +217,18 @@ $("cont").addEventListener("click", () => { $("final").hidden = false; });
 let saved = DEFAULT_LANG; try { saved = localStorage.getItem(SLUG + "-lang") || DEFAULT_LANG; } catch (e) {}
 applyLang(T[saved] ? saved : DEFAULT_LANG);
 
+// A click on a trip takes the visitor to the panel that shows it. Nothing moves if the panel is already in full view.
+const GOTO = [["#pipes button", "#show", 450]];
+function goTo([, sel, , end], from) {
+  const el = document.querySelector(sel); if (!el || Math.abs(scrollY - from) > 4) return;
+  const r = el.getBoundingClientRect(), vh = innerHeight, gap = 16; if (r.top >= 0 && r.bottom <= vh) return;
+  const top = scrollY + r.top - (r.height + 2 * gap >= vh ? gap : end ? vh - r.height - 2 * gap : (vh - r.height) / 2);
+  scrollTo({ top, behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth" });
+}
+const goHit = e => GOTO.find(g => e.target.closest && e.target.closest(g[0]));
+document.addEventListener("click", e => { const g = goHit(e), y = scrollY; if (g) setTimeout(() => goTo(g, y), g[2]); }, true);
+document.addEventListener("keydown", e => { if ((e.key === "Enter" || e.key === " ") && !e.target.closest("button")) { const g = goHit(e), y = scrollY; if (g) setTimeout(() => goTo(g, y), g[2]); } }, true);
+
 </script><script>
 const barTour = v => [v, TOURS.find(x => x.id === v).h[lang]];
 (() => {
