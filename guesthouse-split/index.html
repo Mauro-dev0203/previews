@@ -1,0 +1,433 @@
+<!DOCTYPE html>
+<html lang="hr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex, nofollow">
+<title>Guesthouse Split, Split (design concept)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="preconnect" href="https://images.unsplash.com">
+<link href="https://fonts.googleapis.com/css2?family=Kurale&family=Cabin:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  
+  * { box-sizing: border-box; }
+  [hidden] { display: none !important; }
+  html { scroll-behavior: smooth; scroll-padding-top: 84px; }
+  body { margin: 0; color: var(--text); background: #fff; font-family: var(--body); font-size: 1.12rem; line-height: 1.65; }
+  img { display: block; max-width: 100%; filter: saturate(.82); }
+  a { color: inherit; }
+  :focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; }
+  .wrap { width: min(1140px, 100% - 2.5rem); margin-inline: auto; }
+  h1, h2, h3 { font-family: var(--display); font-weight: 400; margin: 0; color: var(--main); line-height: 1.15; text-wrap: balance; }
+  h2 { font-size: clamp(1.9rem, 3.4vw, 2.7rem); }
+  h3 { font-size: 1.6rem; }
+  section { padding-block: clamp(4.5rem, 9vw, 7.5rem); }
+  .center { text-align: center; }
+  .center p { max-width: 38rem; margin: 1.3rem auto 0; }
+  .btn { display: inline-flex; align-items: center; justify-content: center; min-height: 48px; font: inherit; font-weight: 600; text-decoration: none; border: 1px solid var(--main); padding: .5rem 1.5rem; cursor: pointer; background: var(--main); color: #fff; }
+  .btn:hover { background: var(--dark); }
+  .btn.line { background: transparent; color: var(--main); }
+  .btn.line:hover { background: var(--main); color: #fff; }
+  .todo { color: #6A4E00; background: #FFF6D6; border: 1px dashed #C79A1B; padding: 0 .35rem; font-size: .92em; }
+
+  .concept { background: var(--main); color: #fff; font-size: .86rem; line-height: 1.45; }
+  .concept .wrap { display: flex; gap: 1rem; align-items: center; justify-content: space-between; padding-block: .45rem; }
+  .langs { position: relative; }
+  .langs button { display: flex; align-items: center; gap: .55rem; font: inherit; font-weight: 600; border: 0; cursor: pointer; }
+  .langs svg { width: 24px; height: 16px; box-shadow: 0 0 0 1px rgba(0,0,0,.18); flex: none; display: block; }
+  .langs .arrow { width: 12px; height: 8px; box-shadow: none; }
+  .lang-now { color: inherit; background: rgba(255,255,255,.12); padding: .4rem .7rem; min-height: 36px; }
+  .lang-now[aria-expanded="true"] .arrow { transform: rotate(180deg); }
+  .lang-menu { position: absolute; right: 0; top: calc(100% + 6px); z-index: 30; min-width: 170px; background: #fff; padding: .3rem; box-shadow: 0 14px 36px rgba(var(--sc),.25); font-size: 1rem; }
+  .lang-menu button { width: 100%; background: transparent; color: var(--main); padding: .6rem .7rem; }
+  .lang-menu button:hover, .lang-menu button[aria-current="true"] { background: var(--pale); }
+
+  .hero { position: relative; height: min(84vh, 800px); min-height: 600px; color: #fff; overflow: hidden; isolation: isolate; background: var(--main); }
+  .slide { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity 1.8s ease; z-index: -2; }
+  .slide.on { opacity: 1; }
+  .hero::after { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(180deg, rgba(var(--sc),.62), rgba(var(--sc),.22) 38%, rgba(var(--sc),.62)); }
+  .top { display: grid; grid-template-columns: 1fr auto 1fr; align-items: start; padding-top: 1.7rem; }
+  .top nav { display: flex; gap: 1.6rem; padding-top: .5rem; }
+  .top nav a { text-decoration: none; font-weight: 500; }
+  .top nav a:hover { text-decoration: underline; text-underline-offset: .35em; }
+  .mark { text-decoration: none; text-align: center; font-family: var(--display); font-size: 2.5rem; letter-spacing: .14em; line-height: 1; padding-left: .14em; }
+  .mark small { display: block; font-family: var(--body); font-size: .95rem; letter-spacing: 0; margin-top: .45rem; }
+  .top .btn { justify-self: end; background: #fff; color: var(--main); border-color: #fff; }
+  .top .btn:hover { background: #fff; }
+  .hero-copy { position: absolute; left: 0; right: 0; bottom: 9.5rem; text-align: center; padding-inline: 1.25rem; }
+  .hero h1 { color: #fff; font-size: clamp(2.4rem, 5.4vw, 4.2rem); }
+  .hero-copy p { margin: .8rem auto 0; max-width: 34rem; font-size: 1.2rem; }
+  .seal { position: absolute; right: max(1.25rem, calc((100% - 1140px) / 2)); top: 31%; width: 158px; height: 158px; border-radius: 50%; background: var(--main); color: #fff; display: grid; place-content: center; text-align: center; font-size: 1.05rem; line-height: 1.25; padding: .8rem; transform: rotate(-7deg); }
+  .seal .todo { margin-top: .4rem; font-size: .74rem; }
+  .pause { position: absolute; left: max(1.25rem, calc((100% - 1140px) / 2)); bottom: 7.6rem; width: 44px; height: 44px; border: 1px solid rgba(255,255,255,.7); background: rgba(var(--sc),.35); color: #fff; cursor: pointer; display: grid; place-content: center; }
+  .pause svg { width: 14px; height: 14px; }
+
+  .book { position: relative; z-index: 2; margin-top: -76px; }
+  form.card { background: #fff; box-shadow: 0 22px 60px rgba(var(--sc),.17); padding: 1.5rem; display: grid; grid-template-columns: 1.15fr 1.15fr 1fr auto; gap: 1rem; align-items: end; }
+  .f > span:first-child { display: block; font-weight: 500; margin-bottom: .35rem; }
+  .pick { position: relative; display: flex; align-items: center; gap: .8rem; height: 76px; border: 1px solid var(--line); padding: 0 1rem; color: var(--main); }
+  .pick:hover { border-color: var(--main); }
+  .pick:focus-within { outline: 3px solid var(--focus); outline-offset: 2px; }
+  .pick b { font-family: var(--display); font-weight: 400; font-size: 2.9rem; line-height: 1; min-width: 1.15em; font-variant-numeric: lining-nums; }
+  .pick i { font-style: normal; line-height: 1.25; font-weight: 600; flex: 1; }
+  .pick i small { display: block; font-weight: 400; color: var(--text); font-size: .98rem; }
+  .pick svg { width: 20px; height: 20px; flex: none; }
+  .pick input, .pick select { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer; font-size: 16px; }
+  form.card .btn { height: 76px; padding-inline: 1.8rem; }
+  .under { margin: .8rem 0 0; font-size: .95rem; text-align: center; }
+
+  .results { border: 1px solid var(--line); padding: 1.7rem; margin-top: 1.6rem; scroll-margin-top: 84px; }
+  .results > h3 { font-size: 1.7rem; }
+  .res-note { margin: .4rem 0 1rem; font-size: 1rem; }
+  .rows { list-style: none; margin: 0; padding: 0; }
+  .rows > li { display: grid; grid-template-columns: 96px 1fr auto; gap: .4rem 1.2rem; align-items: center; padding: 1rem 0; border-top: 1px solid var(--line); }
+  .rows img { width: 96px; height: 72px; object-fit: cover; }
+  .rows strong { display: block; color: var(--main); font-weight: 600; }
+  .rows .meta { font-size: 1rem; line-height: 1.4; }
+  .step { display: flex; align-items: center; gap: .4rem; }
+  .step button { width: 44px; height: 44px; font-size: 1.4rem; line-height: 1; border: 1px solid var(--main); background: #fff; color: var(--main); cursor: pointer; }
+  .step button:disabled { opacity: .35; cursor: not-allowed; }
+  .step output { min-width: 5.6rem; text-align: center; }
+  .occ { grid-column: 2 / -1; display: flex; flex-wrap: wrap; gap: .5rem 1.2rem; }
+  .occ:empty { display: none; }
+  .occ select { font: inherit; min-height: 40px; border: 1px solid var(--line); background: #fff; color: var(--main); padding: 0 .4rem; }
+  .sum { display: flex; flex-wrap: wrap; gap: .8rem 1.4rem; align-items: center; justify-content: space-between; border-top: 1px solid var(--main); padding-top: 1.2rem; }
+  .sum span { font-weight: 600; color: var(--main); }
+  .btn:disabled { background: #DCE2DF; border-color: #DCE2DF; color: #5C6863; cursor: not-allowed; }
+  .final { margin: 1rem 0 0; padding: .8rem 1rem; background: var(--pale); }
+
+  .rooms { background: var(--pale); padding-bottom: clamp(3.5rem, 7vw, 5.5rem); }
+  .track { display: flex; gap: 1.4rem; overflow-x: auto; scroll-snap-type: x mandatory; margin-top: 2.8rem; padding-inline: max(1.25rem, calc((100% - 980px) / 2)); scrollbar-width: none; }
+  .track::-webkit-scrollbar { display: none; }
+  .room { flex: 0 0 min(980px, 100%); scroll-snap-align: center; text-align: center; }
+  .room figure { margin: 0; position: relative; }
+  .room img { width: 100%; height: clamp(300px, 46vw, 540px); object-fit: cover; }
+  .room figcaption { position: absolute; right: 0; bottom: 0; background: var(--main); color: #fff; padding: .55rem 1.1rem; font-weight: 500; }
+  .room h3 { margin-top: 1.6rem; }
+  .room p { margin: .5rem auto 1.3rem; max-width: 34rem; }
+  .arrows { display: flex; justify-content: center; align-items: center; gap: 1.2rem; margin-top: 2rem; }
+  .arrows button { width: 48px; height: 48px; border: 1px solid var(--main); background: transparent; color: var(--main); cursor: pointer; display: grid; place-content: center; }
+  .arrows button:hover { background: var(--main); color: #fff; }
+  .arrows svg { width: 20px; height: 20px; }
+
+  .bf .wrap { display: grid; grid-template-columns: 1.15fr 1fr; gap: clamp(2rem, 6vw, 5rem); align-items: center; }
+  .bf img { width: 100%; aspect-ratio: 5 / 4; object-fit: cover; }
+  .bf p { margin: 1.2rem 0 0; }
+
+  .near { background: var(--pale); }
+  .cards { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 1.6rem; margin-top: 3rem; }
+  .cards figure { margin: 0; }
+  .cards img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; }
+  .cards strong { display: block; font-family: var(--display); font-weight: 400; font-size: 1.45rem; color: var(--main); margin-top: 1rem; line-height: 1.25; }
+
+  .quote p { font-family: var(--display); font-size: clamp(1.5rem, 2.8vw, 2.1rem); line-height: 1.6; }
+  .quote p + p { font-family: var(--body); font-size: 1.05rem; margin-top: 1rem; }
+  .quote { padding-block: clamp(4rem, 7vw, 6rem); }
+
+  .info { border-top: 1px solid var(--line); }
+  .info .wrap { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(2.5rem, 6vw, 5rem); }
+  dl { margin: 1.6rem 0 0; }
+  dl div { display: flex; justify-content: space-between; gap: 1.5rem; padding: .75rem 0; border-top: 1px solid var(--line); }
+  dt { font-weight: 600; color: var(--main); }
+  dd { margin: 0; text-align: right; }
+  .btns { display: flex; flex-wrap: wrap; gap: .8rem; margin-top: 1.6rem; }
+  .small { font-size: .95rem; margin-top: 1rem; }
+
+  footer { background: var(--main); color: #fff; font-size: 1rem; }
+  footer .wrap { padding-block: 2.8rem; display: flex; flex-wrap: wrap; gap: 1.5rem 4rem; justify-content: space-between; }
+  footer strong { display: block; font-family: var(--display); font-weight: 400; font-size: 1.9rem; letter-spacing: .14em; color: #fff; }
+
+  .stick { position: fixed; inset: 0 0 auto; z-index: 20; background: #fff; border-bottom: 1px solid var(--line); transform: translateY(-110%); visibility: hidden; transition: transform .25s, visibility .25s; }
+  .stick.on { transform: none; visibility: visible; }
+  .stick .wrap { display: flex; align-items: center; justify-content: space-between; height: 68px; }
+  .stick .mark { font-size: 1.5rem; color: var(--main); }
+
+  @media (max-width: 1080px) {
+    form.card { grid-template-columns: 1fr 1fr; }
+    form.card .btn { height: 60px; }
+    form.card .f:nth-child(3), form.card .btn { grid-column: auto; }
+    form.card .btn { height: 76px; padding-inline: 1rem; }
+  }
+  @media (max-width: 680px) {
+    body { font-size: 1.08rem; }
+    .top nav { display: none; }
+    .top { grid-template-columns: auto 1fr; align-items: center; }
+    .mark { text-align: left; font-size: 1.9rem; padding: 0; }
+    .hero { min-height: 640px; }
+    .hero-copy { bottom: 8.2rem; }
+    .hero-copy p { font-size: 1.1rem; }
+    .seal { width: 128px; height: 128px; font-size: .92rem; top: 21%; }
+    .pause { bottom: auto; top: 25%; }
+    .book { margin-top: -96px; }
+    form.card { padding: 1rem; gap: .8rem; }
+    .pick { padding: 0 .7rem; gap: .55rem; height: 70px; }
+    .pick b { font-size: 2.2rem; }
+    .pick i, .pick i small { font-size: .92rem; }
+    .pick svg { display: none; }
+    form.card .f:nth-child(3), form.card .btn { grid-column: 1 / -1; }
+    form.card .btn { height: 58px; }
+    .results { padding: 1.2rem; }
+    .rows > li { grid-template-columns: 72px 1fr; }
+    .rows img { width: 72px; }
+    .step, .occ { grid-column: 1 / -1; }
+    .bf .wrap, .info .wrap { grid-template-columns: minmax(0,1fr); }
+    .cards { grid-template-columns: minmax(0,1fr); gap: 2.4rem; }
+    .cards img { aspect-ratio: 1; }
+    .room { flex-basis: 100%; }
+  }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .slide, .stick { transition: none; } }
+  .room .fade { position: relative; overflow: hidden; } .fade img { opacity: 0; transition: opacity 1.4s ease; } .fade img:not(:first-child) { position: absolute; inset: 0; width: 100%; height: 100% !important; } .fade img.on { opacity: 1; }
+  .ticks { position: absolute; left: 1rem; bottom: 1rem; display: flex; gap: 6px; } .ticks i { width: 26px; height: 4px; border-radius: 2px; background: rgba(255,255,255,.55); box-shadow: 0 0 3px rgba(0,0,0,.4); } .ticks i.on { background: #fff; }
+  .pause.in { position: static; margin: 0; background: transparent; border-color: currentColor; color: var(--main); } #track + .pause.in { margin: 2rem auto 0; }
+  @media (prefers-reduced-motion: reduce) { .fade img { transition: none; } }
+
+  .cred { display: block; margin-top: .8rem; font-size: .84rem; line-height: 1.45; } .cred a { text-underline-offset: .2em; }
+  .grid-rooms { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 2rem 1.6rem; margin-top: 2.8rem; }
+  .grid-rooms .room { text-align: left; display: flex; flex-direction: column; align-items: flex-start; }
+  .grid-rooms .room figure { width: 100%; } .grid-rooms .room img { height: auto; aspect-ratio: 4 / 3; }
+  .grid-rooms .room p { margin: .5rem 0 1.2rem; } .grid-rooms .room .btn { margin-top: auto; }
+  .scroll { overflow-x: auto; margin-top: 2.4rem; }
+  table { border-collapse: collapse; width: 100%; min-width: 620px; background: #fff; text-align: left; }
+  th, td { border: 1px solid var(--line); padding: .8rem 1rem; vertical-align: top; } th { color: var(--main); font-weight: 600; }
+  @media (max-width: 680px) { .grid-rooms { grid-template-columns: minmax(0,1fr); } }
+
+  :root { --main: #23577F; --dark: #173E5D; --sc: 16,42,64; --text: #4D5A66; --pale: #F3F6FA; --line: #D3DEE8; --focus: #C4566B; --display: 'Kurale', Georgia, serif; --body: 'Cabin', system-ui, sans-serif; }
+  body { font-size: 1.2rem; } .mark { letter-spacing: 0; font-size: 2.8rem; padding: 0; } footer strong { letter-spacing: 0; } .seal { background: #F1B6BF; color: #173E5D; font-weight: 600; } .seal .todo { font-weight: 400; }
+  .cloth { background: #C9A67A; background-image: repeating-linear-gradient(90deg, rgba(110,76,40,.16) 0 2px, transparent 2px 92px); color: #45321C; } .cloth h2 { color: #3B2A17; } .cl { position: relative; margin-top: 2.4rem; background: #2F6E9E; color: #fff; padding: 2.4rem 1.6rem 2.6rem; border-radius: 4px; } .cl::after { content: ""; position: absolute; left: 0; right: 0; bottom: -17px; height: 18px; background: radial-gradient(circle 17px at 17px 0, #2F6E9E 97%, transparent) 0 0 / 34px 18px repeat-x; } .cl::before { content: ""; position: absolute; left: 4%; right: 4%; top: calc(50% - 24px); border-top: 3px dashed rgba(255,255,255,.55); }
+  #cloth { position: relative; display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.2rem; } .dy { border: 0; background: none; padding: 0; cursor: pointer; font: inherit; color: #fff; } .dy svg { display: block; width: 100%; height: auto; border-radius: 50%; background: #2F6E9E; transition: transform .7s cubic-bezier(.3,1.3,.5,1), color .4s; } .dy svg g { fill: none; stroke: currentColor; stroke-width: 3.600; stroke-linejoin: round; } .dy b { position: relative; display: block; font-family: var(--display); font-weight: 400; font-size: 1.35rem; line-height: 1.15; margin-top: .8rem; background: #2F6E9E; } .dy:hover svg { transform: rotate(8deg); } .dy[aria-pressed="true"] svg { transform: rotate(45deg) scale(1.05); color: #FFC3CC; } .dy[aria-pressed="true"] b { color: #FFC3CC; }
+  .solo.cloth #track { margin-top: 2.6rem; }
+  .solo.cloth .room { display: grid; grid-template-columns: 1.45fr 1fr; gap: 0 3rem; } .solo.cloth .room[hidden] { display: none; } .solo.cloth .room figure { grid-row: 1 / 5; } .solo.cloth .room h3 { align-self: end; font-size: 2.1rem; } .solo.cloth .room .btn { justify-self: start; align-self: start; }
+  @media (max-width: 860px) { .solo.cloth .room { grid-template-columns: minmax(0,1fr); } .solo.cloth .room figure { grid-row: auto; } }
+  .solo.cloth .room { background: #fff; color: #4D5A66; } .solo.cloth .room > :not(figure) { margin-right: 1.6rem; } .cloth .room h3 { color: #23577F; } .cloth .room figcaption { background: #C4566B; }
+  @media (max-width: 860px) { #cloth { grid-template-columns: 1fr 1fr; } .cl::before { display: none; } } @media (max-width: 680px) { .mark { font-size: 2rem; } .stick .mark { font-size: 1.2rem; } .cl { padding: 1.4rem 1rem 1.6rem; } .dy b { font-size: 1.15rem; } .solo.cloth .room > :not(figure) { margin-left: 1.1rem; margin-right: 1.1rem; } .cloth .room .btn { margin-bottom: 1.3rem; } } @media (prefers-reduced-motion: reduce) { .dy svg { transition: none; } }
+
+  .solo #track { margin: 0; } .solo .room { display: block; text-align: left; } .solo .room img { width: 100%; height: clamp(280px, 34vw, 440px); object-fit: cover; } .solo .room h3 { margin-top: 1.3rem; } .solo .room p { margin: .5rem 0 1.2rem; max-width: 36rem; } .solo .pause.in { margin: 1.2rem 0 0; }
+  .solo .duo { display: grid; grid-template-columns: 1fr 1.25fr; gap: clamp(2rem, 5vw, 4.5rem); align-items: center; margin-top: 2.8rem; } .lead { max-width: 40rem; margin: 1rem 0 0; }
+  @media (max-width: 860px) { .solo .duo { grid-template-columns: minmax(0,1fr); } }
+  .solo.cloth #track { margin-top: 3.6rem; }</style></head><body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+    <!-- Flags -->
+    <symbol id="fl-hr" viewBox="0 0 30 20"><rect width="30" height="20" fill="#171796"/><rect width="30" height="13.33" fill="#fff"/><rect width="30" height="6.67" fill="#FF0000"/><g transform="translate(12 4.5)"><path d="M0 0 H6 V5 Q6 8.5 3 9.5 Q0 8.5 0 5 Z" fill="#fff" stroke="#FF0000" stroke-width=".4"/><g fill="#FF0000"><rect x="0" y="0" width="1.5" height="1.5"/><rect x="3" y="0" width="1.5" height="1.5"/><rect x="1.5" y="1.5" width="1.5" height="1.5"/><rect x="4.5" y="1.5" width="1.5" height="1.5"/><rect x="0" y="3" width="1.5" height="1.5"/><rect x="3" y="3" width="1.5" height="1.5"/><rect x="1.5" y="4.5" width="1.5" height="1.5"/><rect x="4.5" y="4.5" width="1.5" height="1.5"/><rect x="0" y="6" width="1.5" height="1.5"/><rect x="3" y="6" width="1.5" height="1.5"/><rect x="1.5" y="7.5" width="1.5" height="1.5"/></g></g></symbol>
+    <symbol id="fl-gb" viewBox="0 0 60 30"><clipPath id="gbc"><path d="M0 0 V30 H60 V0 Z"/></clipPath><clipPath id="gbt"><path d="M30 15 H60 V30 Z V30 H0 Z H0 V0 Z V0 H60 Z"/></clipPath><g clip-path="url(#gbc)"><path d="M0 0 V30 H60 V0 Z" fill="#012169"/><path d="M0 0 L60 30 M60 0 L0 30" stroke="#fff" stroke-width="6"/><path d="M0 0 L60 30 M60 0 L0 30" clip-path="url(#gbt)" stroke="#C8102E" stroke-width="4"/><path d="M30 0 V30 M0 15 H60" stroke="#fff" stroke-width="10"/><path d="M30 0 V30 M0 15 H60" stroke="#C8102E" stroke-width="6"/></g></symbol>
+    <symbol id="fl-de" viewBox="0 0 5 3"><rect width="5" height="3" fill="#FFCE00"/><rect width="5" height="2" fill="#DD0000"/><rect width="5" height="1" fill="#000"/></symbol>
+
+<symbol id="cal" viewBox="0 0 20 20"><path d="M2.5 4.5h15v13h-15zM2.5 8.5h15M6.5 2v4M13.5 2v4" fill="none" stroke="currentColor" stroke-width="1.4"/></symbol>
+<symbol id="dn" viewBox="0 0 20 20"><path d="M4 7.5l6 6 6-6" fill="none" stroke="currentColor" stroke-width="1.6"/></symbol>
+</defs></svg>
+
+<div class="concept" role="note"><div class="wrap">
+  <span data-i18n="concept"></span>
+  <div class="langs" id="langs">
+    <button type="button" class="lang-now" id="langNow" aria-expanded="false" aria-controls="langMenu" aria-label="Jezik / Language"><span id="langFlag"></span><span id="langCode"></span><svg class="arrow" viewBox="0 0 12 8" aria-hidden="true"><path d="M1.5 1.5 6 6l4.5-4.5" fill="none" stroke="currentColor" stroke-width="2"/></svg></button>
+    <div class="lang-menu" id="langMenu" hidden>
+      <button type="button" data-lang="hr" lang="hr"><svg aria-hidden="true"><use href="#fl-hr"/></svg>Hrvatski</button>
+      <button type="button" data-lang="en" lang="en"><svg aria-hidden="true" viewBox="0 0 60 30" preserveAspectRatio="none"><use href="#fl-gb"/></svg>English</button>
+    </div>
+  </div>
+</div></div>
+
+
+<div class="stick" id="stick"><div class="wrap"><a class="mark" href="#top">Guesthouse Split</a><a class="btn" href="#book" data-i18n="bookBtn"></a></div></div>
+<div class="hero" id="top"><img class="slide on" data-photo="s1" data-w="2000" alt="" fetchpriority=high><img class="slide" data-photo="s2" data-w="2000" alt=""><img class="slide" data-photo="s3" data-w="2000" alt="">
+  <header class="top wrap"><nav aria-label="Main"><a href="#rooms" data-i18n="navRooms"></a><a href="#near" data-i18n="navNear"></a><a href="#info" data-i18n="navInfo"></a></nav>
+  <a class="mark" href="#top">Guesthouse Split<small>Sobe s balkonom, Split</small></a><a class="btn" href="#book" data-i18n="bookBtn"></a></header>
+  <div class="seal"><span data-i18n="seal"></span><span class="todo" data-i18n="sealTodo"></span></div>
+  <div class="hero-copy"><h1 data-i18n="heroTitle"></h1><p data-i18n="heroText"></p></div><button type="button" class="pause" id="pause"></button></div>
+<main><div class="wrap book" id="book">
+  <form class="card" id="form" novalidate>
+    <label class="f"><span data-i18n="inL"></span><span class="pick"><b id="inD"></b><i id="inM"></i><svg aria-hidden="true"><use href="#cal"/></svg><input type="date" id="arrive"></span></label>
+    <label class="f"><span data-i18n="outL"></span><span class="pick"><b id="outD"></b><i id="outM"></i><svg aria-hidden="true"><use href="#cal"/></svg><input type="date" id="depart"></span></label>
+    <label class="f"><span data-i18n="guestsL"></span><span class="pick"><b id="gN"></b><i id="gT"></i><svg aria-hidden="true"><use href="#dn"/></svg><select id="guests"></select></span></label>
+    <button type="submit" class="btn" data-i18n="checkBtn"></button>
+  </form>
+  <p class="under" data-i18n="photoNote"></p>
+  <div class="results" id="results" hidden>
+    <h3 id="resHead"></h3><p class="res-note" data-i18n="resNote"></p>
+    <ul class="rows" id="rows"></ul>
+    <div class="sum"><span id="status" aria-live="polite"></span><button type="button" class="btn" id="cont" data-i18n="contBtn" disabled></button></div>
+    <p class="final" id="final" hidden data-i18n="final"></p>
+  </div>
+</div>
+
+<section class="center intro"><div class="wrap"><h2 data-i18n="introT"></h2><p data-i18n="introP"></p></div></section><section class="solo cloth" id="rooms"><div class="wrap"><h2 data-i18n="roomsT"></h2><p class="lead" data-i18n="roomsP"></p><div class="cl"><div id="cloth"></div></div><div id="track"></div></div></section><section class="bf"><div class="wrap"><img data-photo="bf" data-w="1100" alt="" loading="lazy"><div><h2 data-i18n="bfT"></h2><p data-i18n="bfP"></p></div></div></section><section class="near" id="near"><div class="wrap"><div class="center"><h2 data-i18n="nearT"></h2><p data-i18n="nearP"></p></div><div class="cards" id="cards"></div></div></section><section class="center quote"><div class="wrap"><p><span class="todo" data-i18n="quote"></span></p><p><span class="todo" data-i18n="quoteBy"></span></p></div></section><section class="info" id="info"><div class="wrap"><div><h2 data-i18n="infoT"></h2><dl id="facts"></dl></div>
+<div><h2 data-i18n="whereT"></h2><p style="margin:1.6rem 0 0">Guesthouse Split<br>Poljička cesta 57<br>21000 Split</p><p data-i18n="whereP"></p><div class="btns"><a class="btn" href="https://wa.me/385915419965" target="_blank" rel="noopener" data-i18n="waBtn"></a><a class="btn line" id="maps" target="_blank" rel="noopener" data-i18n="mapsBtn"></a></div><p class="small" data-i18n="gNote"></p></div></div></section></main>
+<footer><div class="wrap"><div><strong>Guesthouse Split</strong>Poljička cesta 57, 21000 Split<br>+385 91 541 9965</div><div style="max-width:32rem"><span data-i18n="concept"></span> <span data-i18n="photoNote"></span><span class="cred">Wikimedia Commons: <a href="https://commons.wikimedia.org/wiki/File:Aerial_view_of_Split_in_Croatia_%2848608603871%29.jpg">dronepicr</a> (<a href="https://creativecommons.org/licenses/by/2.0/">CC BY 2.0</a>), <a href="https://commons.wikimedia.org/wiki/File:View_of_Diocletian%27s_Palace%2C_Split_01.jpg">Bernard Gagnon</a> (<a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>), <a href="https://commons.wikimedia.org/wiki/File:Aerial_view_of_the_historic_center_of_Split_in_Croatia_%2848608756847%29.jpg">dronepicr</a> (<a href="https://creativecommons.org/licenses/by/2.0/">CC BY 2.0</a>), <a href="https://commons.wikimedia.org/wiki/File:Marjan%2C_Split%2C_Croatia_20220508_13.jpg">Argo Navis</a> (<a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>).</span></div></div></footer>
+<script>
+const SLUG = "guesthouse-split", NAME = "Guesthouse Split", CAROUSEL = false, MAPS_URL = "https://maps.google.com/maps?cid=15857225735083352051";
+const MAX_GUESTS = 16; const ROOM_SHIFT = 1;
+const PHOTOS = { s1: "W:1/14/Aerial_view_of_Split_in_Croatia_%2848608603871%29.jpg", s2: "photo-1776761603930-e4509e386fbf", s3: "W:1/1c/View_of_Diocletian%27s_Palace%2C_Split_01.jpg", que: "photo-1776763255122-3d35e32aee64", kin: "photo-1779870458288-95fd59cd2c5b", bal: "photo-1609602126247-4ab7188b4aa1", tri: "photo-1619128395560-8a749ac9926d", bf: "photo-1758619339029-16d3f941cc7d", n1: "photo-1590565116373-7654e9b8bf68", n2: "W:a/a0/Aerial_view_of_the_historic_center_of_Split_in_Croatia_%2848608756847%29.jpg", n3: "W:f/f3/Marjan%2C_Split%2C_Croatia_20220508_13.jpg" };
+const ROOMS = [
+  { id: "que", cap: 3, free: 2, tag: { hr: "2 do 3 osobe", en: "2 to 3 guests" }, name: { hr: "Dvokrevetna soba", en: "Double Room" }, d: { hr: "Bračni krevet, klima, minibar i vlastita kupaonica.", en: "A double bed, air conditioning, a minibar and a private bathroom." } },
+  { id: "kin", cap: 4, free: 1, tag: { hr: "do 4 osobe", en: "up to 4 guests" }, name: { hr: "Velika soba", en: "King Room" }, d: { hr: "Vrlo širok krevet i mjesta za dvoje djece.", en: "An extra-wide bed and space for two children." } },
+  { id: "bal", cap: 3, free: 2, tag: { hr: "2 do 3 osobe, balkon", en: "2 to 3 guests, balcony" }, name: { hr: "Balkon i more", en: "Balcony and Sea" }, d: { hr: "Balkon s kojeg se preko krovova vidi more.", en: "A balcony with the sea beyond the rooftops." } },
+  { id: "tri", cap: 3, free: 1, tag: { hr: "3 osobe, 35 m²", en: "3 guests, 35 m²" }, name: { hr: "Trokrevetna soba", en: "Triple Room" }, d: { hr: "Trideset pet kvadrata, balkon i tri ležaja.", en: "Thirty-five square metres, a balcony and three beds." } }
+];
+const NEAR = [
+  ["n1", { hr: "Plaža Žnjan", en: "Žnjan beach" }, { hr: "Oko 15 minuta pješice", en: "About 15 minutes on foot" }],
+  ["n2", { hr: "Stari grad", en: "Old town" }, { hr: "3 km, autobusom ili 35 minuta pješice", en: "3 km, by bus or 35 minutes on foot" }],
+  ["n3", { hr: "Marjan", en: "Marjan" }, { hr: "Park-šuma za šetnju i bicikl", en: "A forest park for walking and cycling" }]
+];
+let sel = 0; const only = () => [...$("track").children].forEach((c, i) => { c.hidden = i !== sel; });
+const pickRoom = (box, f) => { const u = () => { only(); box.querySelectorAll("[data-i]").forEach(b => b.setAttribute("aria-pressed", String(+b.dataset.i === sel))); if (f) f(); }; box.querySelectorAll("[data-i]").forEach(b => b.onclick = () => { sel = +b.dataset.i; u(); }); u(); };
+const DY = ['<circle cx="150" cy="150" r="13"/><circle cx="150" cy="150" r="24"/><path d="M174.0 150.0Q203.2 126.2 232.0 150.0Q203.2 173.8 174.0 150.0M167.0 167.0Q204.5 170.8 208.0 208.0Q170.8 204.5 167.0 167.0M150.0 174.0Q173.8 203.2 150.0 232.0Q126.2 203.2 150.0 174.0M133.0 167.0Q129.2 204.5 92.0 208.0Q95.5 170.8 133.0 167.0M126.0 150.0Q96.8 173.8 68.0 150.0Q96.8 126.2 126.0 150.0M133.0 133.0Q95.5 129.2 92.0 92.0Q129.2 95.5 133.0 133.0M150.0 126.0Q126.2 96.8 150.0 68.0Q173.8 96.8 150.0 126.0M167.0 133.0Q170.8 95.5 208.0 92.0Q204.5 129.2 167.0 133.0" fill="currentColor" fill-opacity=".28"/><circle cx="150" cy="150" r="84"/><path d="M234.0 150.0L252.0 150.0M231.1 171.7L248.5 176.4M222.7 192.0L238.3 201.0M209.4 209.4L222.1 222.1M192.0 222.7L201.0 238.3M171.7 231.1L176.4 248.5M150.0 234.0L150.0 252.0M128.3 231.1L123.6 248.5M108.0 222.7L99.0 238.3M90.6 209.4L77.9 222.1M77.3 192.0L61.7 201.0M68.9 171.7L51.5 176.4M66.0 150.0L48.0 150.0M68.9 128.3L51.5 123.6M77.3 108.0L61.7 99.0M90.6 90.6L77.9 77.9M108.0 77.3L99.0 61.7M128.3 68.9L123.6 51.5M150.0 66.0L150.0 48.0M171.7 68.9L176.4 51.5M192.0 77.3L201.0 61.7M209.4 90.6L222.1 77.9M222.7 108.0L238.3 99.0M231.1 128.3L248.5 123.6"/><circle cx="150" cy="150" r="102"/><path d="M250.0 130.1C293.2 121.5 293.2 178.5 250.0 169.9M250.0 169.9C293.2 178.5 271.4 231.1 234.8 206.7M234.8 206.7C271.4 231.1 231.1 271.4 206.7 234.8M206.7 234.8C231.1 271.4 178.5 293.2 169.9 250.0M169.9 250.0C178.5 293.2 121.5 293.2 130.1 250.0M130.1 250.0C121.5 293.2 68.9 271.4 93.3 234.8M93.3 234.8C68.9 271.4 28.6 231.1 65.2 206.7M65.2 206.7C28.6 231.1 6.8 178.5 50.0 169.9M50.0 169.9C6.8 178.5 6.8 121.5 50.0 130.1M50.0 130.1C6.8 121.5 28.6 68.9 65.2 93.3M65.2 93.3C28.6 68.9 68.9 28.6 93.3 65.2M93.3 65.2C68.9 28.6 121.5 6.8 130.1 50.0M130.1 50.0C121.5 6.8 178.5 6.8 169.9 50.0M169.9 50.0C178.5 6.8 231.1 28.6 206.7 65.2M206.7 65.2C231.1 28.6 271.4 68.9 234.8 93.3M234.8 93.3C271.4 68.9 293.2 121.5 250.0 130.1"/>', '<circle cx="150" cy="150" r="13"/><circle cx="150" cy="150" r="24"/><path d="M170.8 138.0C205.4 118.0 205.4 182.0 170.8 162.0M170.8 162.0C205.4 182.0 150.0 214.0 150.0 174.0M150.0 174.0C150.0 214.0 94.6 182.0 129.2 162.0M129.2 162.0C94.6 182.0 94.6 118.0 129.2 138.0M129.2 138.0C94.6 118.0 150.0 86.0 150.0 126.0M150.0 126.0C150.0 86.0 205.4 118.0 170.8 138.0"/><path d="M200.0 150.0C246.0 150.0 198.0 233.1 175.0 193.3M175.0 193.3C198.0 233.1 102.0 233.1 125.0 193.3M125.0 193.3C102.0 233.1 54.0 150.0 100.0 150.0M100.0 150.0C54.0 150.0 102.0 66.9 125.0 106.7M125.0 106.7C102.0 66.9 198.0 66.9 175.0 106.7M175.0 106.7C198.0 66.9 246.0 150.0 200.0 150.0"/><path d="M227.3 129.3C269.8 117.9 269.8 182.1 227.3 170.7M227.3 170.7C269.8 182.1 237.7 237.7 206.6 206.6M206.6 206.6C237.7 237.7 182.1 269.8 170.7 227.3M170.7 227.3C182.1 269.8 117.9 269.8 129.3 227.3M129.3 227.3C117.9 269.8 62.3 237.7 93.4 206.6M93.4 206.6C62.3 237.7 30.2 182.1 72.7 170.7M72.7 170.7C30.2 182.1 30.2 117.9 72.7 129.3M72.7 129.3C30.2 117.9 62.3 62.3 93.4 93.4M93.4 93.4C62.3 62.3 117.9 30.2 129.3 72.7M129.3 72.7C117.9 30.2 182.1 30.2 170.7 72.7M170.7 72.7C182.1 30.2 237.7 62.3 206.6 93.4M206.6 93.4C237.7 62.3 269.8 117.9 227.3 129.3"/><path d="M258.0 150.0C300.0 150.0 279.9 225.0 243.5 204.0M243.5 204.0C279.9 225.0 225.0 279.9 204.0 243.5M204.0 243.5C225.0 279.9 150.0 300.0 150.0 258.0M150.0 258.0C150.0 300.0 75.0 279.9 96.0 243.5M96.0 243.5C75.0 279.9 20.1 225.0 56.5 204.0M56.5 204.0C20.1 225.0 0.0 150.0 42.0 150.0M42.0 150.0C0.0 150.0 20.1 75.0 56.5 96.0M56.5 96.0C20.1 75.0 75.0 20.1 96.0 56.5M96.0 56.5C75.0 20.1 150.0 0.0 150.0 42.0M150.0 42.0C150.0 0.0 225.0 20.1 204.0 56.5M204.0 56.5C225.0 20.1 279.9 75.0 243.5 96.0M243.5 96.0C279.9 75.0 300.0 150.0 258.0 150.0"/>', '<circle cx="150" cy="150" r="13"/><circle cx="150" cy="150" r="24"/><path d="M174.0 150.0L208.0 150.0M172.8 157.4L205.2 167.9M169.4 164.1L196.9 184.1M164.1 169.4L184.1 196.9M157.4 172.8L167.9 205.2M150.0 174.0L150.0 208.0M142.6 172.8L132.1 205.2M135.9 169.4L115.9 196.9M130.6 164.1L103.1 184.1M127.2 157.4L94.8 167.9M126.0 150.0L92.0 150.0M127.2 142.6L94.8 132.1M130.6 135.9L103.1 115.9M135.9 130.6L115.9 103.1M142.6 127.2L132.1 94.8M150.0 126.0L150.0 92.0M157.4 127.2L167.9 94.8M164.1 130.6L184.1 103.1M169.4 135.9L196.9 115.9M172.8 142.6L205.2 132.1"/><circle cx="150" cy="150" r="58"/><path d="M208.0 150.0Q243.5 125.1 268.0 150.0Q243.5 174.9 208.0 150.0M196.9 184.1Q240.3 184.9 245.5 219.4Q211.1 225.1 196.9 184.1M167.9 205.2Q202.6 231.3 186.5 262.2Q155.2 246.7 167.9 205.2M132.1 205.2Q144.8 246.7 113.5 262.2Q97.4 231.3 132.1 205.2M103.1 184.1Q88.9 225.1 54.5 219.4Q59.7 184.9 103.1 184.1M92.0 150.0Q56.5 174.9 32.0 150.0Q56.5 125.1 92.0 150.0M103.1 115.9Q59.7 115.1 54.5 80.6Q88.9 74.9 103.1 115.9M132.1 94.8Q97.4 68.7 113.5 37.8Q144.8 53.3 132.1 94.8M167.9 94.8Q155.2 53.3 186.5 37.8Q202.6 68.7 167.9 94.8M196.9 115.9Q211.1 74.9 245.5 80.6Q240.3 115.1 196.9 115.9" fill="currentColor" fill-opacity=".28"/><path d="M240.0 150.0C282.0 150.0 256.8 227.6 222.8 202.9M222.8 202.9C256.8 227.6 190.8 275.5 177.8 235.6M177.8 235.6C190.8 275.5 109.2 275.5 122.2 235.6M122.2 235.6C109.2 275.5 43.2 227.6 77.2 202.9M77.2 202.9C43.2 227.6 18.0 150.0 60.0 150.0M60.0 150.0C18.0 150.0 43.2 72.4 77.2 97.1M77.2 97.1C43.2 72.4 109.2 24.5 122.2 64.4M122.2 64.4C109.2 24.5 190.8 24.5 177.8 64.4M177.8 64.4C190.8 24.5 256.8 72.4 222.8 97.1M222.8 97.1C256.8 72.4 282.0 150.0 240.0 150.0"/><path d="M260.3 114.2C294.8 110.9 294.8 189.1 260.3 185.8M260.3 185.8C290.1 203.5 244.2 266.8 218.2 243.8M218.2 243.8C232.0 275.6 157.5 299.8 150.0 266.0M150.0 266.0C142.5 299.8 68.0 275.6 81.8 243.8M81.8 243.8C55.8 266.8 9.9 203.5 39.7 185.8M39.7 185.8C5.2 189.1 5.2 110.9 39.7 114.2M39.7 114.2C9.9 96.5 55.8 33.2 81.8 56.2M81.8 56.2C68.0 24.4 142.5 0.2 150.0 34.0M150.0 34.0C157.5 0.2 232.0 24.4 218.2 56.2M218.2 56.2C244.2 33.2 290.1 96.5 260.3 114.2"/>', '<circle cx="150" cy="150" r="13"/><circle cx="150" cy="150" r="24"/><path d="M174.0 150.0Q190.5 127.9 210.0 150.0Q190.5 172.1 174.0 150.0M168.4 165.4Q195.3 159.1 196.0 188.6Q166.8 193.0 168.4 165.4M154.2 173.6Q178.9 186.1 160.4 209.1Q135.2 193.8 154.2 173.6M138.0 170.8Q148.9 196.2 120.0 202.0Q110.5 174.0 138.0 170.8M127.4 158.2Q119.5 184.7 93.6 170.5Q104.3 143.1 127.4 158.2M127.4 141.8Q104.3 156.9 93.6 129.5Q119.5 115.3 127.4 141.8M138.0 129.2Q110.5 126.0 120.0 98.0Q148.9 103.8 138.0 129.2M154.2 126.4Q135.2 106.2 160.4 90.9Q178.9 113.9 154.2 126.4M168.4 134.6Q166.8 107.0 196.0 111.4Q195.3 140.9 168.4 134.6" fill="currentColor" fill-opacity=".28"/><circle cx="150" cy="150" r="62"/><circle cx="150" cy="150" r="70"/><path d="M215.8 126.1C255.2 111.7 255.2 188.3 215.8 173.9M215.8 173.9C255.2 188.3 206.0 247.0 185.0 210.6M185.0 210.6C206.0 247.0 130.6 260.3 137.8 218.9M137.8 218.9C130.6 260.3 64.2 222.0 96.4 195.0M96.4 195.0C64.2 222.0 38.0 150.0 80.0 150.0M80.0 150.0C38.0 150.0 64.2 78.0 96.4 105.0M96.4 105.0C64.2 78.0 130.6 39.7 137.8 81.1M137.8 81.1C130.6 39.7 206.0 53.0 185.0 89.4M185.0 89.4C206.0 53.0 255.2 111.7 215.8 126.1"/><path d="M220.0 150.0L246.0 150.0M203.6 195.0L223.5 211.7M162.2 218.9L166.7 244.5M115.0 210.6L102.0 233.1M84.2 173.9L59.8 182.8M84.2 126.1L59.8 117.2M115.0 89.4L102.0 66.9M162.2 81.1L166.7 55.5M203.6 105.0L223.5 88.3"/><path d="M246.0 150.0C294.0 150.0 285.3 199.3 240.2 182.8M240.2 182.8C285.3 199.3 260.3 242.6 223.5 211.7M223.5 211.7C260.3 242.6 222.0 274.7 198.0 233.1M198.0 233.1C222.0 274.7 175.0 291.8 166.7 244.5M166.7 244.5C175.0 291.8 125.0 291.8 133.3 244.5M133.3 244.5C125.0 291.8 78.0 274.7 102.0 233.1M102.0 233.1C78.0 274.7 39.7 242.6 76.5 211.7M76.5 211.7C39.7 242.6 14.7 199.3 59.8 182.8M59.8 182.8C14.7 199.3 6.0 150.0 54.0 150.0M54.0 150.0C6.0 150.0 14.7 100.7 59.8 117.2M59.8 117.2C14.7 100.7 39.7 57.4 76.5 88.3M76.5 88.3C39.7 57.4 78.0 25.3 102.0 66.9M102.0 66.9C78.0 25.3 125.0 8.2 133.3 55.5M133.3 55.5C125.0 8.2 175.0 8.2 166.7 55.5M166.7 55.5C175.0 8.2 222.0 25.3 198.0 66.9M198.0 66.9C222.0 25.3 260.3 57.4 223.5 88.3M223.5 88.3C260.3 57.4 285.3 100.7 240.2 117.2M240.2 117.2C285.3 100.7 294.0 150.0 246.0 150.0"/>'];
+const HR = { photoNote: "Fotografije su ilustrativne (Unsplash i Wikimedia Commons). Na pravoj stranici stoje fotografije vaše kuće, izvana i iznutra.", heroTitle: "Kao kod none, samo s pogledom na more", heroText: "Sedam soba, vrt i parking u dvorištu, petnaest minuta hoda od plaže.",
+  introT: "Stol je već postavljen", introP: "Kuća nije hotel i ne pravi se da jest. Domaćica vas dočeka na vratima, pokaže gdje se parkira i kaže koji autobus vozi u grad.",
+  roomsT: "Četiri uzorka, sedam soba", roomsP: "Svaki uzorak na stolnjaku je jedna vrsta sobe. Dodirnite ga.",
+  bfT: "Vrt iza kuće", bfP: "Terasa, vrt i mali bar pripadaju gostima. Možete posuditi i bicikl, pa do mora stignete prije nego što se kava ohladi.",
+  nearT: "U blizini", nearP: "More pješice, grad autobusom.", whereP: "Poljička cesta 57. Parkira se u unutarnjem dvorištu, besplatno.",
+  facts: [["Prijava", "14:00 – 21:00"], ["Odjava", "do 10:00"], ["Parkiranje", "u dvorištu, besplatno"], ["Doručak", "<span class='todo'>[potvrđuju vlasnici]</span>"], ["Gornji katovi", "samo stubama"], ["Kućni ljubimci", "nisu dopušteni"], ["Najam bicikala", "da"]] };
+const EN = { photoNote: "Photos are illustrative (Unsplash and Wikimedia Commons). The live site shows photos of your house, outside and inside.", heroTitle: "Like at grandma's, with a view of the sea", heroText: "Seven rooms, a garden and parking in the yard, fifteen minutes on foot from the beach.",
+  introT: "The table is already set", introP: "This is not a hotel and doesn't pretend to be one. Your host meets you at the door, shows you where to park and tells you which bus goes to town.",
+  roomsT: "Four patterns, seven rooms", roomsP: "Each pattern on the tablecloth is a type of room. Touch one.",
+  bfT: "The garden behind the house", bfP: "The terrace, the garden and a small bar are there for our guests. You can also borrow a bicycle and reach the sea before your coffee gets cold.",
+  nearT: "Nearby", nearP: "The sea on foot, the city by bus.", whereP: "Poljička cesta 57. You park in the inner yard, free of charge.",
+  facts: [["Check-in", "14:00 – 21:00"], ["Check-out", "by 10:00"], ["Parking", "in the yard, free"], ["Breakfast", "<span class='todo'>[owners to confirm]</span>"], ["Upper floors", "stairs only"], ["Pets", "not allowed"], ["Bicycle hire", "yes"]] };
+function extra(L) { $("cloth").innerHTML = ROOMS.map((r, i) => `<button type="button" class="dy" data-i="${i}"><svg viewBox="0 0 300 300" aria-hidden="true"><g>${DY[i]}</g></svg><b>${r.name[lang]}</b></button>`).join(""); pickRoom($("cloth")); }
+
+const DEFAULT_LANG = "hr", AUTHOR = "Mauro Nicolau Rossi, Rossi Tech";
+const eur = (n, l) => n.toLocaleString(l);
+const T = { hr: {
+    concept: `Dizajnerski koncept za ${NAME}. Autor koncepta: ${AUTHOR}. Ovo nije službena web stranica objekta.`,
+    photoNote: "Fotografije su ilustrativne (Unsplash). Na pravoj stranici stoje fotografije vaše kuće, izvana i iznutra.",
+    navRooms: "Sobe", navNear: "U blizini", navInfo: "Informacije", bookBtn: "Rezerviraj", seal: "Najbolja cijena izravno kod nas", sealTodo: "[potvrđuju vlasnici]",
+    inL: "Dolazak", outL: "Odlazak", guestsL: "Gosti", checkBtn: "Provjeri dostupnost", gWord: n => pl(n, "gost", "gosta", "gostiju"), gSub: "sobe birate zatim",
+    prev: "Prethodna soba", next: "Sljedeća soba", price: "[cijena po noći]", choose: "Provjeri dostupnost", roomsT: "Sobe",
+    from: p => `od ${p} € po noći`, total: s => `, ukupno od ${eur(s, "hr-HR")} €`,
+    quote: "[Rečenica vlasnika o kući i gostima]", quoteBy: "[Ime vlasnika]",
+    infoT: "Dobro je znati", whereT: "Kako do nas", waBtn: "Pišite na WhatsApp", callBtn: "Nazovite nas", mapsBtn: "Karta i recenzije na Googleu", gNote: "Karta se otvara na Googleu, koji pritom može postaviti kolačiće.",
+    resHead: (a, b, n) => `${a} – ${b}, ${n} ${pl(n, "noć", "noći", "noći")}`, resNote: "Primjer: dostupnost je ovdje izmišljena. Na pravoj stranici sobe i cijene dolaze izravno iz sustava za rezervacije.",
+    upTo: n => `do ${n} ${pl(n, "osobe", "osobe", "osoba")}`, free: n => `slobodno: ${n}`, rooms: n => `${n} ${pl(n, "soba", "sobe", "soba")}`, roomI: i => `Soba ${i}:`, ppl: n => `${n} ${pl(n, "osoba", "osobe", "osoba")}`, less: "Jedna soba manje", more: "Jedna soba više",
+    placed: (a, g) => `Raspoređeno gostiju: ${a} od ${g}`, contBtn: "Nastavi na podatke gosta", final: "Pregled koncepta: u ovom koraku gost upisuje svoje podatke i potvrđuje rezervaciju. Ništa nije poslano.",
+    pause: "Zaustavi izmjenu fotografija", play: "Pokreni izmjenu fotografija", loc: "hr-HR"
+  }, en: {
+    concept: `Design concept for ${NAME}, prepared by ${AUTHOR}. This is not the official website.`,
+    photoNote: "Photos are illustrative (Unsplash). The live site shows photos of your house, outside and inside.",
+    navRooms: "Rooms", navNear: "Nearby", navInfo: "Information", bookBtn: "Book", seal: "Best price when you book with us", sealTodo: "[owners to confirm]",
+    inL: "Check-in", outL: "Check-out", guestsL: "Guests", checkBtn: "Check availability", gWord: n => n === 1 ? "guest" : "guests", gSub: "rooms come next",
+    prev: "Previous room", next: "Next room", price: "[price per night]", choose: "Check availability", roomsT: "Rooms",
+    from: p => `from €${p} per night`, total: s => `, total from €${eur(s, "en-GB")}`,
+    quote: "[A sentence from the owner about the house and its guests]", quoteBy: "[Owner's name]",
+    infoT: "Good to know", whereT: "Find us", waBtn: "Message on WhatsApp", callBtn: "Call us", mapsBtn: "Map and reviews on Google", gNote: "The map opens on Google, which may set cookies.",
+    resHead: (a, b, n) => `${a} – ${b}, ${n} ${n === 1 ? "night" : "nights"}`, resNote: "Example: the availability here is made up. On the live site, rooms and prices come straight from the booking system.",
+    upTo: n => `up to ${n} ${n === 1 ? "guest" : "guests"}`, free: n => `${n} available`, rooms: n => `${n} ${n === 1 ? "room" : "rooms"}`, roomI: i => `Room ${i}:`, ppl: n => `${n} ${n === 1 ? "guest" : "guests"}`, less: "One room fewer", more: "One room more",
+    placed: (a, g) => `Guests placed: ${a} of ${g}`, contBtn: "Continue to guest details", final: "Concept preview: this is where the guest enters their details and confirms the booking. Nothing has been sent.",
+    pause: "Pause the slideshow", play: "Play the slideshow", loc: "en-GB"
+  } };
+Object.assign(T.hr, HR); Object.assign(T.en, EN);
+
+const WS = [330, 500, 960, 1280, 1920], url = (k, w) => PHOTOS[k].startsWith("W:") ? (p => `https://upload.wikimedia.org/wikipedia/commons/thumb/${p}/${WS.find(s => s >= w * .9) || 1920}px-${p.split("/").pop()}`)(PHOTOS[k].slice(2)) : `https://images.unsplash.com/${PHOTOS[k]}?auto=format&fit=crop&w=${w}&q=72`;
+const setPhoto = el => { const w = +el.dataset.w, k = el.dataset.photo; el.sizes = w >= 1600 ? "100vw" : "(max-width: 680px) 94vw, 980px"; el.srcset = `${url(k, w / 2)} ${w / 2}w, ${url(k, w)} ${w}w`; el.src = url(k, w); };
+const pl = (n, a, b, c) => { const x = n % 10, y = n % 100; return x === 1 && y !== 11 ? a : x >= 2 && x <= 4 && (y < 12 || y > 14) ? b : c; };
+const $ = id => document.getElementById(id);
+// Each room shows several photos that cross-fade like the hero (illustrative until the hotel sends its own)
+const BATH = ["1797679330651-bdc4ae24a529", "1771681744660-d3ff70bc24a2", "1797673862480-1c2a74229ccb", "1714399417136-d328f3ea14c7", "1687951276836-06efbfda608b", "1619440322305-c1ee69001e1d"], DETAIL = ["1753932847231-7949af383b98", "1532344214108-1b6d425db572", "1630660664869-c9d3cc676880", "1570974802254-4b0ad1a755f5", "1496417263034-38ec4f0b665a"];
+const SHIFT = typeof ROOM_SHIFT === "number" ? ROOM_SHIFT : 0;
+ROOMS.forEach((r, i) => { PHOTOS[r.id + "_b"] = PHOTOS[r.id + "_b"] || "photo-" + BATH[(i + SHIFT) % BATH.length]; PHOTOS[r.id + "_d"] = PHOTOS[r.id + "_d"] || "photo-" + DETAIL[(i + SHIFT) % DETAIL.length]; });
+const figure = r => `<figure class="fade"><img data-photo="${r.id}" data-w="1400" alt="" loading="lazy" class="on"><img data-photo="${r.id}_b" data-w="1000" alt="" loading="lazy"><img data-photo="${r.id}_d" data-w="1000" alt="" loading="lazy"><span class="ticks" aria-hidden="true"><i class="on"></i><i></i><i></i></span><figcaption>${r.tag[lang]}</figcaption></figure>`;
+let lang = DEFAULT_LANG, picks = {};
+const iso = d => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+const day = (s, n = 0) => { const d = new Date(s + "T12:00:00"); d.setDate(d.getDate() + n); return d; };
+const nice = s => day(s).toLocaleDateString(T[lang].loc, { day: "numeric", month: "long" });
+
+function showBar() {
+  const L = T[lang];
+  [["arrive", "in"], ["depart", "out"]].forEach(([id, k]) => {
+    const d = day($(id).value), cap = s => s[0].toUpperCase() + s.slice(1);
+    $(k + "D").textContent = d.getDate();
+    $(k + "M").innerHTML = `${cap(d.toLocaleDateString(L.loc, { month: "long" }))} ${d.getFullYear()}<small>${cap(d.toLocaleDateString(L.loc, { weekday: "long" }))}</small>`;
+  });
+  const g = +$("guests").value;
+  $("gN").textContent = g; $("gT").innerHTML = `${L.gWord(g)}<small>${L.gSub}</small>`;
+}
+const placed = () => Object.values(picks).flat().reduce((s, n) => s + n, 0);
+const priceTag = r => r.p ? T[lang].from(r.p) : `<span class="todo">${T[lang].price}</span>`;
+const total = () => { if (!ROOMS[0].p || !placed()) return ""; const n = Math.round((day($("depart").value) - day($("arrive").value)) / 864e5); return T[lang].total(n * ROOMS.reduce((s, r) => s + r.p * (picks[r.id] || []).length, 0)); };
+function status() { const g = +$("guests").value, p = placed(); $("status").textContent = T[lang].placed(p, g) + total(); $("cont").disabled = p !== g; $("final").hidden = true; }
+function results() {
+  const L = T[lang], a = $("arrive").value, b = $("depart").value;
+  $("resHead").textContent = L.resHead(nice(a), nice(b), Math.round((day(b) - day(a)) / 864e5));
+  $("rows").innerHTML = ROOMS.map(r => { const c = picks[r.id] || []; return `<li data-room="${r.id}"><img src="${url(r.id, 300)}" alt=""><div><strong>${r.name[lang]}</strong><span class="meta">${L.upTo(r.cap)}, ${L.free(r.free)}<br>${priceTag(r)}</span></div>
+    <div class="step"><button type="button" data-d="-1" aria-label="${L.less}: ${r.name[lang]}"${c.length ? "" : " disabled"}>−</button><output>${L.rooms(c.length)}</output><button type="button" data-d="1" aria-label="${L.more}: ${r.name[lang]}"${c.length < r.free ? "" : " disabled"}>+</button></div>
+    <div class="occ">${c.map((g, i) => `<label>${L.roomI(i + 1)} <select data-i="${i}">${[...Array(r.cap)].map((_, n) => `<option value="${n + 1}"${n + 1 === g ? " selected" : ""}>${L.ppl(n + 1)}</option>`).join("")}</select></label>`).join("")}</div></li>`; }).join("");
+  status();
+}
+$("rows").addEventListener("click", e => {
+  const b = e.target.closest(".step button"); if (!b) return;
+  const id = b.closest("li").dataset.room, r = ROOMS.find(x => x.id === id), arr = picks[id] || (picks[id] = []);
+  if (b.dataset.d === "1") arr.push(Math.max(1, Math.min(r.cap, $("guests").value - placed()))); else arr.pop();
+  results();
+  const li = document.querySelector(`[data-room="${id}"]`), again = li.querySelector(`[data-d="${b.dataset.d}"]`);
+  (again.disabled ? li.querySelector(".step button:not(:disabled)") : again).focus();
+});
+$("rows").addEventListener("change", e => { const s = e.target; picks[s.closest("li").dataset.room][s.dataset.i] = +s.value; status(); });
+$("cont").addEventListener("click", () => { $("final").hidden = false; });
+const refresh = () => { showBar(); if (!$("results").hidden) results(); };
+$("arrive").addEventListener("change", () => { if (!$("arrive").value) $("arrive").value = $("arrive").min; $("depart").min = iso(day($("arrive").value, 1)); if ($("depart").value <= $("arrive").value) $("depart").value = $("depart").min; refresh(); });
+$("depart").addEventListener("change", () => { if (!$("depart").value || $("depart").value <= $("arrive").value) $("depart").value = $("depart").min; refresh(); });
+$("guests").addEventListener("change", () => { picks = {}; refresh(); });
+["arrive", "depart"].forEach(id => $(id).addEventListener("click", () => { try { $(id).showPicker(); } catch (e) {} }));
+$("form").addEventListener("submit", e => { e.preventDefault(); $("results").hidden = false; results(); $("results").scrollIntoView({ block: "start" }); });
+
+function render() {
+  const L = T[lang];
+  document.querySelectorAll("[data-i18n]").forEach(el => { el.textContent = L[el.dataset.i18n]; });
+  document.querySelectorAll("[data-i18n-label]").forEach(el => el.setAttribute("aria-label", L[el.dataset.i18nLabel]));
+  $("track").innerHTML = ROOMS.filter(r => PHOTOS[r.id] && !r.listOnly).map(r => `<article class="room">${figure(r)}<h3>${r.name[lang]}</h3><p>${r.d[lang]}<br>${priceTag(r)}</p><a class="btn line" href="#book">${L.choose}</a></article>`).join("");
+  if (typeof extra === "function") extra(L);
+  $("cards").innerHTML = NEAR.map(([k, n, d]) => `<figure><img data-photo="${k}" data-w="800" alt="" loading="lazy"><figcaption><strong>${n[lang]}</strong>${d[lang]}</figcaption></figure>`).join("");
+  $("facts").innerHTML = L.facts.map(([a, b]) => `<div><dt>${a}</dt><dd>${b}</dd></div>`).join("");
+  const g = +$("guests").value || 2;
+  $("guests").innerHTML = [...Array(MAX_GUESTS)].map((_, i) => `<option value="${i + 1}"${i + 1 === g ? " selected" : ""}>${i + 1} ${L.gWord(i + 1)}</option>`).join("");
+  document.querySelectorAll("img[data-photo]:not([src])").forEach(el => { if (!el.classList.contains("slide") || el.classList.contains("on")) setPhoto(el); });
+  if (CAROUSEL) goRoom(room, false); refresh(); pauseIcon();
+}
+function applyLang(n) {
+  lang = n; document.documentElement.lang = n; render();
+  document.querySelectorAll("#langMenu button").forEach(b => { b.setAttribute("aria-current", String(b.dataset.lang === n)); if (b.dataset.lang === n) $("langFlag").innerHTML = b.querySelector("svg").outerHTML; });
+  $("langCode").textContent = n.toUpperCase();
+  try { localStorage.setItem(SLUG+"-lang", n); } catch (e) {}
+}
+function menu(o) { $("langMenu").hidden = !o; $("langNow").setAttribute("aria-expanded", String(o)); }
+$("langNow").addEventListener("click", () => menu($("langMenu").hidden));
+document.querySelectorAll("#langMenu button").forEach(b => b.addEventListener("click", () => { applyLang(b.dataset.lang); menu(false); $("langNow").focus(); }));
+document.addEventListener("click", e => { if (!$("langs").contains(e.target)) menu(false); });
+document.addEventListener("keydown", e => { if (e.key === "Escape" && !$("langMenu").hidden) { menu(false); $("langNow").focus(); } });
+
+// Rooms carousel
+let room = 0;
+const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+function goRoom(i, smooth = true) {
+  room = (i + $("track").children.length) % $("track").children.length; const t = $("track"), el = t.children[room];
+  t.scrollTo({ left: el.offsetLeft - t.offsetLeft - (t.clientWidth - el.offsetWidth) / 2, behavior: smooth && !still ? "smooth" : "instant" }); count();
+}
+const count = () => { $("count").textContent = `${room + 1} / ${$("track").children.length}`; };
+if (CAROUSEL) { $("prev").addEventListener("click", () => goRoom(room - 1)); $("next").addEventListener("click", () => goRoom(room + 1));
+let st; $("track").addEventListener("scroll", () => { clearTimeout(st); st = setTimeout(() => { const t = $("track"), m = t.scrollLeft + t.clientWidth / 2; let best = 0, bd = 1e9; [...t.children].forEach((c, i) => { const d = Math.abs(c.offsetLeft - t.offsetLeft + c.offsetWidth / 2 - m); if (d < bd) { bd = d; best = i; } }); room = best; count(); }, 120); }); }
+
+// Hero slideshow: exterior photos only, slow cross-fade, can be paused
+const slides = [...document.querySelectorAll(".slide")]; let cur = 0, playing = !still;
+{ const b = document.createElement("button"); b.type = "button"; b.className = "pause in"; const a = document.querySelector(".arrows"); a ? a.append(b) : $("track").after(b); }
+function pauseIcon() { document.querySelectorAll(".pause").forEach(b => { b.innerHTML = playing ? '<svg viewBox="0 0 14 14" aria-hidden="true"><path d="M3 1h3v12H3zM8 1h3v12H8z" fill="currentColor"/></svg>' : '<svg viewBox="0 0 14 14" aria-hidden="true"><path d="M3 1l9 6-9 6z" fill="currentColor"/></svg>'; b.setAttribute("aria-label", playing ? T[lang].pause : T[lang].play); }); }
+document.querySelectorAll(".pause").forEach(b => b.addEventListener("click", () => { playing = !playing; pauseIcon(); }));
+addEventListener("load", () => slides.forEach(s => { if (!s.src) setPhoto(s); }));
+setInterval(() => { if (!playing || document.hidden) return; const n = (cur + 1) % slides.length; if (!slides[n].complete || !slides[n].naturalWidth) return; slides[cur].classList.remove("on"); slides[n].classList.add("on"); cur = n; }, 6000);
+// Room photos: one card after the other, so they never all change at once
+let beat = -1;
+setInterval(() => { if (!playing || document.hidden) return; const seen = [...document.querySelectorAll(".fade")].filter(f => { const b = f.getBoundingClientRect(); return b.bottom > 80 && b.top < innerHeight - 80 && b.right > 80 && b.left < innerWidth - 80; }); if (!seen.length) return;
+  beat++; const gap = Math.max(3, seen.length); if (beat % gap >= seen.length) return; const f = seen[beat % gap], im = [...f.querySelectorAll("img")], order = [0, 1, 0, 2]; // bed, bathroom, bed, detail
+  const at = +(f.dataset.at || 0); if (!f.dataset.at && beat % gap % 2 && seen.length > 1) { f.dataset.at = "0"; return; } // neighbours take turns, so beds are always in view
+  const n = order[(at + 1) % 4]; if (!im[n].complete || !im[n].naturalWidth) return; f.dataset.at = (at + 1) % 4; [im, [...f.querySelectorAll(".ticks i")]].forEach(a => a.forEach((x, k) => x.classList.toggle("on", k === n))); }, 1700);
+new IntersectionObserver(([e]) => $("stick").classList.toggle("on", !e.isIntersecting), { rootMargin: "-1px" }).observe($("top"));
+
+$("maps").href = MAPS_URL;
+const t0 = iso(new Date()); $("arrive").min = t0; $("arrive").value = iso(day(t0, 1)); $("depart").min = iso(day(t0, 2)); $("depart").value = iso(day(t0, 3));
+let saved = DEFAULT_LANG; try { saved = localStorage.getItem(SLUG+"-lang") || DEFAULT_LANG; } catch (e) {}
+applyLang(T[saved] ? saved : DEFAULT_LANG);
+
+// A click on a room takes the visitor to it. Nothing moves if the room is already in full view.
+const GOTO = [["#cloth .dy", "#track > :not([hidden])", 600]];
+function goTo([, sel], from) {
+  const el = document.querySelector(sel); if (!el || Math.abs(scrollY - from) > 4) return;
+  const r = el.getBoundingClientRect(), head = $("stick").offsetHeight + 12, room = innerHeight - head; if (r.top >= head && r.bottom <= innerHeight) return;
+  scrollTo({ top: scrollY + r.top - head - (r.height < room ? (room - r.height) / 2 : 0), behavior: still ? "instant" : "smooth" });
+}
+const goHit = e => GOTO.find(g => e.target.closest && e.target.closest(g[0]));
+document.addEventListener("click", e => { const g = goHit(e), y = scrollY; if (g) setTimeout(() => goTo(g, y), g[2]); }, true);
+document.addEventListener("keydown", e => { if ((e.key === "Enter" || e.key === " ") && !e.target.closest("button")) { const g = goHit(e), y = scrollY; if (g) setTimeout(() => goTo(g, y), g[2]); } }, true);
+
+</script></body></html>
