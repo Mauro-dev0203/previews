@@ -424,4 +424,15 @@ const t0 = iso(new Date()); $("arrive").min = t0; $("arrive").value = iso(day(t0
 let saved = DEFAULT_LANG; try { saved = localStorage.getItem(SLUG+"-lang") || DEFAULT_LANG; } catch (e) {}
 applyLang(T[saved] ? saved : DEFAULT_LANG);
 
+// A click on a room takes the visitor to it. Nothing moves if the room is already in full view.
+const GOTO = [["#cof .cf", "#track > :not([hidden])", 300]];
+function goTo([, sel], from) {
+  const el = document.querySelector(sel); if (!el || Math.abs(scrollY - from) > 4) return;
+  const r = el.getBoundingClientRect(), head = $("stick").offsetHeight + 12, room = innerHeight - head; if (r.top >= head && r.bottom <= innerHeight) return;
+  scrollTo({ top: scrollY + r.top - head - (r.height < room ? (room - r.height) / 2 : 0), behavior: still ? "instant" : "smooth" });
+}
+const goHit = e => GOTO.find(g => e.target.closest && e.target.closest(g[0]));
+document.addEventListener("click", e => { const g = goHit(e), y = scrollY; if (g) setTimeout(() => goTo(g, y), g[2]); }, true);
+document.addEventListener("keydown", e => { if ((e.key === "Enter" || e.key === " ") && !e.target.closest("button")) { const g = goHit(e), y = scrollY; if (g) setTimeout(() => goTo(g, y), g[2]); } }, true);
+
 </script></body></html>
