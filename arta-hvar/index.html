@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="hr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Arta Private Boat Tours (design concept)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://images.unsplash.com">
+<link href="https://fonts.googleapis.com/css2?family=Yeseva+One&family=Alegreya+Sans:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+:root { --bg: #fff; --card: #fff; --ink: #14302A; --soft: #4F6660; --line: #CFDBD5; --pale: #F1F5F2; --dark: #0C2622; --act: #7A1836; --act2: #982346; --on-act: #fff; --pick: #F7ECEF; --mark: #7A1836; --focus: #B08A2E; --r: 3px; --display: 'Yeseva One', Georgia, serif; --body: 'Alegreya Sans', system-ui, sans-serif; --dw: 400; }
+* { box-sizing: border-box; } [hidden] { display: none !important; }
+html { scroll-behavior: smooth; scroll-padding-top: 1rem; }
+body { margin: 0; color: var(--ink); background: var(--bg); font-family: var(--body); font-size: 1.08rem; line-height: 1.6; }
+img { display: block; max-width: 100%; } a { color: inherit; }
+:focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; }
+.wrap { width: min(1180px, 100% - 2.5rem); margin-inline: auto; }
+h1, h2, h3 { font-family: var(--display); font-weight: var(--dw); margin: 0; line-height: 1.08; text-wrap: balance; }
+h2 { font-size: clamp(2rem, 4.2vw, 3.3rem); max-width: 20ch; } h3 { font-size: 1.6rem; }
+.intro { color: var(--soft); max-width: 38rem; margin: 1rem 0 0; font-size: 1.14rem; }
+section { padding-block: clamp(4rem, 8vw, 6.5rem); }
+.btn { display: inline-flex; align-items: center; justify-content: center; min-height: 48px; font: inherit; font-weight: 600; text-decoration: none; text-align: center; border: 0; border-radius: var(--r); padding: .5rem 1.4rem; cursor: pointer; background: var(--act); color: var(--on-act); }
+.btn:hover { background: var(--act2); } .btn.line { background: transparent; color: inherit; box-shadow: inset 0 0 0 1.5px currentColor; }
+.btn:disabled { opacity: .45; cursor: not-allowed; }
+.todo { color: #5E4500; background: #FFF3CC; border: 1px dashed #C79A1B; border-radius: 3px; padding: 0 .35rem; font-size: .92em; }
+.concept { background: var(--dark); color: #DDE6EA; font-size: .86rem; line-height: 1.45; }
+.concept .wrap { display: flex; gap: 1rem; align-items: center; justify-content: space-between; padding-block: .45rem; }
+.langs { position: relative; } .langs button { display: flex; align-items: center; gap: .55rem; font: inherit; font-weight: 600; border: 0; cursor: pointer; }
+.langs svg { width: 24px; height: 16px; box-shadow: 0 0 0 1px rgba(0,0,0,.18); flex: none; display: block; } .langs .arrow { width: 12px; height: 8px; box-shadow: none; }
+.lang-now { color: inherit; background: rgba(255,255,255,.13); border-radius: var(--r); padding: .4rem .7rem; min-height: 36px; } .lang-now[aria-expanded="true"] .arrow { transform: rotate(180deg); }
+.lang-menu { position: absolute; right: 0; top: calc(100% + 6px); z-index: 30; min-width: 170px; background: #fff; border-radius: var(--r); padding: .3rem; box-shadow: 0 14px 36px rgba(0,0,0,.3); font-size: 1rem; }
+.lang-menu button { width: 100%; background: transparent; color: #1B2B3A; padding: .6rem .7rem; } .lang-menu button:hover, .lang-menu button[aria-current="true"] { background: #EDF2F5; }
+header.top .wrap { display: flex; align-items: center; justify-content: space-between; gap: 1rem 2rem; padding-block: 1.1rem; }
+.mark { text-decoration: none; font-family: var(--display); font-weight: var(--dw); font-size: 1.6rem; line-height: 1; }
+header nav { display: flex; gap: 1.6rem; align-items: center; font-weight: 500; } header nav a { text-decoration: none; } header nav a:not(.btn):hover { text-decoration: underline; text-underline-offset: .3em; }
+form.bar { display: grid; grid-template-columns: 1.7fr 1fr 1fr auto; gap: .9rem; align-items: end; }
+form.bar label { display: grid; gap: .3rem; font-size: .92rem; font-weight: 600; min-width: 0; }
+form.bar select, form.bar input { font: inherit; font-size: 1rem; color: #14222E; background: #fff; border: 1px solid var(--fline, #C8D3DA); border-radius: var(--r); height: 50px; padding: 0 .75rem; width: 100%; min-width: 0; }
+form.bar .btn { height: 50px; white-space: nowrap; }
+.msg { margin: .8rem 0 0; font-weight: 600; }
+.note { font-size: .9rem; color: var(--soft); margin: .8rem 0 0; }
+.results { background: var(--card); color: var(--ink); border: 1px solid var(--line); border-radius: var(--r); padding: 1.5rem; margin-top: 1.5rem; max-width: 880px; }
+.res-note { margin: .4rem 0 1rem; font-size: .97rem; color: var(--soft); }
+.rows { list-style: none; margin: 0; padding: 0; } .rows li { border-top: 1px solid var(--line); position: relative; }
+.rows input { position: absolute; opacity: 0; } .rows label { display: grid; grid-template-columns: 1fr auto; gap: .1rem 1rem; padding: .85rem .6rem .85rem 2.4rem; cursor: pointer; position: relative; }
+.rows label::before { content: ""; position: absolute; left: .55rem; top: 1.15rem; width: 18px; height: 18px; border-radius: 50%; border: 2px solid var(--mark); }
+.rows input:checked + label { background: var(--pick); } .rows input:checked + label::before { background: var(--mark); box-shadow: inset 0 0 0 3px var(--card); }
+.rows input:focus-visible + label { outline: 3px solid var(--focus); outline-offset: -3px; }
+.rows .meta { grid-column: 1; color: var(--soft); font-size: .98rem; line-height: 1.4; } .rows .n { grid-column: 2; grid-row: 1 / span 2; align-self: center; text-align: right; line-height: 1.35; }
+.rows .n b { font-size: 1.3rem; } .rows .n small { display: block; color: var(--soft); }
+.rows .off label { cursor: not-allowed; } .rows .off strong, .rows .off .n { opacity: .6; } .rows .off label::before { opacity: .35; }
+.sum { display: flex; flex-wrap: wrap; gap: .8rem 1.2rem; align-items: center; justify-content: space-between; border-top: 2px solid var(--ink); padding-top: 1rem; font-weight: 600; }
+.final { margin: 1rem 0 0; padding: .8rem 1rem; background: var(--pick); border-radius: var(--r); }
+.scroll { overflow-x: auto; margin-top: 1.8rem; border: 1px solid var(--line); border-radius: var(--r); background: var(--card); }
+table { border-collapse: separate; border-spacing: 0; width: 100%; font-size: 1rem; line-height: 1.45; }
+th, td { text-align: left; vertical-align: top; padding: .8rem .95rem; border-bottom: 1px solid var(--line); } tr > * + * { border-left: 1px solid var(--line); } tbody tr:last-child > * { border-bottom: 0; }
+thead > tr > * { background: var(--pale); font-weight: 700; } tbody th { font-weight: 600; position: sticky; left: 0; background: var(--card); z-index: 1; }
+footer { background: var(--dark); color: #C9D6DC; font-size: .97rem; } footer .wrap { padding-block: 2.6rem; display: flex; flex-wrap: wrap; gap: 1.5rem 4rem; justify-content: space-between; }
+footer strong { display: block; font-family: var(--display); font-weight: var(--dw); font-size: 1.7rem; color: #fff; margin-bottom: .4rem; line-height: 1.1; }
+.know { list-style: none; margin: 1.6rem 0 0; padding: 0; } .know li { padding: .75rem 0; border-top: 1px solid var(--line); }
+.btns { display: flex; flex-wrap: wrap; gap: .8rem; margin-top: 1.6rem; }
+@media (max-width: 900px) { form.bar { grid-template-columns: 1fr 1fr; } form.bar label:first-child, form.bar .btn { grid-column: 1 / -1; } }
+@media (max-width: 680px) { header nav a:not(.btn) { display: none; } .rows label { grid-template-columns: 1fr; } .rows .n { grid-column: 1; grid-row: auto; text-align: left; } .mark { font-size: 1.35rem; } }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+
+.hero { position: relative; isolation: isolate; color: #fff; min-height: min(90vh, 840px); display: flex; flex-direction: column; } .hero > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: -2; } .hero::before { content: ""; position: absolute; inset: 0; z-index: -1; } @media (max-width: 680px) { .hero { min-height: 640px; } }
+body { font-size: 1.2rem; line-height: 1.5; } .mark { font-size: 1.55rem; } h2 { line-height: 1.12; } .hero > img { object-position: 50% 74%; } .hero::before { background: linear-gradient(180deg, rgba(6,30,34,.58), rgba(6,30,34,.12) 36%, rgba(6,30,34,.1) 52%, rgba(6,30,34,.72)); } .hero .copy { margin-top: auto; padding-block: 12rem 7.6rem; } .hero h1 { font-size: clamp(3rem, 7vw, 6.3rem); line-height: 1; max-width: 14ch; } .hero p { font-size: 1.36rem; max-width: 34rem; margin: 1.3rem 0 0; line-height: 1.4; }
+.barbox { background: #fff; color: var(--ink); padding: 1.5rem; margin-top: -78px; position: relative; z-index: 2; }
+.barbox { border-radius: 4px; box-shadow: 0 24px 60px rgba(12,38,34,.28); }
+.under { position: relative; overflow: hidden; color: #fff; background: linear-gradient(180deg, #58B7BE, #227F93 26%, #0F5068 58%, #0A3349); padding-top: 0; margin-top: clamp(3.5rem,6vw,5.5rem); } .under .surf { display: block; width: 100%; height: 46px; margin-top: -1px; } .under .hd { padding-top: clamp(2.5rem,5vw,4.5rem); } .under .intro { color: #E3F3F4; } .ray { position: absolute; top: 40px; bottom: 30%; width: 150px; background: linear-gradient(180deg, rgba(255,255,255,.2), rgba(255,255,255,0)); transform: skewX(-16deg); pointer-events: none; animation: ray 9s ease-in-out infinite; } @keyframes ray { 50% { opacity: .35; } }
+.racks { position: relative; display: grid; grid-template-columns: 1fr 1fr; gap: 2.4rem 3rem; margin-top: 3.4rem; } .rack h3 { font-size: 1.75rem; line-height: 1.12; } .rack h3 small { display: block; font-family: var(--body); font-size: 1.12rem; color: #CBE5E8; margin-top: .35rem; } .cage { position: relative; display: grid; grid-template-columns: repeat(6, 1fr); gap: 0; margin-top: 4rem; padding: 0 0 12px; border: 5px solid #20323A; border-top-width: 0; border-radius: 0 0 6px 6px; } .cage::before { content: ""; position: absolute; inset: 42% -5px -5px; pointer-events: none; z-index: 2; background: repeating-linear-gradient(90deg, rgba(32,50,58,.92) 0 4px, #0000 4px calc((100% - 4px) / 6)), linear-gradient(#20323A, #20323A) 0 0 / 100% 6px no-repeat, linear-gradient(#20323A, #20323A) 0 55% / 100% 5px no-repeat; border-radius: 0 0 6px 6px; }
+.bt { border: 0; background: none; padding: 0 3px; cursor: pointer; transition: transform .45s cubic-bezier(.2,.9,.3,1.150); position: relative; } .bt svg { display: block; width: 100%; height: auto; max-width: 92px; margin-inline: auto; overflow: visible; } .bt:hover { transform: translateY(-12px); } .bt[aria-pressed="true"] { transform: translateY(-46px); z-index: 3; } .bt .gl { transition: opacity .3s; opacity: 0; } .bt[aria-pressed="true"] .gl { opacity: 1; }
+.label { position: relative; margin-top: 3rem; background: #FCFBF6; color: var(--ink); display: grid; grid-template-columns: 1fr 1.05fr; outline: 2px solid #C2A14D; outline-offset: -12px; border-radius: 3px; } .label img { width: 100%; height: 100%; min-height: 400px; object-fit: cover; padding: 24px 0 24px 24px; } .label .tx { padding: 3rem 3.2rem; text-align: center; align-self: center; } .label .yr { font-family: var(--display); color: #94721F; font-size: 1.3rem; } .label h3 { font-size: clamp(2.3rem, 4.6vw, 3.9rem); line-height: 1.02; margin-top: .6rem; } .label p { margin: 1rem auto 0; max-width: 27rem; } .label .ln { width: 90px; height: 2px; background: #C2A14D; margin: 1.3rem auto 0; } .label .pr { font-weight: 700; } .label .btns { justify-content: center; }
+.day .wrap { display: grid; grid-template-columns: 1fr 1.1fr; gap: 3rem 5rem; align-items: center; } .day img { width: 100%; height: 520px; object-fit: cover; } .day dl { margin: 1.8rem 0 0; } .day dl div { display: grid; grid-template-columns: 9.500rem 1fr; gap: 1rem; border-top: 1px solid var(--line); padding: .75rem 0; } .day dt { color: var(--soft); } .day dd { margin: 0; font-weight: 700; }
+.px { background: var(--pale); } .px table { min-width: 620px; font-size: 1.12rem; } .px thead th { font-family: var(--display); font-weight: 400; font-size: 1.3rem; }
+@media (max-width: 960px) { .racks, .day .wrap { grid-template-columns: minmax(0,1fr); } .label { grid-template-columns: minmax(0,1fr); } .label img { min-height: 0; height: 300px; padding: 20px 20px 0; } .label .tx { padding: 1.8rem 1.8rem 2.6rem; } }
+@media (max-width: 680px) { .cage { padding: 0 0 8px; margin-top: 3rem; } .bt { padding: 0 1px; } .bt[aria-pressed="true"] { transform: translateY(-28px); } .day img { height: 300px; } .mark { font-size: 1.16rem; max-width: 11rem; line-height: 1.15; } .label img { height: 230px; } }
+@media (prefers-reduced-motion: reduce) { .ray { animation: none; } .bt { transition: none; } }
+.cred { display: block; margin-top: .8rem; font-size: .84rem; line-height: 1.45; } .cred a { text-underline-offset: .2em; }
+.meet .wrap { display: grid; grid-template-columns: 1fr 1fr; gap: 3rem 5rem; } @media (max-width: 860px) { .meet .wrap { grid-template-columns: minmax(0,1fr); } } @media (max-width: 680px) { .barbox { padding: 1.1rem; margin-top: -54px; } }
+
+/* booking card: big day, photo of the tour, whole field is clickable */
+form.bar.pretty { grid-template-columns: 1.55fr 1.2fr .85fr auto; gap: 1rem; align-items: end; }
+form.bar.pretty label { display: grid; gap: .4rem; font-size: 1rem; font-weight: 500; color: var(--b-lab); min-width: 0; }
+.pretty .pick { position: relative; display: flex; align-items: center; gap: .85rem; height: 78px; padding: 0 1rem; background: var(--b-field); border: 1px solid var(--b-line); border-radius: var(--b-r); color: var(--b-ink); min-width: 0; }
+.pretty .pick:hover { border-color: var(--b-ink); } .pretty .pick:focus-within { outline: 3px solid var(--b-focus); outline-offset: 2px; }
+.pretty .pick b { font-family: var(--display); font-weight: var(--b-w); font-size: var(--b-size, 2.9rem); line-height: 1; min-width: 1.1em; font-variant-numeric: lining-nums; color: var(--b-num, var(--b-ink)); }
+.pretty .pick i { font-style: normal; flex: 1; min-width: 0; font-size: 1.08rem; font-weight: 600; line-height: 1.25; }
+.pretty .pick i span { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; }
+.pretty .pick i small { display: block; font-size: .95rem; font-weight: 400; color: var(--b-lab); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.pretty .pick img { width: 62px; height: 58px; object-fit: cover; border-radius: var(--b-ri); flex: none; margin-left: -.35rem; }
+.pretty .pick svg { width: 20px; height: 20px; flex: none; }
+form.bar.pretty .pick select, form.bar.pretty .pick input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; padding: 0; opacity: 0; cursor: pointer; font-size: 16px; }
+form.bar.pretty .btn { height: 78px; padding-inline: 1.7rem; font-size: 1.05rem; border-radius: var(--b-r); }
+@media (max-width: 1080px) { form.bar.pretty { grid-template-columns: 1fr 1fr; } form.bar.pretty label:first-child, form.bar.pretty .btn { grid-column: auto; } }
+@media (max-width: 680px) { form.bar.pretty { gap: .8rem; } form.bar.pretty label:first-child, form.bar.pretty .btn { grid-column: 1 / -1; } form.bar.pretty .btn { height: 60px; } .pretty .pick { height: 72px; padding: 0 .75rem; gap: .55rem; } .pretty .pick b { font-size: calc(var(--b-size, 2.9rem) * .78); } .pretty .pick i { font-size: 1rem; } .pretty .pick i small { font-size: .9rem; } .pretty label:not(:first-child) .pick svg { display: none; } }
+
+.pretty { --b-lab: #55655F; --b-field: #F1F5F2; --b-line: transparent; --b-r: 3px; --b-ri: 2px; --b-ink: #14302A; --b-num: #7A1836; --b-focus: #B08A2E; --b-w: 400; --b-size: 3.2rem; }
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>    <!-- Flags -->
+    <symbol id="fl-hr" viewBox="0 0 30 20"><rect width="30" height="20" fill="#171796"/><rect width="30" height="13.33" fill="#fff"/><rect width="30" height="6.67" fill="#FF0000"/><g transform="translate(12 4.5)"><path d="M0 0 H6 V5 Q6 8.5 3 9.5 Q0 8.5 0 5 Z" fill="#fff" stroke="#FF0000" stroke-width=".4"/><g fill="#FF0000"><rect x="0" y="0" width="1.5" height="1.5"/><rect x="3" y="0" width="1.5" height="1.5"/><rect x="1.5" y="1.5" width="1.5" height="1.5"/><rect x="4.5" y="1.5" width="1.5" height="1.5"/><rect x="0" y="3" width="1.5" height="1.5"/><rect x="3" y="3" width="1.5" height="1.5"/><rect x="1.5" y="4.5" width="1.5" height="1.5"/><rect x="4.5" y="4.5" width="1.5" height="1.5"/><rect x="0" y="6" width="1.5" height="1.5"/><rect x="3" y="6" width="1.5" height="1.5"/><rect x="1.5" y="7.5" width="1.5" height="1.5"/></g></g></symbol>
+    <symbol id="fl-gb" viewBox="0 0 60 30"><clipPath id="gbc"><path d="M0 0 V30 H60 V0 Z"/></clipPath><clipPath id="gbt"><path d="M30 15 H60 V30 Z V30 H0 Z H0 V0 Z V0 H60 Z"/></clipPath><g clip-path="url(#gbc)"><path d="M0 0 V30 H60 V0 Z" fill="#012169"/><path d="M0 0 L60 30 M60 0 L0 30" stroke="#fff" stroke-width="6"/><path d="M0 0 L60 30 M60 0 L0 30" clip-path="url(#gbt)" stroke="#C8102E" stroke-width="4"/><path d="M30 0 V30 M0 15 H60" stroke="#fff" stroke-width="10"/><path d="M30 0 V30 M0 15 H60" stroke="#C8102E" stroke-width="6"/></g></symbol>
+    <symbol id="fl-de" viewBox="0 0 5 3"><rect width="5" height="3" fill="#FFCE00"/><rect width="5" height="2" fill="#DD0000"/><rect width="5" height="1" fill="#000"/></symbol>
+</defs></svg>
+<div class="concept" role="note"><div class="wrap"><span data-i18n="concept"></span><div class="langs" id="langs"><button type="button" class="lang-now" id="langNow" aria-expanded="false" aria-controls="langMenu" aria-label="Jezik / Language"><span id="langFlag"></span><span id="langCode"></span><svg class="arrow" viewBox="0 0 12 8" aria-hidden="true"><path d="M1.5 1.5 6 6l4.5-4.5" fill="none" stroke="currentColor" stroke-width="2"/></svg></button><div class="lang-menu" id="langMenu" hidden><button type="button" data-lang="hr" lang="hr"><svg aria-hidden="true"><use href="#fl-hr"/></svg>Hrvatski</button><button type="button" data-lang="en" lang="en"><svg aria-hidden="true" viewBox="0 0 60 30" preserveAspectRatio="none"><use href="#fl-gb"/></svg>English</button></div></div></div></div>
+<div class="hero" id="top"><img data-photo="hero" data-w="1920" alt="" fetchpriority="high">
+<header class="top"><div class="wrap"><a class="mark" href="#top">Arta Private Boat Tours</a><nav aria-label="Main"><a href="#boce" data-i18n="nT"></a><a href="#dan" data-i18n="nD"></a><a href="#cijene" data-i18n="nP"></a><a class="btn" href="#bar" data-i18n="book"></a></nav></div></header>
+<div class="wrap copy"><h1 data-i18n="h1"></h1><p data-i18n="lede"></p></div></div>
+<main><div class="wrap"><div class="barbox"><form class="bar" id="bar" novalidate><label><span data-i18n="tourL"></span><select id="tourSel"></select></label><label><span data-i18n="dayL"></span><input type="date" id="day"></label><label><span data-i18n="peopleL"></span><select id="people"></select></label><button type="submit" class="btn" data-i18n="checkBtn"></button></form><p class="msg" id="msg" role="alert" hidden></p></div><p class="note" data-i18n="photoNote"></p><div class="results" id="results" hidden><h3 id="resHead"></h3><p class="res-note" data-i18n="resNote"></p><ul class="rows" id="rows"></ul><div class="sum"><span id="status" aria-live="polite"></span><button type="button" class="btn" id="cont" data-i18n="contBtn"></button></div><p class="final" id="final" hidden data-i18n="final"></p></div></div>
+<section class="under" id="boce"><svg class="surf" viewBox="0 0 1200 46" preserveAspectRatio="none" aria-hidden="true"><path d="M0 0h1200v18c-60 22-120 22-180 4s-140-18-210 4-150 20-210 0-130-22-200 0-140 20-200 2S70 8 0 26z" fill="#fff"/></svg><i class="ray" style="left:12%"></i><i class="ray" style="left:46%;animation-delay:-3s;width:90px"></i><i class="ray" style="left:78%;animation-delay:-6s"></i>
+<div class="wrap hd"><h2 data-i18n="cT"></h2><p class="intro" data-i18n="cP"></p><div class="racks" id="racks"></div><div class="label" id="label" aria-live="polite"></div></div></section>
+<section class="day" id="dan"><div class="wrap"><img data-photo="boat" data-w="1200" alt="" loading="lazy"><div><h2 data-i18n="bT"></h2><p class="intro" data-i18n="bP"></p><dl id="spec"></dl></div></div></section>
+<section class="px" id="cijene"><div class="wrap"><h2 data-i18n="pT"></h2><p class="intro" data-i18n="pP"></p><div class="scroll" tabindex="0" role="region" aria-label="Cijene / Prices"><table><thead id="ch"></thead><tbody id="cb"></tbody></table></div><p class="note" data-i18n="pN"></p></div></section>
+<section class="meet"><div class="wrap"><div><h2 data-i18n="wT"></h2><p class="intro">Domovinskog rata 37, 21450 Hvar<br>+385 91 502 5312<br>barbaricprosper28@gmail.com</p><div class="btns"><a class="btn" data-wa href="#" data-i18n="waBtn"></a><a class="btn line" data-maps href="#" data-i18n="mapsBtn"></a></div><p class="note" data-i18n="gNote"></p></div><div><h2 data-i18n="kT"></h2><ul class="know" id="know"></ul></div></div></section>
+</main>
+<footer><div class="wrap"><div><strong>Arta Private Boat Tours</strong>Domovinskog rata 37, 21450 Hvar<br>+385 91 502 5312</div><div style="max-width:32rem"><span data-i18n="concept"></span> <span data-i18n="photoNote"></span><span class="cred">Wikimedia Commons: <a href="https://commons.wikimedia.org/wiki/File:Sveta_Nedilja_Plenkovi%C4%87_i_misto.jpg">Ante Pletikosić</a> (<a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>), <a href="https://commons.wikimedia.org/wiki/File:Inside_the_Blue_Cave_on_Bisevo_island%2C_Croatia_%2848693429148%29.jpg">dronepicr</a> (<a href="https://creativecommons.org/licenses/by/2.0/">CC BY 2.0</a>), <a href="https://commons.wikimedia.org/wiki/File:ST._NEDJELJA_-_panoramio.jpg">Dejan Sekuloski</a> (<a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a>), <a href="https://commons.wikimedia.org/wiki/File:Hvar_Zorace_-_panoramio_%283%29.jpg">Dejan Sekuloski</a> (<a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a>), <a href="https://commons.wikimedia.org/wiki/File:PALMI%C5%BDANA_-_panoramio.jpg">sanja mm</a> (<a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a>), <a href="https://commons.wikimedia.org/wiki/File:Mlini_beach_-_panoramio_%281%29.jpg">Dejan Sekuloski</a> (<a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a>), <a href="https://commons.wikimedia.org/wiki/File:Blue_waters_in_the_Blue_Cave_on_Bisevo_island%2C_Croatia_%2848693801416%29.jpg">dronepicr</a> (<a href="https://creativecommons.org/licenses/by/2.0/">CC BY 2.0</a>), <a href="https://commons.wikimedia.org/wiki/File:Aerial_view_of_the_Adriatic_Sea_at_Stiniva_Bay_on_Vis_island_in_Croatia_%2848608804397%29.jpg">dronepicr</a> (<a href="https://creativecommons.org/licenses/by/2.0/">CC BY 2.0</a>), <a href="https://commons.wikimedia.org/wiki/File:Vis_Ravnik_green_cave_-_panoramio_%282%29.jpg">Dejan Sekuloski</a> (<a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a>), <a href="https://commons.wikimedia.org/wiki/File:Blue_lagoon_at_Budikovac_island_in_Croatia_%2848608643361%29.jpg">dronepicr</a> (<a href="https://creativecommons.org/licenses/by/2.0/">CC BY 2.0</a>).</span></div></div></footer>
+<script>
+const SLUG = "arta-hvar", NAME = "Arta Private Boat Tours", WA = "385915025312";
+const MAPS_URL = "https://maps.google.com/maps?cid=11499910144594842465";
+const PHOTOS = { hero: "W:9/91/Sveta_Nedilja_Plenkovi%C4%87_i_misto.jpg", boat: "1786476433098-36d18564d8d1", rr: "1668888649538-078d73949455", bc: "W:0/09/Inside_the_Blue_Cave_on_Bisevo_island%2C_Croatia_%2848693429148%29.jpg", red: "1668888649538-078d73949455", ned: "W:8/81/ST._NEDJELJA_-_panoramio.jpg", zar: "W:2/24/Hvar_Zorace_-_panoramio_%283%29.jpg", mil: "1731080647222-407d6cf5fe30", palm: "W:7/7e/PALMI%C5%BDANA_-_panoramio.jpg", mli: "W:3/39/Mlini_beach_-_panoramio_%281%29.jpg", blue: "W:b/bc/Blue_waters_in_the_Blue_Cave_on_Bisevo_island%2C_Croatia_%2848693801416%29.jpg", sti: "W:e/e8/Aerial_view_of_the_Adriatic_Sea_at_Stiniva_Bay_on_Vis_island_in_Croatia_%2848608804397%29.jpg", grn: "W:3/38/Vis_Ravnik_green_cave_-_panoramio_%282%29.jpg", bud: "W:d/d2/Blue_lagoon_at_Budikovac_island_in_Croatia_%2848608643361%29.jpg" };
+const T = {
+  hr: { photoNote: "Fotografije su primjer (Wikimedia Commons i Unsplash). Na pravoj stranici koriste se vaše fotografije.", nT: "Izleti", nD: "Brod", nP: "Cijene", h1: "Južna strana Hvara, uz čašu iz mora", lede: "Obiteljski izleti brodom od 2019. Samo vi, naš skiper i obala koju znamo napamet.", checkBtn: "Provjeri dan", off: "Nema polaska",
+    resNote: "Primjer: slobodni termini ovdje su izmišljeni. Na pravoj stranici dolaze iz vašeg kalendara.", choose: "Odaberite dan.", big: c => `Prima najviše ${c} osoba`, whole: "za cijeli brod", from: "od", hrs: "cijeli dan",
+    cT: "Dvanaest boca, dvanaest stajanja", cP: "Kod Svete Nedjelje vino plavac mali odležava u moru. Izvucite bocu i pročitajte etiketu: na svakoj je jedno stajanje.", go: "Rezerviraj ovaj izlet", nx: "Sljedeća boca", no: "Boca br.", on: x => `Stajanje na izletu ${x}`,
+    bT: "Speeder 680, dan po mjeri", bP: "Brod je obnovljen 2025. i ima dva sunčališta, tendu i tuš za nakon kupanja.", spec: [["Duljina", "6,8 m"], ["Gostiju", "do 7"], ["Motor", "Honda, 150 KS"], ["U cijeni", "Skiper, gorivo, piće, maske i dihalice"], ["Na brodu", "Sanduk s ledom, zvučnik, USB i 220 V, tuš"]],
+    pT: "Dva izleta, cijena za cijeli brod", pP: "Oba izleta traju od 10 do 18 sati. Cijena ovisi o datumu.", rows: [["Stajanja", "Crvene stijene, Sveta Nedjelja, Velo Zaraće, Mala Milna, Palmižana, Mlini", "Modra špilja, Stiniva, Zelena špilja, Budikovac, Palmižana, Mlini"], ["Cijena broda", "PR", "PB"], ["Plaća se na licu mjesta", "Ručak, kušanje vina", "Ručak, ulaznica za Modru špilju 18 do 24 €"], ["Za koga", "Mirno more, plivanje i vino", "Otvoreno more i poznate špilje"]], pN: "Početne cijene su s platforme na kojoj ste sada u ponudi, svibanj 2027. [Vaše cijene potvrđujete vi]",
+    wT: "Polazak iz Hvara", kT: "Dobro je znati", know: ["Ukrcaj je u luci Hvar ili prema dogovoru.", "Dođite 10 do 15 minuta prije polaska.", "Prsluka za djecu imamo u svim veličinama.", "Ako more nije sigurno, mijenjamo rutu ili birate novi datum.", "Stol za ručak možemo rezervirati unaprijed."] },
+  en: { photoNote: "Photos are examples (Wikimedia Commons and Unsplash). The live site uses your own photos.", nT: "Trips", nD: "The boat", nP: "Prices", h1: "Hvar’s south coast, with a glass from the sea", lede: "Family boat trips since 2019. Just you, our skipper and a coast we know by heart.", checkBtn: "Check a day", off: "No departure",
+    resNote: "Example: free dates here are made up. On the live site they come from your calendar.", choose: "Choose a day.", big: c => `Takes ${c} people at most`, whole: "for the whole boat", from: "from", hrs: "full day",
+    cT: "Twelve bottles, twelve stops", cP: "At Sveta Nedjelja, Plavac Mali wine ages in the sea. Pull out a bottle and read the label: each one is a stop.", go: "Book this trip", nx: "Next bottle", no: "Bottle no.", on: x => `A stop on the ${x} trip`,
+    bT: "Speeder 680, a day made to measure", bP: "The boat was refitted in 2025, with two sun decks, a shade and a shower for after the swim.", spec: [["Length", "6.8 m"], ["Guests", "up to 7"], ["Engine", "Honda, 150 hp"], ["Included", "Skipper, fuel, drinks, masks and snorkels"], ["On board", "Ice box, speaker, USB and 220 V, shower"]],
+    pT: "Two trips, priced for the whole boat", pP: "Both trips run from 10:00 to 18:00. The price depends on the date.", rows: [["Stops", "Red Rocks, Sveta Nedjelja, Velo Zaraće, Mala Milna, Palmižana, Mlini", "Blue Cave, Stiniva, Green Cave, Budikovac, Palmižana, Mlini"], ["Boat price", "PR", "PB"], ["Paid on the day", "Lunch, wine tasting", "Lunch, Blue Cave ticket €18 to €24"], ["Best for", "Calm water, swimming and wine", "Open sea and the famous caves"]], pN: "Starting prices come from the platform that lists you today, May 2027. [You confirm your own prices]",
+    wT: "Leaving from Hvar town", kT: "Good to know", know: ["Boarding is in Hvar harbour or where we agree.", "Please come 10 to 15 minutes before we leave.", "We have life jackets for children in every size.", "If the sea is not safe, we change the route or you choose a new date.", "We can book your lunch table in advance."] }
+};
+// Facts: the company's page on the booking platform (December 2026). Free dates are made up.
+const B = (hr, en) => ({ hr, en }), tdo = s => String(s).replace(/\[[^\]]+\]/g, m => `<span class="todo">${m}</span>`);
+const li = a => a.map(x => `<li>${tdo(x)}</li>`).join("");
+const shift = k => { const d = new Date($("day").value + "T12:00:00"); d.setDate(d.getDate() + k); return d; };
+const dayName = d => { const s = d.toLocaleDateString(T[lang].loc, { weekday: "long", day: "numeric", month: "long" }); return s[0].toUpperCase() + s.slice(1); };
+const tbl = (h, r) => { $("ch").innerHTML = `<tr>${h.map((x, i) => i ? `<th scope="col">${x}</th>` : "<td></td>").join("")}</tr>`; $("cb").innerHTML = r.map(q => `<tr>${q.map((x, i) => i ? `<td>${tdo(x)}</td>` : `<th scope="row">${x}</th>`).join("")}</tr>`).join(""); };
+const days = (n, p, h, base) => [0, 1, 2].map(k => { const L = T[lang], d = shift(k), s = base[(d.getDate() + d.getMonth()) % 7], q = typeof p === "function" ? p(d) : p; if (!q) return { id: "d" + k, title: dayName(d), meta: L.off, off: true, note: "" }; return { id: "d" + k, title: dayName(d), meta: `${h}, ${s ? L.seats(s) : L.sold.toLowerCase()}`, off: s < n, note: s < n ? (s ? L.few : "") : `<b>${eur(q * n)}</b><small>${eur(q)} × ${n}</small>`, sum: `${dayName(d)}, ${eur(q * n)}` }; });
+const own = (n, cap, p, h, base) => [0, 1, 2].map(k => { const L = T[lang], d = shift(k), s = base[(d.getDate() + d.getMonth()) % 7], big = n > cap, q = typeof p === "function" ? p(d) : p; if (!q) return { id: "w" + k, title: dayName(d), meta: L.off, off: true, note: "" }; return { id: "w" + k, title: dayName(d), meta: s ? h : L.sold.toLowerCase(), off: !s || big, note: big ? L.big(cap) : s ? `<b>${typeof q === "number" ? eur(q) : q}</b><small>${L.whole}</small>` : "", sum: `${dayName(d)}, ${typeof q === "number" ? eur(q) : q}` }; });
+// three days from the chosen one; q is a price for the whole boat, or a placeholder text
+const boatRows = (n, cap, q, h, base) => [0, 1, 2].map(k => { const L = T[lang], d = shift(k), s = base[(d.getDate() + d.getMonth()) % 7], big = n > cap, num = typeof q === "number"; return { id: "b" + k, title: dayName(d), meta: s ? h : L.sold.toLowerCase(), off: !s || big, note: big ? L.big(cap) : s ? (num ? `<b>${L.from} ${eur(q)}</b><small>${L.whole}</small>` : tdo(q)) : "", sum: num ? `${dayName(d)}, ${L.from} ${eur(q)}` : dayName(d) }; });
+const TOURS = [
+  { id: "rr", t: B("Crvene stijene i Pakleni otoci", "Red Rocks and Pakleni islands"), h: B("10:00 – 18:00", "10:00 – 18:00"), p: 390, g: ["#5B1A2B", "#8E2B45", "#3B0F1B"], s: ["red", "ned", "zar", "mil", "palm", "mli"], m: ["1 h", "1 h", "45 min", "90 min", "90 min", "45 min"] },
+  { id: "bc", t: B("Modra i Zelena špilja, Vis", "Blue and Green Cave, Vis"), h: B("10:00 – 18:00", "10:00 – 18:00"), p: 530, g: ["#17553F", "#2C8A66", "#0C3527"], s: ["blue", "sti", "grn", "bud", "palm", "mli"], m: ["45 min", "1 h", "30 min", "90 min", "90 min", "45 min"] }];
+const S = {
+  red: [B("Crvene stijene", "Red Rocks"), B("Crvene litice koje padaju ravno u tirkiz. Sidrimo ispod njih, a hrabri skaču.", "Red cliffs that fall straight into turquoise. We anchor below them and the brave ones jump.")], ned: [B("Sveta Nedjelja", "Sveta Nedjelja"), B("Podmorski vinski podrum. Razgledavanje je besplatno, a kušanje se plaća u vinariji.", "The undersea wine cellar. Stepping in is free, and tastings are paid at the winery.")], zar: [B("Velo Zaraće", "Velo Zaraće"), B("Dvije šljunčane uvale pod istom stijenom. Od jedne do druge se pliva.", "Two pebble coves under the same cliff. You swim from one to the other.")], mil: [B("Mala Milna", "Mala Milna"), B("Plitka uvala s pješčanim dnom, zaklonjena od vjetra. Iznad plaže možete ručati.", "A shallow bay with a sandy bottom, sheltered from the wind. You can have lunch above the beach.")], palm: [B("Palmižana", "Palmižana"), B("Borovi, botanički vrt i poznate konobe na Paklenim otocima.", "Pines, a botanical garden and well-known taverns in the Pakleni islands.")], mli: [B("Mlini", "Mlini"), B("Mirna voda, sitni šljunak i zadnje kupanje dana.", "Calm water, fine pebbles and the last swim of the day.")],
+  blue: [B("Modra špilja", "Blue Cave"), B("Sat vremena otvorenog mora do Biševa, a onda malim čamcem u plavo svjetlo.", "An hour of open sea to Biševo, then a small boat into the blue light.")], sti: [B("Stiniva", "Stiniva"), B("Uski prolaz između dviju stijena i skrivena plaža iza njega.", "A narrow gap between two walls of rock, with a hidden beach behind it.")], grn: [B("Zelena špilja", "Green Cave"), B("Na otočiću Ravniku. Svjetlo ulazi kroz strop i more postaje smaragdno.", "On the islet of Ravnik. Light comes through the roof and turns the sea emerald.")], bud: [B("Budikovac", "Budikovac"), B("Plava laguna s pješčanim dnom, najbolja za ronjenje na dah.", "A blue lagoon with a sandy bottom, best for snorkelling.")] };
+const tourOptions = () => TOURS.map(x => [x.id, x.t[lang]]);
+function getRows(n, id) { const x = TOURS.find(q => q.id === id); return boatRows(n, 7, x.p, x.h[lang], [1, 1, 0, 1, 1, 0, 1]); }
+let cur = 0, at = 1;
+const seed = n => { let s = n * 9301 + 49297; return () => (s = (s * 9301 + 49297) % 233280) / 233280; };
+const bottle = (g, n, k) => { const r = seed(k + 7); let b = ""; for (let i = 0; i < 15; i++) { const low = i < 9, x = low ? 16 + r() * 68 : 40 + r() * 20, y = low ? 226 + r() * 78 : 40 + r() * 66, z = 3 + r() * 6; b += `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${z.toFixed(1)}" fill="${["#E9E4D6", "#CFC7B4", "#B9C4BD"][i % 3]}"/><circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${(z * .4).toFixed(1)}" fill="#7C7766"/>`; } return `<svg viewBox="0 0 100 316" aria-hidden="true"><path class="gl" d="M50 6v300" stroke="#FFE9A8" stroke-opacity=".55" stroke-width="96" stroke-linecap="round" style="filter:blur(14px)"/><path d="M38 8h24v78c0 20 28 26 28 62v152c0 6-4 10-10 10H20c-6 0-10-4-10-10V148c0-36 28-42 28-62z" fill="${g[0]}"/><path d="M42 30v58c0 24-24 30-24 62v140" fill="none" stroke="${g[1]}" stroke-width="7" stroke-linecap="round"/><path d="M82 160v136" stroke="${g[2]}" stroke-width="8" stroke-linecap="round"/><path d="M36 4h28v46c-6 5-10-2-14 3s-9 2-14-2z" fill="#C2A14D"/><path d="M36 4h28v8H36z" fill="#E2C67E"/><path d="M12 162h76v56H12z" fill="#FCFBF6"/><path d="M16 166h68v48H16z" fill="none" stroke="#C2A14D" stroke-width="2"/><text x="50" y="203" text-anchor="middle" font-size="36" style="font-family:var(--display);fill:#14302A">${n}</text>${b}</svg>`; };
+function draw(t, i) {
+  cur = t; at = i; const L = T[lang], x = TOURS[t], q = S[x.s[i]]; document.querySelectorAll(".bt").forEach(b => b.setAttribute("aria-pressed", String(+b.dataset.t === t && +b.dataset.i === i)));
+  $("label").innerHTML = `${pic(x.s[i], 960)}<div class="tx"><div class="yr">${L.no} ${t * 6 + i + 1}</div><h3>${q[0][lang]}</h3><p>${q[1][lang]}</p><div class="ln"></div><p class="pr">${x.m[i]}</p><p>${L.on(x.t[lang])}, ${L.from} ${eur(x.p)}</p><div class="btns"><a class="btn" href="#bar" data-tour="${x.id}">${L.go}</a><button type="button" class="btn line" id="nx">${L.nx}</button></div></div>`;
+  $("nx").onclick = () => { const n = (t * 6 + i + 1) % 12; draw(Math.floor(n / 6), n % 6); }; hook();
+}
+function render() {
+  const L = T[lang];
+  $("racks").innerHTML = TOURS.map((x, t) => `<div class="rack"><h3>${x.t[lang]}<small>${x.h[lang]}, ${L.from} ${eur(x.p)} ${L.whole}</small></h3><div class="cage">${x.s.map((s, i) => `<button type="button" class="bt" data-t="${t}" data-i="${i}" aria-label="${S[s][0][lang]}">${bottle(x.g, t * 6 + i + 1, t * 6 + i)}</button>`).join("")}</div></div>`).join("");
+  document.querySelectorAll(".bt").forEach(b => b.onclick = () => draw(+b.dataset.t, +b.dataset.i));
+  $("spec").innerHTML = L.spec.map(([a, b]) => `<div><dt>${a}</dt><dd>${b}</dd></div>`).join(""); $("know").innerHTML = li(L.know);
+  tbl(["", ...TOURS.map(x => x.t[lang])], L.rows.map(r => r.map(c => c === "PR" ? `<b>${L.from} ${eur(390)}</b>` : c === "PB" ? `<b>${L.from} ${eur(530)}</b>` : c))); draw(cur, at);
+}
+const AUTHOR = "Mauro Nicolau Rossi, Rossi Tech", DEFAULT_LANG = "hr"; // concept opens in the country's language; the final site opens in English
+const $ = id => document.getElementById(id), L2 = (hr, en) => ({ hr, en });
+const pl = (n, a, b, c) => { const x = n % 10, y = n % 100; return x === 1 && y !== 11 ? a : x >= 2 && x <= 4 && (y < 12 || y > 14) ? b : c; };
+const COMMON = {
+  hr: { concept: `Dizajnerski koncept za ${NAME}. Autor koncepta: ${AUTHOR}. Ovo nije službena web stranica ${NAME}.`, photoNote: "Fotografije su ilustrativne (Unsplash). Na pravoj stranici koriste se vaše fotografije.",
+    book: "Rezerviraj", tourL: "Izlet", dayL: "Datum", peopleL: "Osobe", needDay: "Odaberite datum izleta.", peopleN: n => `${n} ${pl(n, "osoba", "osobe", "osoba")}`,
+    seats: n => `slobodnih mjesta: ${n}`, sold: "Popunjeno za taj dan", few: "Premalo mjesta za vašu grupu", contBtn: "Nastavi na podatke gosta", final: "Pregled koncepta: u ovom koraku gost upisuje svoje podatke i potvrđuje rezervaciju. Ništa nije poslano.",
+    resHead: (d, n) => `${d}, ${n} ${pl(n, "osoba", "osobe", "osoba")}`, chosen: s => `Odabrano: ${s}`, waBtn: "Pišite na WhatsApp", mapsBtn: "Otvori kartu", gNote: "Karta se otvara na Googleu, koji pritom može postaviti kolačiće.", loc: "hr-HR" },
+  en: { concept: `Design concept for ${NAME}, prepared by ${AUTHOR}. This is not the official website of ${NAME}.`, photoNote: "Photos are illustrative (Unsplash). The live site uses your own photos.",
+    book: "Book", tourL: "Tour", dayL: "Date", peopleL: "People", needDay: "Please choose a date for your tour.", peopleN: n => `${n} ${n === 1 ? "person" : "people"}`,
+    seats: n => `${n} ${n === 1 ? "seat" : "seats"} left`, sold: "Fully booked that day", few: "Not enough seats for your group", contBtn: "Continue to guest details", final: "Concept preview: at this step the guest enters their details and confirms the booking. Nothing was sent.",
+    resHead: (d, n) => `${d}, ${n} ${n === 1 ? "person" : "people"}`, chosen: s => `Chosen: ${s}`, waBtn: "Message on WhatsApp", mapsBtn: "Open the map", gNote: "The map opens on Google, which may set cookies.", loc: "en-GB" }
+};
+for (const l of ["hr", "en"]) T[l] = { ...COMMON[l], ...T[l] };
+let lang = DEFAULT_LANG, pick = null;
+const eur = n => { const s = n.toLocaleString(T[lang].loc, { maximumFractionDigits: 0 }); return lang === "en" ? `€${s}` : `${s} €`; };
+const ph = s => s[0] === "[" ? `<span class="todo">${s}</span>` : s;
+// a photo is an Unsplash id, or "W:<path>" for a photo on Wikimedia Commons (credited in the footer)
+const WS = [330, 500, 960, 1280, 1920], wsz = n => WS.find(x => x >= n) || 1920, purl = (k, n) => { const p = String(PHOTOS[k]); return p.startsWith("W:") ? `https://upload.wikimedia.org/wikipedia/commons/thumb/${p.slice(2)}/${wsz(n)}px-${p.split("/").pop()}` : `https://images.unsplash.com/photo-${p}?auto=format&fit=crop&w=${n}&q=72`; };
+const setPhoto = el => { const w = +el.dataset.w, c = String(PHOTOS[el.dataset.photo]).startsWith("W:"), a = c ? wsz(w / 2) : w / 2, b = c ? wsz(w) : w, u = n => purl(el.dataset.photo, n); el.sizes = el.dataset.sizes || (w >= 1600 ? "100vw" : "(max-width: 680px) 92vw, 600px"); el.srcset = a === b ? `${u(b)} ${b}w` : `${u(a)} ${a}w, ${u(b)} ${b}w`; el.src = u(b); };
+const pic = (k, w = 1000) => `<img data-photo="${k}" data-w="${w}" alt="" loading="lazy">`;
+function results() {
+  const L = T[lang], n = +$("people").value, d = new Date($("day").value + "T12:00:00").toLocaleDateString(L.loc, { weekday: "long", day: "numeric", month: "long" });
+  $("resHead").textContent = L.resHead(d[0].toUpperCase() + d.slice(1), n);
+  const rows = getRows(n, $("tourSel").value);
+  if (pick === null || rows.every(r => r.id !== pick || r.off)) pick = rows.filter(r => !r.off).length === 1 ? rows.find(r => !r.off).id : null;
+  $("rows").innerHTML = rows.map(r => `<li class="${r.off ? "off" : ""}"><input type="radio" name="pick" id="r-${r.id}" value="${r.id}"${r.off ? " disabled" : ""}${pick === r.id ? " checked" : ""}><label for="r-${r.id}"><strong>${r.title}</strong><span class="meta">${r.meta}</span><span class="n">${r.note}</span></label></li>`).join("");
+  document.querySelectorAll("#rows input").forEach(i => i.onchange = () => { pick = i.value; sum(rows); }); sum(rows);
+}
+function sum(rows) { const r = rows.find(x => x.id === pick); $("status").textContent = r ? T[lang].chosen(r.sum || r.title) : T[lang].choose; $("cont").disabled = !r; $("final").hidden = true; }
+function applyLang(n) {
+  lang = n; document.documentElement.lang = n; const L = T[n];
+  document.querySelectorAll("[data-i18n]").forEach(el => { if (!(el.dataset.i18n in L)) console.error("missing " + el.dataset.i18n); el.innerHTML = String(L[el.dataset.i18n]).replace(/\[[^\]]+\]/g, m => `<span class="todo">${m}</span>`); });
+  const t = $("tourSel").value, p = $("people").value || 2;
+  $("tourSel").innerHTML = tourOptions().map(([v, x]) => `<option value="${v}">${x}</option>`).join(""); if (t) $("tourSel").value = t;
+  $("people").innerHTML = [...Array(12)].map((_, i) => `<option value="${i + 1}">${L.peopleN(i + 1)}</option>`).join(""); $("people").value = p;
+  render(); hook();
+  document.querySelectorAll("#langMenu button").forEach(b => { b.setAttribute("aria-current", String(b.dataset.lang === n)); if (b.dataset.lang === n) $("langFlag").innerHTML = b.querySelector("svg").outerHTML; });
+  $("langCode").textContent = n.toUpperCase(); $("msg").hidden = true; if (!$("results").hidden) results();
+  try { localStorage.setItem(SLUG + "-lang", n); } catch (e) {}
+}
+function hook() {
+  document.querySelectorAll("img[data-photo]:not([src])").forEach(setPhoto);
+  document.querySelectorAll("[data-tour]").forEach(a => a.onclick = () => { $("tourSel").value = a.dataset.tour; pick = null; if (!$("results").hidden) results(); });
+  document.querySelectorAll("[data-maps]").forEach(a => { a.href = MAPS_URL; a.target = "_blank"; a.rel = "noopener"; });
+  document.querySelectorAll("[data-wa]").forEach(a => { a.href = "https://wa.me/" + WA; a.target = "_blank"; a.rel = "noopener"; });
+}
+const menu = o => { $("langMenu").hidden = !o; $("langNow").setAttribute("aria-expanded", String(o)); };
+$("langNow").addEventListener("click", () => menu($("langMenu").hidden));
+document.querySelectorAll("#langMenu button").forEach(b => b.addEventListener("click", () => { applyLang(b.dataset.lang); menu(false); $("langNow").focus(); }));
+document.addEventListener("click", e => { if (!$("langs").contains(e.target)) menu(false); });
+document.addEventListener("keydown", e => { if (e.key === "Escape" && !$("langMenu").hidden) { menu(false); $("langNow").focus(); } });
+$("day").min = new Date().toISOString().slice(0, 10);
+$("bar").addEventListener("submit", e => { e.preventDefault(); if (!$("day").value) { $("msg").textContent = T[lang].needDay; $("msg").hidden = false; $("day").focus(); return; } $("msg").hidden = true; $("results").hidden = false; results(); $("results").scrollIntoView({ block: "nearest" }); });
+["people", "day", "tourSel"].forEach(i => $(i).addEventListener("change", () => { if ($("day").value && !$("results").hidden) results(); }));
+$("cont").addEventListener("click", () => { $("final").hidden = false; });
+let saved = DEFAULT_LANG; try { saved = localStorage.getItem(SLUG + "-lang") || DEFAULT_LANG; } catch (e) {}
+applyLang(T[saved] ? saved : DEFAULT_LANG);
+
+// A click on a trip takes the visitor to the panel that shows it. Nothing moves if the panel is already in full view.
+const GOTO = [[".bt", "#label", 350]];
+function goTo([, sel, , end], from) {
+  const el = document.querySelector(sel); if (!el || Math.abs(scrollY - from) > 4) return;
+  const r = el.getBoundingClientRect(), vh = innerHeight, gap = 16; if (r.top >= 0 && r.bottom <= vh) return;
+  const top = scrollY + r.top - (r.height + 2 * gap >= vh ? gap : end ? vh - r.height - 2 * gap : (vh - r.height) / 2);
+  scrollTo({ top, behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth" });
+}
+const goHit = e => GOTO.find(g => e.target.closest && e.target.closest(g[0]));
+document.addEventListener("click", e => { const g = goHit(e), y = scrollY; if (g) setTimeout(() => goTo(g, y), g[2]); }, true);
+document.addEventListener("keydown", e => { if ((e.key === "Enter" || e.key === " ") && !e.target.closest("button")) { const g = goHit(e), y = scrollY; if (g) setTimeout(() => goTo(g, y), g[2]); } }, true);
+
+</script><script>
+const barTour = v => [v, TOURS.find(x => x.id === v).h[lang]];
+(() => {
+  const bar = document.getElementById("bar"), get = id => document.getElementById(id), up = s => s[0].toUpperCase() + s.slice(1);
+  const cal = '<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M2.5 4.5h15v13h-15zM2.5 8.5h15M6.5 2v4M13.5 2v4"/></svg>', dn = '<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M5 7.5l5 5 5-5"/></svg>', pin = '<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M10 18s6-5.6 6-10A6 6 0 0 0 4 8c0 4.400 6 10 6 10z"/><circle cx="10" cy="8" r="2.200"/></svg>';
+  const box = {};
+  ["tourSel", "from", "day", "people"].forEach(id => { const c = get(id); if (!c) return; const s = document.createElement("span"); s.className = "pick"; c.before(s);
+    s.innerHTML = (id === "tourSel" ? '<img alt="">' : id === "from" ? pin : "<b></b>") + "<i></i>" + (id === "day" ? cal : dn); s.append(c); box[id] = s; });
+  bar.classList.add("pretty");
+  const day = get("day");
+  if (!day.value) { // opens on tomorrow in season, otherwise on 1 June
+    const t = new Date(); t.setDate(t.getDate() + 1); const m = t.getMonth(), y = t.getFullYear(), p = n => String(n).padStart(2, "0");
+    day.value = m > 3 && m < 9 ? `${y}-${p(m + 1)}-${p(t.getDate())}` : `${m > 8 ? y + 1 : y}-06-01`;
+  }
+  day.addEventListener("click", () => { try { day.showPicker(); } catch (e) {} });
+  const text = c => c.options[c.selectedIndex] ? c.options[c.selectedIndex].text : "";
+  function draw() {
+    const loc = T[lang].loc || T[lang].dateLocale, d = day.value ? new Date(day.value + "T12:00:00") : null, tour = get("tourSel"), n = get("people").value;
+    const [photo, small] = barTour(tour.value), id = String(PHOTOS[photo]).replace(/^photo-/, ""), src = id.startsWith("W:") ? `https://upload.wikimedia.org/wikipedia/commons/thumb/${id.slice(2)}/330px-${id.split("/").pop()}` : `https://images.unsplash.com/photo-${id}?auto=format&fit=crop&w=180&h=170&q=70`, im = box.tourSel.querySelector("img");
+    if (im.src !== src) im.src = src;
+    box.tourSel.querySelector("i").innerHTML = `<span>${text(tour)}</span>${small ? `<small>${small}</small>` : ""}`;
+    if (box.from) box.from.querySelector("i").textContent = text(get("from"));
+    box.day.querySelector("b").textContent = d ? d.getDate() : "–";
+    box.day.querySelector("i").innerHTML = d ? `${up(d.toLocaleDateString(loc, { month: "long" }))} ${d.getFullYear()}<small>${up(d.toLocaleDateString(loc, { weekday: "long" }))}</small>` : "";
+    box.people.querySelector("b").textContent = n; box.people.querySelector("i").textContent = text(get("people")).replace(/^\d+\s*/, "");
+  }
+  const before = applyLang; applyLang = l => { before(l); draw(); };
+  bar.addEventListener("change", draw); document.addEventListener("click", e => { if (e.target.closest("[data-tour]")) setTimeout(draw); }); draw();
+})();
+</script>
+</body></html>
