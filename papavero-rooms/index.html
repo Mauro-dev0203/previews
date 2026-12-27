@@ -1,0 +1,436 @@
+<!DOCTYPE html>
+<html lang="hr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex, nofollow">
+<title>Papavero rooms, Pula (design concept)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="preconnect" href="https://images.unsplash.com">
+<link href="https://fonts.googleapis.com/css2?family=Chonburi&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  
+  * { box-sizing: border-box; }
+  [hidden] { display: none !important; }
+  html { scroll-behavior: smooth; scroll-padding-top: 84px; }
+  body { margin: 0; color: var(--text); background: #fff; font-family: var(--body); font-size: 1.12rem; line-height: 1.65; }
+  img { display: block; max-width: 100%; filter: saturate(.82); }
+  a { color: inherit; }
+  :focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; }
+  .wrap { width: min(1140px, 100% - 2.5rem); margin-inline: auto; }
+  h1, h2, h3 { font-family: var(--display); font-weight: 400; margin: 0; color: var(--main); line-height: 1.15; text-wrap: balance; }
+  h2 { font-size: clamp(1.9rem, 3.4vw, 2.7rem); }
+  h3 { font-size: 1.6rem; }
+  section { padding-block: clamp(4.5rem, 9vw, 7.5rem); }
+  .center { text-align: center; }
+  .center p { max-width: 38rem; margin: 1.3rem auto 0; }
+  .btn { display: inline-flex; align-items: center; justify-content: center; min-height: 48px; font: inherit; font-weight: 600; text-decoration: none; border: 1px solid var(--main); padding: .5rem 1.5rem; cursor: pointer; background: var(--main); color: #fff; }
+  .btn:hover { background: var(--dark); }
+  .btn.line { background: transparent; color: var(--main); }
+  .btn.line:hover { background: var(--main); color: #fff; }
+  .todo { color: #6A4E00; background: #FFF6D6; border: 1px dashed #C79A1B; padding: 0 .35rem; font-size: .92em; }
+
+  .concept { background: var(--main); color: #fff; font-size: .86rem; line-height: 1.45; }
+  .concept .wrap { display: flex; gap: 1rem; align-items: center; justify-content: space-between; padding-block: .45rem; }
+  .langs { position: relative; }
+  .langs button { display: flex; align-items: center; gap: .55rem; font: inherit; font-weight: 600; border: 0; cursor: pointer; }
+  .langs svg { width: 24px; height: 16px; box-shadow: 0 0 0 1px rgba(0,0,0,.18); flex: none; display: block; }
+  .langs .arrow { width: 12px; height: 8px; box-shadow: none; }
+  .lang-now { color: inherit; background: rgba(255,255,255,.12); padding: .4rem .7rem; min-height: 36px; }
+  .lang-now[aria-expanded="true"] .arrow { transform: rotate(180deg); }
+  .lang-menu { position: absolute; right: 0; top: calc(100% + 6px); z-index: 30; min-width: 170px; background: #fff; padding: .3rem; box-shadow: 0 14px 36px rgba(var(--sc),.25); font-size: 1rem; }
+  .lang-menu button { width: 100%; background: transparent; color: var(--main); padding: .6rem .7rem; }
+  .lang-menu button:hover, .lang-menu button[aria-current="true"] { background: var(--pale); }
+
+  .hero { position: relative; height: min(84vh, 800px); min-height: 600px; color: #fff; overflow: hidden; isolation: isolate; background: var(--main); }
+  .slide { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity 1.8s ease; z-index: -2; }
+  .slide.on { opacity: 1; }
+  .hero::after { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(180deg, rgba(var(--sc),.62), rgba(var(--sc),.22) 38%, rgba(var(--sc),.62)); }
+  .top { display: grid; grid-template-columns: 1fr auto 1fr; align-items: start; padding-top: 1.7rem; }
+  .top nav { display: flex; gap: 1.6rem; padding-top: .5rem; }
+  .top nav a { text-decoration: none; font-weight: 500; }
+  .top nav a:hover { text-decoration: underline; text-underline-offset: .35em; }
+  .mark { text-decoration: none; text-align: center; font-family: var(--display); font-size: 2.5rem; letter-spacing: .14em; line-height: 1; padding-left: .14em; }
+  .mark small { display: block; font-family: var(--body); font-size: .95rem; letter-spacing: 0; margin-top: .45rem; }
+  .top .btn { justify-self: end; background: #fff; color: var(--main); border-color: #fff; }
+  .top .btn:hover { background: #fff; }
+  .hero-copy { position: absolute; left: 0; right: 0; bottom: 9.5rem; text-align: center; padding-inline: 1.25rem; }
+  .hero h1 { color: #fff; font-size: clamp(2.4rem, 5.4vw, 4.2rem); }
+  .hero-copy p { margin: .8rem auto 0; max-width: 34rem; font-size: 1.2rem; }
+  .seal { position: absolute; right: max(1.25rem, calc((100% - 1140px) / 2)); top: 31%; width: 158px; height: 158px; border-radius: 50%; background: var(--main); color: #fff; display: grid; place-content: center; text-align: center; font-size: 1.05rem; line-height: 1.25; padding: .8rem; transform: rotate(-7deg); }
+  .seal .todo { margin-top: .4rem; font-size: .74rem; }
+  .pause { position: absolute; left: max(1.25rem, calc((100% - 1140px) / 2)); bottom: 7.6rem; width: 44px; height: 44px; border: 1px solid rgba(255,255,255,.7); background: rgba(var(--sc),.35); color: #fff; cursor: pointer; display: grid; place-content: center; }
+  .pause svg { width: 14px; height: 14px; }
+
+  .book { position: relative; z-index: 2; margin-top: -76px; }
+  form.card { background: #fff; box-shadow: 0 22px 60px rgba(var(--sc),.17); padding: 1.5rem; display: grid; grid-template-columns: 1.15fr 1.15fr 1fr auto; gap: 1rem; align-items: end; }
+  .f > span:first-child { display: block; font-weight: 500; margin-bottom: .35rem; }
+  .pick { position: relative; display: flex; align-items: center; gap: .8rem; height: 76px; border: 1px solid var(--line); padding: 0 1rem; color: var(--main); }
+  .pick:hover { border-color: var(--main); }
+  .pick:focus-within { outline: 3px solid var(--focus); outline-offset: 2px; }
+  .pick b { font-family: var(--display); font-weight: 400; font-size: 2.9rem; line-height: 1; min-width: 1.15em; font-variant-numeric: lining-nums; }
+  .pick i { font-style: normal; line-height: 1.25; font-weight: 600; flex: 1; }
+  .pick i small { display: block; font-weight: 400; color: var(--text); font-size: .98rem; }
+  .pick svg { width: 20px; height: 20px; flex: none; }
+  .pick input, .pick select { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer; font-size: 16px; }
+  form.card .btn { height: 76px; padding-inline: 1.8rem; }
+  .under { margin: .8rem 0 0; font-size: .95rem; text-align: center; }
+
+  .results { border: 1px solid var(--line); padding: 1.7rem; margin-top: 1.6rem; scroll-margin-top: 84px; }
+  .results > h3 { font-size: 1.7rem; }
+  .res-note { margin: .4rem 0 1rem; font-size: 1rem; }
+  .rows { list-style: none; margin: 0; padding: 0; }
+  .rows > li { display: grid; grid-template-columns: 96px 1fr auto; gap: .4rem 1.2rem; align-items: center; padding: 1rem 0; border-top: 1px solid var(--line); }
+  .rows img { width: 96px; height: 72px; object-fit: cover; }
+  .rows strong { display: block; color: var(--main); font-weight: 600; }
+  .rows .meta { font-size: 1rem; line-height: 1.4; }
+  .step { display: flex; align-items: center; gap: .4rem; }
+  .step button { width: 44px; height: 44px; font-size: 1.4rem; line-height: 1; border: 1px solid var(--main); background: #fff; color: var(--main); cursor: pointer; }
+  .step button:disabled { opacity: .35; cursor: not-allowed; }
+  .step output { min-width: 5.6rem; text-align: center; }
+  .occ { grid-column: 2 / -1; display: flex; flex-wrap: wrap; gap: .5rem 1.2rem; }
+  .occ:empty { display: none; }
+  .occ select { font: inherit; min-height: 40px; border: 1px solid var(--line); background: #fff; color: var(--main); padding: 0 .4rem; }
+  .sum { display: flex; flex-wrap: wrap; gap: .8rem 1.4rem; align-items: center; justify-content: space-between; border-top: 1px solid var(--main); padding-top: 1.2rem; }
+  .sum span { font-weight: 600; color: var(--main); }
+  .btn:disabled { background: #DCE2DF; border-color: #DCE2DF; color: #5C6863; cursor: not-allowed; }
+  .final { margin: 1rem 0 0; padding: .8rem 1rem; background: var(--pale); }
+
+  .rooms { background: var(--pale); padding-bottom: clamp(3.5rem, 7vw, 5.5rem); }
+  .track { display: flex; gap: 1.4rem; overflow-x: auto; scroll-snap-type: x mandatory; margin-top: 2.8rem; padding-inline: max(1.25rem, calc((100% - 980px) / 2)); scrollbar-width: none; }
+  .track::-webkit-scrollbar { display: none; }
+  .room { flex: 0 0 min(980px, 100%); scroll-snap-align: center; text-align: center; }
+  .room figure { margin: 0; position: relative; }
+  .room img { width: 100%; height: clamp(300px, 46vw, 540px); object-fit: cover; }
+  .room figcaption { position: absolute; right: 0; bottom: 0; background: var(--main); color: #fff; padding: .55rem 1.1rem; font-weight: 500; }
+  .room h3 { margin-top: 1.6rem; }
+  .room p { margin: .5rem auto 1.3rem; max-width: 34rem; }
+  .arrows { display: flex; justify-content: center; align-items: center; gap: 1.2rem; margin-top: 2rem; }
+  .arrows button { width: 48px; height: 48px; border: 1px solid var(--main); background: transparent; color: var(--main); cursor: pointer; display: grid; place-content: center; }
+  .arrows button:hover { background: var(--main); color: #fff; }
+  .arrows svg { width: 20px; height: 20px; }
+
+  .bf .wrap { display: grid; grid-template-columns: 1.15fr 1fr; gap: clamp(2rem, 6vw, 5rem); align-items: center; }
+  .bf img { width: 100%; aspect-ratio: 5 / 4; object-fit: cover; }
+  .bf p { margin: 1.2rem 0 0; }
+
+  .near { background: var(--pale); }
+  .cards { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 1.6rem; margin-top: 3rem; }
+  .cards figure { margin: 0; }
+  .cards img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; }
+  .cards strong { display: block; font-family: var(--display); font-weight: 400; font-size: 1.45rem; color: var(--main); margin-top: 1rem; line-height: 1.25; }
+
+  .quote p { font-family: var(--display); font-size: clamp(1.5rem, 2.8vw, 2.1rem); line-height: 1.6; }
+  .quote p + p { font-family: var(--body); font-size: 1.05rem; margin-top: 1rem; }
+  .quote { padding-block: clamp(4rem, 7vw, 6rem); }
+
+  .info { border-top: 1px solid var(--line); }
+  .info .wrap { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(2.5rem, 6vw, 5rem); }
+  dl { margin: 1.6rem 0 0; }
+  dl div { display: flex; justify-content: space-between; gap: 1.5rem; padding: .75rem 0; border-top: 1px solid var(--line); }
+  dt { font-weight: 600; color: var(--main); }
+  dd { margin: 0; text-align: right; }
+  .btns { display: flex; flex-wrap: wrap; gap: .8rem; margin-top: 1.6rem; }
+  .small { font-size: .95rem; margin-top: 1rem; }
+
+  footer { background: var(--main); color: #fff; font-size: 1rem; }
+  footer .wrap { padding-block: 2.8rem; display: flex; flex-wrap: wrap; gap: 1.5rem 4rem; justify-content: space-between; }
+  footer strong { display: block; font-family: var(--display); font-weight: 400; font-size: 1.9rem; letter-spacing: .14em; color: #fff; }
+
+  .stick { position: fixed; inset: 0 0 auto; z-index: 20; background: #fff; border-bottom: 1px solid var(--line); transform: translateY(-110%); visibility: hidden; transition: transform .25s, visibility .25s; }
+  .stick.on { transform: none; visibility: visible; }
+  .stick .wrap { display: flex; align-items: center; justify-content: space-between; height: 68px; }
+  .stick .mark { font-size: 1.5rem; color: var(--main); }
+
+  @media (max-width: 1080px) {
+    form.card { grid-template-columns: 1fr 1fr; }
+    form.card .btn { height: 60px; }
+    form.card .f:nth-child(3), form.card .btn { grid-column: auto; }
+    form.card .btn { height: 76px; padding-inline: 1rem; }
+  }
+  @media (max-width: 680px) {
+    body { font-size: 1.08rem; }
+    .top nav { display: none; }
+    .top { grid-template-columns: auto 1fr; align-items: center; }
+    .mark { text-align: left; font-size: 1.9rem; padding: 0; }
+    .hero { min-height: 640px; }
+    .hero-copy { bottom: 8.2rem; }
+    .hero-copy p { font-size: 1.1rem; }
+    .seal { width: 128px; height: 128px; font-size: .92rem; top: 21%; }
+    .pause { bottom: auto; top: 25%; }
+    .book { margin-top: -96px; }
+    form.card { padding: 1rem; gap: .8rem; }
+    .pick { padding: 0 .7rem; gap: .55rem; height: 70px; }
+    .pick b { font-size: 2.2rem; }
+    .pick i, .pick i small { font-size: .92rem; }
+    .pick svg { display: none; }
+    form.card .f:nth-child(3), form.card .btn { grid-column: 1 / -1; }
+    form.card .btn { height: 58px; }
+    .results { padding: 1.2rem; }
+    .rows > li { grid-template-columns: 72px 1fr; }
+    .rows img { width: 72px; }
+    .step, .occ { grid-column: 1 / -1; }
+    .bf .wrap, .info .wrap { grid-template-columns: minmax(0,1fr); }
+    .cards { grid-template-columns: minmax(0,1fr); gap: 2.4rem; }
+    .cards img { aspect-ratio: 1; }
+    .room { flex-basis: 100%; }
+  }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .slide, .stick { transition: none; } }
+  .room .fade { position: relative; overflow: hidden; } .fade img { opacity: 0; transition: opacity 1.4s ease; } .fade img:not(:first-child) { position: absolute; inset: 0; width: 100%; height: 100% !important; } .fade img.on { opacity: 1; }
+  .ticks { position: absolute; left: 1rem; bottom: 1rem; display: flex; gap: 6px; } .ticks i { width: 26px; height: 4px; border-radius: 2px; background: rgba(255,255,255,.55); box-shadow: 0 0 3px rgba(0,0,0,.4); } .ticks i.on { background: #fff; }
+  .pause.in { position: static; margin: 0; background: transparent; border-color: currentColor; color: var(--main); } #track + .pause.in { margin: 2rem auto 0; }
+  @media (prefers-reduced-motion: reduce) { .fade img { transition: none; } }
+
+  .cred { display: block; margin-top: .8rem; font-size: .84rem; line-height: 1.45; } .cred a { text-underline-offset: .2em; }
+  .grid-rooms { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 2rem 1.6rem; margin-top: 2.8rem; }
+  .grid-rooms .room { text-align: left; display: flex; flex-direction: column; align-items: flex-start; }
+  .grid-rooms .room figure { width: 100%; } .grid-rooms .room img { height: auto; aspect-ratio: 4 / 3; }
+  .grid-rooms .room p { margin: .5rem 0 1.2rem; } .grid-rooms .room .btn { margin-top: auto; }
+  .scroll { overflow-x: auto; margin-top: 2.4rem; }
+  table { border-collapse: collapse; width: 100%; min-width: 620px; background: #fff; text-align: left; }
+  th, td { border: 1px solid var(--line); padding: .8rem 1rem; vertical-align: top; } th { color: var(--main); font-weight: 600; }
+  @media (max-width: 680px) { .grid-rooms { grid-template-columns: minmax(0,1fr); } }
+
+  :root { --main: #1C1714; --dark: #000000; --sc: 30,16,12; --text: #544B46; --pale: #FBF6EE; --line: #E3D8C6; --focus: #8E6B1F; --display: 'Chonburi', Georgia, serif; --body: 'Figtree', system-ui, sans-serif; }
+  body { font-size: 1.14rem; } h1, h2, h3 { font-weight: 400; line-height: 1.18 !important; } h2 { font-size: clamp(2.100rem, 4vw, 3.100rem); } h1, h2, h3 { letter-spacing: 0; line-height: 1.1; } .mark { letter-spacing: 0; padding: 0; } footer strong { letter-spacing: 0; } .seal .todo { font-weight: 400; } .mark { font-size: 3.1rem; } .mark small { font-size: 1.1rem; } .seal { background: #C9141B; color: #fff; font-weight: 700; } #form .btn { background: #C9141B; border-color: #C9141B; } #form .btn:hover { background: #9C0C12; }
+  .mak { background: #F6D9CF; background: linear-gradient(120deg, #FBE3DA, #F5CDBF); color: #4A302A; } .solo.mak .duo { grid-template-columns: 1.08fr 1fr; align-items: center; } #mak > svg { display: block; width: 100%; height: auto; max-width: 560px; margin: 0 auto; overflow: visible; filter: drop-shadow(0 18px 18px rgba(120,20,16,.28)); } #mak g[data-i] { cursor: pointer; outline-offset: 2px; } .pf { fill: #C9141B; stroke: #A30D13; stroke-width: 3; transition: fill .4s; } .pt { transform-origin: 250px 250px; transition: transform .6s cubic-bezier(.3,1.5,.5,1); } #mak g:hover > .pt .pf { fill: #E0302F; } #mak g[aria-pressed="true"] .pf { fill: #F0483C; } #mak g[aria-pressed="true"] .pt { transform: translateY(-22px) scale(1.07); } #mak text { font-family: var(--body); font-weight: 700; font-size: 25px; fill: #1C1714; }
+  .kinds { display: flex; flex-wrap: wrap; justify-content: center; gap: .5rem; margin-top: 1.4rem; } .kinds button { font: inherit; font-weight: 500; font-size: 1rem; line-height: 1.2; color: #4A302A; background: #fff; border: 0; border-radius: 22px; padding: .7rem 1.1rem; cursor: pointer; } .kinds button[aria-pressed="true"] { background: #1C1714; color: #fff; }
+  .mak .room { background: #fff; padding-bottom: .4rem; } .solo.mak .room > :not(figure) { margin-left: 1.5rem; margin-right: 1.5rem; } .solo.mak .room .btn { margin-bottom: 1.4rem; } .mak .room figcaption { background: #1C1714; }
+  .sjeme { background: #fff; } .sjeme .g { display: grid; grid-template-columns: 1fr 1.1fr; gap: 2rem clamp(2rem, 6vw, 5rem); align-items: center; } .big { font-family: var(--display); font-size: clamp(3.4rem, 8vw, 6rem); line-height: 1; color: #C9141B; margin: 1.8rem 0 .5rem; } .sjeme input { width: 100%; height: 44px; accent-color: #C9141B; margin: 1.2rem 0 0; cursor: pointer; } .heap { display: block; width: 100%; height: auto; } .heap ellipse { fill: #1C1714; opacity: 0; transition: opacity .2s; } .heap ellipse.on { opacity: 1; } .heap .fl { stroke: #C9AA6A; stroke-width: 3; } .sm2 { margin: .8rem 0 0; font-size: 1rem; }
+  @media (max-width: 860px) { .solo.mak .duo { grid-template-columns: minmax(0,1fr); } .sjeme .g { grid-template-columns: minmax(0,1fr); } } @media (max-width: 680px) { .mark { font-size: 2.3rem; } #mak > svg { max-width: 330px; } } @media (prefers-reduced-motion: reduce) { .pt { transition: none; } }
+
+  .solo #track { margin: 0; } .solo .room { display: block; text-align: left; } .solo .room img { width: 100%; height: clamp(280px, 34vw, 440px); object-fit: cover; } .solo .room h3 { margin-top: 1.3rem; } .solo .room p { margin: .5rem 0 1.2rem; max-width: 36rem; } .solo .pause.in { margin: 1.2rem 0 0; }
+  .solo .duo { display: grid; grid-template-columns: 1fr 1.25fr; gap: clamp(2rem, 5vw, 4.5rem); align-items: center; margin-top: 2.8rem; } .lead { max-width: 40rem; margin: 1rem 0 0; }
+  @media (max-width: 860px) { .solo .duo { grid-template-columns: minmax(0,1fr); } }
+  .solo .duo > .pause.in, .solo .duo > .pause { grid-column: 2; justify-self: center; margin: -3rem 0 0; } @media (max-width: 980px) { .solo .duo > .pause.in, .solo .duo > .pause { grid-column: 1; margin: -1rem 0 0; } }
+</style></head><body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+    <!-- Flags -->
+    <symbol id="fl-hr" viewBox="0 0 30 20"><rect width="30" height="20" fill="#171796"/><rect width="30" height="13.33" fill="#fff"/><rect width="30" height="6.67" fill="#FF0000"/><g transform="translate(12 4.5)"><path d="M0 0 H6 V5 Q6 8.5 3 9.5 Q0 8.5 0 5 Z" fill="#fff" stroke="#FF0000" stroke-width=".4"/><g fill="#FF0000"><rect x="0" y="0" width="1.5" height="1.5"/><rect x="3" y="0" width="1.5" height="1.5"/><rect x="1.5" y="1.5" width="1.5" height="1.5"/><rect x="4.5" y="1.5" width="1.5" height="1.5"/><rect x="0" y="3" width="1.5" height="1.5"/><rect x="3" y="3" width="1.5" height="1.5"/><rect x="1.5" y="4.5" width="1.5" height="1.5"/><rect x="4.5" y="4.5" width="1.5" height="1.5"/><rect x="0" y="6" width="1.5" height="1.5"/><rect x="3" y="6" width="1.5" height="1.5"/><rect x="1.5" y="7.5" width="1.5" height="1.5"/></g></g></symbol>
+    <symbol id="fl-gb" viewBox="0 0 60 30"><clipPath id="gbc"><path d="M0 0 V30 H60 V0 Z"/></clipPath><clipPath id="gbt"><path d="M30 15 H60 V30 Z V30 H0 Z H0 V0 Z V0 H60 Z"/></clipPath><g clip-path="url(#gbc)"><path d="M0 0 V30 H60 V0 Z" fill="#012169"/><path d="M0 0 L60 30 M60 0 L0 30" stroke="#fff" stroke-width="6"/><path d="M0 0 L60 30 M60 0 L0 30" clip-path="url(#gbt)" stroke="#C8102E" stroke-width="4"/><path d="M30 0 V30 M0 15 H60" stroke="#fff" stroke-width="10"/><path d="M30 0 V30 M0 15 H60" stroke="#C8102E" stroke-width="6"/></g></symbol>
+    <symbol id="fl-de" viewBox="0 0 5 3"><rect width="5" height="3" fill="#FFCE00"/><rect width="5" height="2" fill="#DD0000"/><rect width="5" height="1" fill="#000"/></symbol>
+
+<symbol id="cal" viewBox="0 0 20 20"><path d="M2.5 4.5h15v13h-15zM2.5 8.5h15M6.5 2v4M13.5 2v4" fill="none" stroke="currentColor" stroke-width="1.4"/></symbol>
+<symbol id="dn" viewBox="0 0 20 20"><path d="M4 7.5l6 6 6-6" fill="none" stroke="currentColor" stroke-width="1.6"/></symbol>
+</defs></svg>
+
+<div class="concept" role="note"><div class="wrap">
+  <span data-i18n="concept"></span>
+  <div class="langs" id="langs">
+    <button type="button" class="lang-now" id="langNow" aria-expanded="false" aria-controls="langMenu" aria-label="Jezik / Language"><span id="langFlag"></span><span id="langCode"></span><svg class="arrow" viewBox="0 0 12 8" aria-hidden="true"><path d="M1.5 1.5 6 6l4.5-4.5" fill="none" stroke="currentColor" stroke-width="2"/></svg></button>
+    <div class="lang-menu" id="langMenu" hidden>
+      <button type="button" data-lang="hr" lang="hr"><svg aria-hidden="true"><use href="#fl-hr"/></svg>Hrvatski</button>
+      <button type="button" data-lang="en" lang="en"><svg aria-hidden="true" viewBox="0 0 60 30" preserveAspectRatio="none"><use href="#fl-gb"/></svg>English</button>
+    </div>
+  </div>
+</div></div>
+
+
+<div class="stick" id="stick"><div class="wrap"><a class="mark" href="#top">Papavero</a><a class="btn" href="#book" data-i18n="bookBtn"></a></div></div>
+<div class="hero" id="top"><img class="slide on" data-photo="s1" data-w="2000" alt="" fetchpriority=high><img class="slide" data-photo="s2" data-w="2000" alt=""><img class="slide" data-photo="s3" data-w="2000" alt="">
+  <header class="top wrap"><nav aria-label="Main"><a href="#rooms" data-i18n="navRooms"></a><a href="#near" data-i18n="navNear"></a><a href="#info" data-i18n="navInfo"></a></nav>
+  <a class="mark" href="#top">Papavero<small>rooms, Pula</small></a><a class="btn" href="#book" data-i18n="bookBtn"></a></header>
+  <div class="seal"><span data-i18n="seal"></span></div>
+  <div class="hero-copy"><h1 data-i18n="heroTitle"></h1><p data-i18n="heroText"></p></div><button type="button" class="pause" id="pause"></button></div>
+<main><div class="wrap book" id="book">
+  <form class="card" id="form" novalidate>
+    <label class="f"><span data-i18n="inL"></span><span class="pick"><b id="inD"></b><i id="inM"></i><svg aria-hidden="true"><use href="#cal"/></svg><input type="date" id="arrive"></span></label>
+    <label class="f"><span data-i18n="outL"></span><span class="pick"><b id="outD"></b><i id="outM"></i><svg aria-hidden="true"><use href="#cal"/></svg><input type="date" id="depart"></span></label>
+    <label class="f"><span data-i18n="guestsL"></span><span class="pick"><b id="gN"></b><i id="gT"></i><svg aria-hidden="true"><use href="#dn"/></svg><select id="guests"></select></span></label>
+    <button type="submit" class="btn" data-i18n="checkBtn"></button>
+  </form>
+  <p class="under" data-i18n="photoNote"></p>
+  <div class="results" id="results" hidden>
+    <h3 id="resHead"></h3><p class="res-note" data-i18n="resNote"></p>
+    <ul class="rows" id="rows"></ul>
+    <div class="sum"><span id="status" aria-live="polite"></span><button type="button" class="btn" id="cont" data-i18n="contBtn" disabled></button></div>
+    <p class="final" id="final" hidden data-i18n="final"></p>
+  </div>
+</div>
+
+<section class="center intro"><div class="wrap"><h2 data-i18n="introT"></h2><p data-i18n="introP"></p></div></section><section class="solo mak" id="rooms"><div class="wrap"><h2 data-i18n="roomsT"></h2><p class="lead" data-i18n="roomsP"></p><div class="duo"><div id="mak"><svg viewBox="-20 -20 540 540" role="group"><g data-i="0" role="button" tabindex="0" transform="rotate(45 250 250)"><g class="pt"><path class="pf" d="M250 262C196 250 92 214 96 118C99 52 158 22 206 34C228 40 240 52 250 50C262 52 274 38 298 34C346 26 402 56 404 118C408 214 304 250 250 262z"/><path d="M250 250C184 190 148 140 130 119" stroke="#8E0F12" stroke-width="2" fill="none" opacity=".45"/><path d="M250 250C206 190 182 140 170 110" stroke="#8E0F12" stroke-width="2" fill="none" opacity=".45"/><path d="M250 250C228 190 216 140 210 101" stroke="#8E0F12" stroke-width="2" fill="none" opacity=".45"/><path d="M250 250C272 190 284 140 290 101" stroke="#8E0F12" stroke-width="2" fill="none" opacity=".45"/><path d="M250 250C294 190 318 140 330 110" stroke="#8E0F12" stroke-width="2" fill="none" opacity=".45"/><path d="M250 250C316 190 352 140 370 119" stroke="#8E0F12" stroke-width="2" fill="none" opacity=".45"/><path d="M250 258C218 240 204 208 216 182C232 196 240 190 250 176C260 190 268 196 284 182C296 208 282 240 250 258z" fill="#1C1714"/></g></g><g data-i="2" role="button" tabindex="0" transform="rotate(225 250 250)"><g class="pt"><path class="pf" d="M250 262C196 250 92 214 96 118C99 52 158 22 206 34C228 40 240 52 250 50C262 52 274 38 298 34C346 26 402 56 404 118C408 214 304 250 250 262z"/><path d="M250 250C184 190 148 140 130 119" stroke="#8E0F12" stroke-width="2" fill="none" opacity=".45"/><path d="M250 250C206 190 182 140 170 110" stroke="#8E0F12" stroke-width="2" fill="none" opacity=".45"/><path d="M250 250C228 190 216 140 210 101" stroke="#8E0F12" stroke-width="2" fill="none" opacity=".45"/><path d="M250 250C272 190 284 140 290 101" stroke="#8E0F12" stroke-width="2" fill="none" opacity=".45"/><path d="M250 250C294 190 318 140 330 110" stroke="#8E0F12" stroke-width="2" fill="none" opacity=".45"/><path d="M250 250C316 190 352 140 370 119" stroke="#8E0F12" stroke-width="2" fill="none" opacity=".45"/><path d="M250 258C218 240 204 208 216 182C232 196 240 190 250 176C260 190 268 196 284 182C296 208 282 240 250 258z" fill="#1C1714"/></g></g><g data-i="1" role="button" tabindex="0" transform="rotate(135 250 250)"><g class="pt"><path class="pf" d="M250 262C196 250 92 214 96 118C99 52 158 22 206 34C228 40 240 52 250 50C262 52 274 38 298 34C346 26 402 56 404 118C408 214 304 250 250 262z"/><path d="M250 250C184 190 148 140 130 119" stroke="#8E0F12" stroke-width="2" fill="none" opacity=".45"/><path d="M250 250C206 190 182 140 170 110" stroke="#8E0F12" stroke-width="2" fill="none" opacity=".45"/><path d="M250 250C228 190 216 140 210 101" stroke="#8E0F12" stroke-width="2" fill="none" opacity=".45"/><path d="M250 250C272 190 284 140 290 101" stroke="#8E0F12" stroke-width="2" fill="none" opacity=".45"/><path d="M250 250C294 190 318 140 330 110" stroke="#8E0F12" stroke-width="2" fill="none" opacity=".45"/><path d="M250 250C316 190 352 140 370 119" stroke="#8E0F12" stroke-width="2" fill="none" opacity=".45"/><path d="M250 258C218 240 204 208 216 182C232 196 240 190 250 176C260 190 268 196 284 182C296 208 282 240 250 258z" fill="#1C1714"/></g></g><g data-i="3" role="button" tabindex="0" transform="rotate(315 250 250)"><g class="pt"><path class="pf" d="M250 262C196 250 92 214 96 118C99 52 158 22 206 34C228 40 240 52 250 50C262 52 274 38 298 34C346 26 402 56 404 118C408 214 304 250 250 262z"/><path d="M250 250C184 190 148 140 130 119" stroke="#8E0F12" stroke-width="2" fill="none" opacity=".45"/><path d="M250 250C206 190 182 140 170 110" stroke="#8E0F12" stroke-width="2" fill="none" opacity=".45"/><path d="M250 250C228 190 216 140 210 101" stroke="#8E0F12" stroke-width="2" fill="none" opacity=".45"/><path d="M250 250C272 190 284 140 290 101" stroke="#8E0F12" stroke-width="2" fill="none" opacity=".45"/><path d="M250 250C294 190 318 140 330 110" stroke="#8E0F12" stroke-width="2" fill="none" opacity=".45"/><path d="M250 250C316 190 352 140 370 119" stroke="#8E0F12" stroke-width="2" fill="none" opacity=".45"/><path d="M250 258C218 240 204 208 216 182C232 196 240 190 250 176C260 190 268 196 284 182C296 208 282 240 250 258z" fill="#1C1714"/></g></g><g pointer-events="none"><path d="M250 250L313 250" stroke="#1C1714" stroke-width="2"/><circle cx="313" cy="250" r="4.500" fill="#1C1714"/><path d="M250 250L310 259" stroke="#1C1714" stroke-width="2"/><circle cx="310" cy="259" r="4.500" fill="#1C1714"/><path d="M250 250L313 271" stroke="#1C1714" stroke-width="2"/><circle cx="313" cy="271" r="4.500" fill="#1C1714"/><path d="M250 250L305 278" stroke="#1C1714" stroke-width="2"/><circle cx="305" cy="278" r="4.500" fill="#1C1714"/><path d="M250 250L298 285" stroke="#1C1714" stroke-width="2"/><circle cx="298" cy="285" r="4.500" fill="#1C1714"/><path d="M250 250L297 297" stroke="#1C1714" stroke-width="2"/><circle cx="297" cy="297" r="4.500" fill="#1C1714"/><path d="M250 250L296 313" stroke="#1C1714" stroke-width="2"/><circle cx="296" cy="313" r="4.500" fill="#1C1714"/><path d="M250 250L284 317" stroke="#1C1714" stroke-width="2"/><circle cx="284" cy="317" r="4.500" fill="#1C1714"/><path d="M250 250L273 321" stroke="#1C1714" stroke-width="2"/><circle cx="273" cy="321" r="4.500" fill="#1C1714"/><path d="M250 250L260 312" stroke="#1C1714" stroke-width="2"/><circle cx="260" cy="312" r="4.500" fill="#1C1714"/><path d="M250 250L250 320" stroke="#1C1714" stroke-width="2"/><circle cx="250" cy="320" r="4.500" fill="#1C1714"/><path d="M250 250L240 313" stroke="#1C1714" stroke-width="2"/><circle cx="240" cy="313" r="4.500" fill="#1C1714"/><path d="M250 250L231 309" stroke="#1C1714" stroke-width="2"/><circle cx="231" cy="309" r="4.500" fill="#1C1714"/><path d="M250 250L223 304" stroke="#1C1714" stroke-width="2"/><circle cx="223" cy="304" r="4.500" fill="#1C1714"/><path d="M250 250L213 301" stroke="#1C1714" stroke-width="2"/><circle cx="213" cy="301" r="4.500" fill="#1C1714"/><path d="M250 250L195 305" stroke="#1C1714" stroke-width="2"/><circle cx="195" cy="305" r="4.500" fill="#1C1714"/><path d="M250 250L188 295" stroke="#1C1714" stroke-width="2"/><circle cx="188" cy="295" r="4.500" fill="#1C1714"/><path d="M250 250L183 284" stroke="#1C1714" stroke-width="2"/><circle cx="183" cy="284" r="4.500" fill="#1C1714"/><path d="M250 250L178 273" stroke="#1C1714" stroke-width="2"/><circle cx="178" cy="273" r="4.500" fill="#1C1714"/><path d="M250 250L189 260" stroke="#1C1714" stroke-width="2"/><circle cx="189" cy="260" r="4.500" fill="#1C1714"/><path d="M250 250L185 250" stroke="#1C1714" stroke-width="2"/><circle cx="185" cy="250" r="4.500" fill="#1C1714"/><path d="M250 250L179 239" stroke="#1C1714" stroke-width="2"/><circle cx="179" cy="239" r="4.500" fill="#1C1714"/><path d="M250 250L180 227" stroke="#1C1714" stroke-width="2"/><circle cx="180" cy="227" r="4.500" fill="#1C1714"/><path d="M250 250L182 215" stroke="#1C1714" stroke-width="2"/><circle cx="182" cy="215" r="4.500" fill="#1C1714"/><path d="M250 250L187 205" stroke="#1C1714" stroke-width="2"/><circle cx="187" cy="205" r="4.500" fill="#1C1714"/><path d="M250 250L208 208" stroke="#1C1714" stroke-width="2"/><circle cx="208" cy="208" r="4.500" fill="#1C1714"/><path d="M250 250L208 192" stroke="#1C1714" stroke-width="2"/><circle cx="208" cy="192" r="4.500" fill="#1C1714"/><path d="M250 250L217 185" stroke="#1C1714" stroke-width="2"/><circle cx="217" cy="185" r="4.500" fill="#1C1714"/><path d="M250 250L229 184" stroke="#1C1714" stroke-width="2"/><circle cx="229" cy="184" r="4.500" fill="#1C1714"/><path d="M250 250L240 189" stroke="#1C1714" stroke-width="2"/><circle cx="240" cy="189" r="4.500" fill="#1C1714"/><path d="M250 250L250 182" stroke="#1C1714" stroke-width="2"/><circle cx="250" cy="182" r="4.500" fill="#1C1714"/><path d="M250 250L259 191" stroke="#1C1714" stroke-width="2"/><circle cx="259" cy="191" r="4.500" fill="#1C1714"/><path d="M250 250L274 175" stroke="#1C1714" stroke-width="2"/><circle cx="274" cy="175" r="4.500" fill="#1C1714"/><path d="M250 250L285 181" stroke="#1C1714" stroke-width="2"/><circle cx="285" cy="181" r="4.500" fill="#1C1714"/><path d="M250 250L291 193" stroke="#1C1714" stroke-width="2"/><circle cx="291" cy="193" r="4.500" fill="#1C1714"/><path d="M250 250L296 204" stroke="#1C1714" stroke-width="2"/><circle cx="296" cy="204" r="4.500" fill="#1C1714"/><path d="M250 250L313 204" stroke="#1C1714" stroke-width="2"/><circle cx="313" cy="204" r="4.500" fill="#1C1714"/><path d="M250 250L313 218" stroke="#1C1714" stroke-width="2"/><circle cx="313" cy="218" r="4.500" fill="#1C1714"/><path d="M250 250L324 226" stroke="#1C1714" stroke-width="2"/><circle cx="324" cy="226" r="4.500" fill="#1C1714"/><path d="M250 250L326 238" stroke="#1C1714" stroke-width="2"/><circle cx="326" cy="238" r="4.500" fill="#1C1714"/><circle cx="250" cy="250" r="50" fill="#8FA24C"/><path d="M250 250L296 250" stroke="#5E6E28" stroke-width="5" stroke-linecap="round"/><path d="M250 250L290 273" stroke="#5E6E28" stroke-width="5" stroke-linecap="round"/><path d="M250 250L273 290" stroke="#5E6E28" stroke-width="5" stroke-linecap="round"/><path d="M250 250L250 296" stroke="#5E6E28" stroke-width="5" stroke-linecap="round"/><path d="M250 250L227 290" stroke="#5E6E28" stroke-width="5" stroke-linecap="round"/><path d="M250 250L210 273" stroke="#5E6E28" stroke-width="5" stroke-linecap="round"/><path d="M250 250L204 250" stroke="#5E6E28" stroke-width="5" stroke-linecap="round"/><path d="M250 250L210 227" stroke="#5E6E28" stroke-width="5" stroke-linecap="round"/><path d="M250 250L227 210" stroke="#5E6E28" stroke-width="5" stroke-linecap="round"/><path d="M250 250L250 204" stroke="#5E6E28" stroke-width="5" stroke-linecap="round"/><path d="M250 250L273 210" stroke="#5E6E28" stroke-width="5" stroke-linecap="round"/><path d="M250 250L290 227" stroke="#5E6E28" stroke-width="5" stroke-linecap="round"/><circle cx="250" cy="250" r="34" fill="#F7F1DC"/><text x="250" y="258" text-anchor="middle">10%</text></g></svg><div class="kinds" id="kinds"></div></div><div id="track"></div></div></div></section><section class="sjeme"><div class="wrap g"><div><h2 data-i18n="sjT"></h2><p class="lead" data-i18n="sjP"></p><p class="big" id="save" aria-live="polite"></p><p id="nn"></p><input type="range" id="nights" min="1" max="14" value="3" data-i18n-label="sjR"><p class="sm2"><span class="todo" data-i18n="sjN"></span></p></div><svg class="heap" id="heap" viewBox="60 0 480 240" aria-hidden="true"><g><path d="M286 0h28v14h-28z" fill="#6F7F34"/><path d="M262 14h76c22 12 22 52 0 66h-76c-22-14-22-54 0-66z" fill="#8FA24C"/><path d="M280 16c-8 20-8 42 0 62M300 14v66M320 16c8 20 8 42 0 62" stroke="#6F7F34" stroke-width="3" fill="none"/><path d="M252 80h96l-10 12h-76z" fill="#5E6E28"/></g><ellipse cx="302.4" cy="227.8" rx="6.400" ry="5" transform="rotate(-26 302.4 227.8)"/><ellipse cx="281.3" cy="226.8" rx="6.400" ry="5" transform="rotate(21 281.3 226.8)"/><ellipse cx="317.4" cy="227.8" rx="6.400" ry="5" transform="rotate(-41 317.4 227.8)"/><ellipse cx="266.1" cy="225.8" rx="6.400" ry="5" transform="rotate(19 266.1 225.8)"/><ellipse cx="329.1" cy="225.2" rx="6.400" ry="5" transform="rotate(45 329.1 225.2)"/><ellipse cx="294.4" cy="216.2" rx="6.400" ry="5" transform="rotate(-41 294.4 216.2)"/><ellipse cx="307.0" cy="215.1" rx="6.400" ry="5" transform="rotate(-11 307.0 215.1)"/><ellipse cx="250.4" cy="225.3" rx="6.400" ry="5" transform="rotate(-47 250.4 225.3)"/><ellipse cx="350.8" cy="227.1" rx="6.400" ry="5" transform="rotate(-40 350.8 227.1)"/><ellipse cx="274.3" cy="216.0" rx="6.400" ry="5" transform="rotate(14 274.3 216.0)"/><ellipse cx="325.8" cy="215.1" rx="6.400" ry="5" transform="rotate(8 325.8 215.1)"/><ellipse cx="302.3" cy="201.8" rx="6.400" ry="5" transform="rotate(36 302.3 201.8)"/><ellipse cx="237.6" cy="226.5" rx="6.400" ry="5" transform="rotate(-38 237.6 226.5)"/><ellipse cx="363.5" cy="227.8" rx="6.400" ry="5" transform="rotate(32 363.5 227.8)"/><ellipse cx="260.0" cy="212.9" rx="6.400" ry="5" transform="rotate(17 260.0 212.9)"/><ellipse cx="341.9" cy="214.6" rx="6.400" ry="5" transform="rotate(-50 341.9 214.6)"/><ellipse cx="285.7" cy="201.3" rx="6.400" ry="5" transform="rotate(-15 285.7 201.3)"/><ellipse cx="314.8" cy="204.3" rx="6.400" ry="5" transform="rotate(-17 314.8 204.3)"/><ellipse cx="217.4" cy="224.9" rx="6.400" ry="5" transform="rotate(-25 217.4 224.9)"/><ellipse cx="380.7" cy="227.3" rx="6.400" ry="5" transform="rotate(48 380.7 227.3)"/><ellipse cx="245.7" cy="215.5" rx="6.400" ry="5" transform="rotate(47 245.7 215.5)"/><ellipse cx="356.9" cy="215.2" rx="6.400" ry="5" transform="rotate(-26 356.9 215.2)"/><ellipse cx="267.6" cy="204.4" rx="6.400" ry="5" transform="rotate(-36 267.6 204.4)"/><ellipse cx="331.5" cy="204.2" rx="6.400" ry="5" transform="rotate(-18 331.5 204.2)"/><ellipse cx="293.6" cy="193.4" rx="6.400" ry="5" transform="rotate(24 293.6 193.4)"/><ellipse cx="305.7" cy="192.1" rx="6.400" ry="5" transform="rotate(1 305.7 192.1)"/><ellipse cx="206.4" cy="224.4" rx="6.400" ry="5" transform="rotate(-16 206.4 224.4)"/><ellipse cx="394.8" cy="224.8" rx="6.400" ry="5" transform="rotate(17 394.8 224.8)"/><ellipse cx="230.4" cy="215.1" rx="6.400" ry="5" transform="rotate(-16 230.4 215.1)"/><ellipse cx="370.6" cy="216.2" rx="6.400" ry="5" transform="rotate(-50 370.6 216.2)"/><ellipse cx="254.3" cy="203.0" rx="6.400" ry="5" transform="rotate(-37 254.3 203.0)"/><ellipse cx="346.0" cy="204.5" rx="6.400" ry="5" transform="rotate(1 346.0 204.5)"/><ellipse cx="276.4" cy="193.3" rx="6.400" ry="5" transform="rotate(-4 276.4 193.3)"/><ellipse cx="325.1" cy="192.5" rx="6.400" ry="5" transform="rotate(26 325.1 192.5)"/><ellipse cx="300.0" cy="178.6" rx="6.400" ry="5" transform="rotate(-30 300.0 178.6)"/><ellipse cx="186.9" cy="226.2" rx="6.400" ry="5" transform="rotate(44 186.9 226.2)"/><ellipse cx="411.7" cy="224.5" rx="6.400" ry="5" transform="rotate(12 411.7 224.5)"/><ellipse cx="214.9" cy="214.1" rx="6.400" ry="5" transform="rotate(26 214.9 214.1)"/><ellipse cx="390.7" cy="212.8" rx="6.400" ry="5" transform="rotate(42 390.7 212.8)"/><ellipse cx="233.7" cy="203.5" rx="6.400" ry="5" transform="rotate(-7 233.7 203.5)"/><ellipse cx="362.1" cy="201.6" rx="6.400" ry="5" transform="rotate(40 362.1 201.6)"/><ellipse cx="260.5" cy="191.5" rx="6.400" ry="5" transform="rotate(45 260.5 191.5)"/><ellipse cx="340.7" cy="192.8" rx="6.400" ry="5" transform="rotate(-26 340.7 192.8)"/><ellipse cx="285.3" cy="180.2" rx="6.400" ry="5" transform="rotate(12 285.3 180.2)"/><ellipse cx="318.1" cy="179.9" rx="6.400" ry="5" transform="rotate(-19 318.1 179.9)"/><ellipse cx="171.1" cy="227.0" rx="6.400" ry="5" transform="rotate(-29 171.1 227.0)"/><ellipse cx="427.3" cy="227.8" rx="6.400" ry="5" transform="rotate(47 427.3 227.8)"/><ellipse cx="198.6" cy="214.8" rx="6.400" ry="5" transform="rotate(-29 198.6 214.8)"/><ellipse cx="406.8" cy="216.3" rx="6.400" ry="5" transform="rotate(-8 406.8 216.3)"/><ellipse cx="222.8" cy="201.4" rx="6.400" ry="5" transform="rotate(43 222.8 201.4)"/><ellipse cx="380.0" cy="202.4" rx="6.400" ry="5" transform="rotate(-46 380.0 202.4)"/><ellipse cx="246.7" cy="190.1" rx="6.400" ry="5" transform="rotate(-24 246.7 190.1)"/><ellipse cx="354.8" cy="193.2" rx="6.400" ry="5" transform="rotate(-26 354.8 193.2)"/><ellipse cx="268.4" cy="180.8" rx="6.400" ry="5" transform="rotate(43 268.4 180.8)"/><ellipse cx="329.4" cy="178.7" rx="6.400" ry="5" transform="rotate(18 329.4 178.7)"/><ellipse cx="293.2" cy="167.0" rx="6.400" ry="5" transform="rotate(9 293.2 167.0)"/><ellipse cx="310.9" cy="169.8" rx="6.400" ry="5" transform="rotate(17 310.9 169.8)"/><ellipse cx="156.8" cy="225.1" rx="6.400" ry="5" transform="rotate(-9 156.8 225.1)"/><ellipse cx="443.0" cy="224.0" rx="6.400" ry="5" transform="rotate(-34 443.0 224.0)"/><ellipse cx="177.9" cy="212.7" rx="6.400" ry="5" transform="rotate(28 177.9 212.7)"/><ellipse cx="421.0" cy="212.7" rx="6.400" ry="5" transform="rotate(-29 421.0 212.7)"/><ellipse cx="202.4" cy="202.9" rx="6.400" ry="5" transform="rotate(-4 202.4 202.9)"/><ellipse cx="396.3" cy="204.6" rx="6.400" ry="5" transform="rotate(24 396.3 204.6)"/><ellipse cx="229.8" cy="192.7" rx="6.400" ry="5" transform="rotate(15 229.8 192.7)"/><ellipse cx="371.4" cy="191.9" rx="6.400" ry="5" transform="rotate(5 371.4 191.9)"/><ellipse cx="254.3" cy="180.9" rx="6.400" ry="5" transform="rotate(45 254.3 180.9)"/><ellipse cx="350.2" cy="179.0" rx="6.400" ry="5" transform="rotate(7 350.2 179.0)"/><ellipse cx="277.7" cy="170.1" rx="6.400" ry="5" transform="rotate(-4 277.7 170.1)"/><ellipse cx="324.1" cy="166.5" rx="6.400" ry="5" transform="rotate(-9 324.1 166.5)"/><ellipse cx="297.2" cy="158.1" rx="6.400" ry="5" transform="rotate(38 297.2 158.1)"/><ellipse cx="139.5" cy="224.8" rx="6.400" ry="5" transform="rotate(47 139.5 224.8)"/><ellipse cx="457.3" cy="224.7" rx="6.400" ry="5" transform="rotate(46 457.3 224.7)"/><ellipse cx="162.4" cy="216.0" rx="6.400" ry="5" transform="rotate(-41 162.4 216.0)"/><ellipse cx="438.4" cy="213.0" rx="6.400" ry="5" transform="rotate(8 438.4 213.0)"/><ellipse cx="189.7" cy="202.2" rx="6.400" ry="5" transform="rotate(12 189.7 202.2)"/><ellipse cx="413.3" cy="201.0" rx="6.400" ry="5" transform="rotate(-16 413.3 201.0)"/><ellipse cx="214.7" cy="192.8" rx="6.400" ry="5" transform="rotate(-17 214.7 192.8)"/><ellipse cx="390.4" cy="192.3" rx="6.400" ry="5" transform="rotate(-31 390.4 192.3)"/><ellipse cx="236.9" cy="181.8" rx="6.400" ry="5" transform="rotate(-36 236.9 181.8)"/><ellipse cx="363.3" cy="180.7" rx="6.400" ry="5" transform="rotate(40 363.3 180.7)"/><ellipse cx="258.2" cy="166.8" rx="6.400" ry="5" transform="rotate(34 258.2 166.8)"/><ellipse cx="342.1" cy="169.0" rx="6.400" ry="5" transform="rotate(-18 342.1 169.0)"/><ellipse cx="282.1" cy="157.9" rx="6.400" ry="5" transform="rotate(45 282.1 157.9)"/><ellipse cx="314.1" cy="155.8" rx="6.400" ry="5" transform="rotate(6 314.1 155.8)"/><ellipse cx="127.0" cy="224.8" rx="6.400" ry="5" transform="rotate(26 127.0 224.8)"/><ellipse cx="477.7" cy="225.5" rx="6.400" ry="5" transform="rotate(14 477.7 225.5)"/><ellipse cx="146.5" cy="213.3" rx="6.400" ry="5" transform="rotate(33 146.5 213.3)"/><ellipse cx="454.8" cy="215.2" rx="6.400" ry="5" transform="rotate(12 454.8 215.2)"/><ellipse cx="172.3" cy="202.5" rx="6.400" ry="5" transform="rotate(39 172.3 202.5)"/><ellipse cx="426.9" cy="203.2" rx="6.400" ry="5" transform="rotate(8 426.9 203.2)"/><ellipse cx="193.1" cy="189.6" rx="6.400" ry="5" transform="rotate(-40 193.1 189.6)"/><ellipse cx="402.9" cy="190.4" rx="6.400" ry="5" transform="rotate(-16 402.9 190.4)"/><ellipse cx="221.2" cy="180.9" rx="6.400" ry="5" transform="rotate(-3 221.2 180.9)"/><ellipse cx="382.2" cy="179.3" rx="6.400" ry="5" transform="rotate(45 382.2 179.3)"/><ellipse cx="244.6" cy="167.5" rx="6.400" ry="5" transform="rotate(19 244.6 167.5)"/><ellipse cx="356.7" cy="166.6" rx="6.400" ry="5" transform="rotate(-38 356.7 166.6)"/><ellipse cx="265.5" cy="158.4" rx="6.400" ry="5" transform="rotate(27 265.5 158.4)"/><ellipse cx="329.2" cy="156.3" rx="6.400" ry="5" transform="rotate(-12 329.2 156.3)"/><path class="fl" d="M60 236h480"/></svg></div></section><section class="near" id="near"><div class="wrap"><div class="center"><h2 data-i18n="nearT"></h2><p data-i18n="nearP"></p></div><div class="cards" id="cards"></div></div></section><section class="center quote"><div class="wrap"><p><span class="todo" data-i18n="quote"></span></p><p><span class="todo" data-i18n="quoteBy"></span></p></div></section><section class="info" id="info"><div class="wrap"><div><h2 data-i18n="infoT"></h2><dl id="facts"></dl></div>
+<div><h2 data-i18n="whereT"></h2><p style="margin:1.6rem 0 0">Papavero rooms<br>Istarska ul. 2<br>52100 Pula</p><p data-i18n="whereP"></p><div class="btns"><a class="btn" href="https://wa.me/385977831342" target="_blank" rel="noopener" data-i18n="waBtn"></a><a class="btn line" id="maps" target="_blank" rel="noopener" data-i18n="mapsBtn"></a></div><p class="small" data-i18n="gNote"></p></div></div></section></main>
+<footer><div class="wrap"><div><strong>Papavero</strong>Istarska ul. 2, 52100 Pula<br>+385 97 783 1342<br>Instagram: @papavero_rooms</div><div style="max-width:32rem"><span data-i18n="concept"></span> <span data-i18n="photoNote"></span><span class="cred">Wikimedia Commons: <a href="https://commons.wikimedia.org/wiki/File:Anfiteatro_de_Pula%2C_Croacia%2C_2017-04-17%2C_DD_13-18_HDR_PAN.jpg">Diego Delso</a> (<a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>), <a href="https://commons.wikimedia.org/wiki/File:Croatie_Pula_Temple_Auguste_Hotel_Ville_-_panoramio.jpg">rene boulay</a> (<a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a>), <a href="https://commons.wikimedia.org/wiki/File:Kroatien_Pula_Markthalle_02.jpg">Georg Karl Ell</a> (<a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>), <a href="https://commons.wikimedia.org/wiki/File:Anfiteatro_de_Pula%2C_Croacia%2C_2017-04-17%2C_DD_22-24_HDR.jpg">Diego Delso</a> (<a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>), <a href="https://commons.wikimedia.org/wiki/File:Street_in_Pula_50.jpg">SIG SG 510</a> (CC0), <a href="https://commons.wikimedia.org/wiki/File:Pula_Verudela_%2847052700814%29.jpg">Gwenael Saint-Genest</a> (<a href="https://creativecommons.org/licenses/by-sa/2.0/">CC BY-SA 2.0</a>).</span></div></div></footer>
+<script>
+const SLUG = "papavero-rooms", NAME = "Papavero rooms", CAROUSEL = false, MAPS_URL = "https://maps.google.com/maps?cid=14406752542118131861";
+const MAX_GUESTS = 8; const ROOM_SHIFT = 0;
+const PHOTOS = { s1: "W:f/ff/Anfiteatro_de_Pula%2C_Croacia%2C_2017-04-17%2C_DD_13-18_HDR_PAN.jpg", s2: "W:a/ac/Croatie_Pula_Temple_Auguste_Hotel_Ville_-_panoramio.jpg", s3: "W:7/7d/Kroatien_Pula_Markthalle_02.jpg", gar: "photo-1532344214108-1b6d425db572", cit: "photo-1671739961395-0ffd4b450a47", de1: "photo-1658595149281-8d6bb3643eab", de2: "photo-1616486029423-aaa4789e8c9a", n1: "W:6/62/Anfiteatro_de_Pula%2C_Croacia%2C_2017-04-17%2C_DD_22-24_HDR.jpg", n2: "W:5/53/Street_in_Pula_50.jpg", n3: "W:9/93/Pula_Verudela_%2847052700814%29.jpg" };
+const ROOMS = [
+  { id: "gar", cap: 2, free: 1, tag: { hr: "15 m², pogled na vrt", en: "15 m², garden view" }, name: { hr: "Dvokrevetna, pogled na vrt", en: "Double Room, garden view" }, d: { hr: "Mirnija strana kuće: veliki krevet, vlastita kupaonica i zvučna izolacija.", en: "The quieter side of the house: a large bed, a private bathroom and soundproofing." } },
+  { id: "cit", cap: 2, free: 1, tag: { hr: "15 m², pogled na grad", en: "15 m², city view" }, name: { hr: "Dvokrevetna, pogled na grad", en: "Double Room, city view" }, d: { hr: "Isti raspored, a kroz prozor grad i ljudi na putu prema Areni.", en: "The same layout, with the city and people on their way to the Arena outside the window." } },
+  { id: "de1", cap: 2, free: 1, tag: { hr: "20 m², pogled na grad", en: "20 m², city view" }, name: { hr: "Deluxe soba, 20 m²", en: "Deluxe Room, 20 m²" }, d: { hr: "Više prostora, hladnjak, kuhalo za vodu i radni stol.", en: "More space, a fridge, a kettle and a desk." } },
+  { id: "de2", cap: 2, free: 1, tag: { hr: "21 m², pogled na grad", en: "21 m², city view" }, name: { hr: "Deluxe soba, 21 m²", en: "Deluxe Room, 21 m²" }, d: { hr: "Najveća soba u kući, s pogledom na grad.", en: "The largest room in the house, with a view of the city." } }
+];
+const NEAR = [
+  ["n1", { hr: "Arena", en: "The Arena" }, { hr: "Četiri minute pješice", en: "Four minutes on foot" }],
+  ["n2", { hr: "Stari grad", en: "Old town" }, { hr: "300 metara od vrata", en: "300 metres from the door" }],
+  ["n3", { hr: "Verudela", en: "Verudela" }, { hr: "Stijene i borovi za kupanje", en: "Rocks and pines for swimming" }]
+];
+let sel = 0; const only = () => [...$("track").children].forEach((c, i) => { c.hidden = i !== sel; });
+const pickRoom = (box, f) => { const u = () => { only(); box.querySelectorAll("[data-i]").forEach(b => b.setAttribute("aria-pressed", String(+b.dataset.i === sel))); if (f) f(); }; box.querySelectorAll("[data-i]").forEach(b => b.onclick = () => { sel = +b.dataset.i; u(); }); u(); };
+const HR = { photoNote: "Fotografije su ilustrativne (Unsplash i Wikimedia Commons). Na pravoj stranici stoje fotografije vaše kuće, izvana i iznutra.", heroTitle: "Sobe koje cvjetaju nadomak Arene", heroText: "Četiri minute hoda do Arene, tri stotine metara do starog grada.",
+  seal: "10 % manje kad rezervirate izravno", introT: "Papavero znači mak", introP: "Mala kuća u Istarskoj ulici: veliki kreveti, tihe sobe i domaćica koja vam rado kaže gdje popiti kavu prije nego što grad postane pun.",
+  roomsT: "Četiri latice, četiri sobe", roomsP: "Dodirnite laticu i pogledajte sobu.",
+  sjT: "Svako zrno je jedan euro", sjP: "Kad rezervirate izravno, soba je 10 % jeftinija. Povucite i pogledajte koliko ostaje vama.", sjR: "Broj noći", sjN: "Primjer: soba od 70 € po noći [cijenu potvrđuju vlasnici]", sv: v => `${v} €`, nn: n => `ostaje vama za ${n} ${pl(n, "noć", "noći", "noći")}`,
+  nearT: "U blizini", nearP: "Sve ovo možete vidjeti bez auta, osim možda mora.", whereP: "Istarska ulica 2, između Arene i starog grada. Zračna luka je na oko 5 km.",
+  facts: [["Prijava", "14:00 – 22:00"], ["Odjava", "do 10:00"], ["U sobi", "hladnjak, kuhalo, TV, radni stol"], ["Klima-uređaj i Wi-Fi", "besplatno"], ["Dječji krevetić do 4 godine", "10 € po noći"], ["Izravna rezervacija", "10 % popusta"], ["Kućni ljubimci", "nisu dopušteni"], ["Broj soba", "<span class='todo'>[potvrđuju vlasnici]</span>"]] };
+const EN = { photoNote: "Photos are illustrative (Unsplash and Wikimedia Commons). The live site shows photos of your house, outside and inside.", heroTitle: "Rooms in bloom beside the Arena", heroText: "Four minutes on foot to the Arena, three hundred metres to the old town.",
+  seal: "10% less when you book with us", introT: "Papavero means poppy", introP: "A small house on Istarska Street: large beds, quiet rooms and a host who is happy to tell you where to have a coffee before the city fills up.",
+  roomsT: "Four petals, four rooms", roomsP: "Touch a petal and see the room.",
+  sjT: "Every seed is one euro", sjP: "When you book with us, the room costs 10% less. Slide and see how much you keep.", sjR: "Number of nights", sjN: "Example: a room at €70 per night [owners to confirm the price]", sv: v => `€${v}`, nn: n => `stays with you for ${n} ${n === 1 ? "night" : "nights"}`,
+  nearT: "Nearby", nearP: "You can see all of this without a car, except perhaps the sea.", whereP: "Istarska ulica 2, between the Arena and the old town. The airport is about 5 km away.",
+  facts: [["Check-in", "14:00 – 22:00"], ["Check-out", "by 10:00"], ["In the room", "fridge, kettle, TV, desk"], ["Air conditioning and Wi-Fi", "free"], ["Cot, up to 4 years", "€10 per night"], ["Direct booking", "10% off"], ["Pets", "not allowed"], ["Number of rooms", "<span class='todo'>[owners to confirm]</span>"]] };
+function seeds() { const n = +$("nights").value, v = n * 7, L = T[lang]; $("save").textContent = L.sv(v); $("nn").textContent = L.nn(n); $("heap").querySelectorAll("ellipse").forEach((e, i) => e.classList.toggle("on", i < v)); }
+function extra(L) {
+  const box = $("mak"); $("kinds").innerHTML = ROOMS.map((r, i) => `<button type="button" data-i="${i}">${r.name[lang]}</button>`).join(""); box.querySelectorAll("g[data-i]").forEach(g => g.setAttribute("aria-label", ROOMS[+g.dataset.i].name[lang]));
+  pickRoom(box); box.querySelectorAll("g[data-i]").forEach(g => g.onkeydown = e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); g.onclick(); } });
+  $("nights").oninput = seeds; seeds();
+}
+
+const DEFAULT_LANG = "hr", AUTHOR = "Mauro Nicolau Rossi, Rossi Tech";
+const eur = (n, l) => n.toLocaleString(l);
+const T = { hr: {
+    concept: `Dizajnerski koncept za ${NAME}. Autor koncepta: ${AUTHOR}. Ovo nije službena web stranica objekta.`,
+    photoNote: "Fotografije su ilustrativne (Unsplash). Na pravoj stranici stoje fotografije vaše kuće, izvana i iznutra.",
+    navRooms: "Sobe", navNear: "U blizini", navInfo: "Informacije", bookBtn: "Rezerviraj", seal: "Najbolja cijena izravno kod nas", sealTodo: "[potvrđuju vlasnici]",
+    inL: "Dolazak", outL: "Odlazak", guestsL: "Gosti", checkBtn: "Provjeri dostupnost", gWord: n => pl(n, "gost", "gosta", "gostiju"), gSub: "sobe birate zatim",
+    prev: "Prethodna soba", next: "Sljedeća soba", price: "[cijena po noći]", choose: "Provjeri dostupnost", roomsT: "Sobe",
+    from: p => `od ${p} € po noći`, total: s => `, ukupno od ${eur(s, "hr-HR")} €`,
+    quote: "[Rečenica vlasnika o kući i gostima]", quoteBy: "[Ime vlasnika]",
+    infoT: "Dobro je znati", whereT: "Kako do nas", waBtn: "Pišite na WhatsApp", callBtn: "Nazovite nas", mapsBtn: "Karta i recenzije na Googleu", gNote: "Karta se otvara na Googleu, koji pritom može postaviti kolačiće.",
+    resHead: (a, b, n) => `${a} – ${b}, ${n} ${pl(n, "noć", "noći", "noći")}`, resNote: "Primjer: dostupnost je ovdje izmišljena. Na pravoj stranici sobe i cijene dolaze izravno iz sustava za rezervacije.",
+    upTo: n => `do ${n} ${pl(n, "osobe", "osobe", "osoba")}`, free: n => `slobodno: ${n}`, rooms: n => `${n} ${pl(n, "soba", "sobe", "soba")}`, roomI: i => `Soba ${i}:`, ppl: n => `${n} ${pl(n, "osoba", "osobe", "osoba")}`, less: "Jedna soba manje", more: "Jedna soba više",
+    placed: (a, g) => `Raspoređeno gostiju: ${a} od ${g}`, contBtn: "Nastavi na podatke gosta", final: "Pregled koncepta: u ovom koraku gost upisuje svoje podatke i potvrđuje rezervaciju. Ništa nije poslano.",
+    pause: "Zaustavi izmjenu fotografija", play: "Pokreni izmjenu fotografija", loc: "hr-HR"
+  }, en: {
+    concept: `Design concept for ${NAME}, prepared by ${AUTHOR}. This is not the official website.`,
+    photoNote: "Photos are illustrative (Unsplash). The live site shows photos of your house, outside and inside.",
+    navRooms: "Rooms", navNear: "Nearby", navInfo: "Information", bookBtn: "Book", seal: "Best price when you book with us", sealTodo: "[owners to confirm]",
+    inL: "Check-in", outL: "Check-out", guestsL: "Guests", checkBtn: "Check availability", gWord: n => n === 1 ? "guest" : "guests", gSub: "rooms come next",
+    prev: "Previous room", next: "Next room", price: "[price per night]", choose: "Check availability", roomsT: "Rooms",
+    from: p => `from €${p} per night`, total: s => `, total from €${eur(s, "en-GB")}`,
+    quote: "[A sentence from the owner about the house and its guests]", quoteBy: "[Owner's name]",
+    infoT: "Good to know", whereT: "Find us", waBtn: "Message on WhatsApp", callBtn: "Call us", mapsBtn: "Map and reviews on Google", gNote: "The map opens on Google, which may set cookies.",
+    resHead: (a, b, n) => `${a} – ${b}, ${n} ${n === 1 ? "night" : "nights"}`, resNote: "Example: the availability here is made up. On the live site, rooms and prices come straight from the booking system.",
+    upTo: n => `up to ${n} ${n === 1 ? "guest" : "guests"}`, free: n => `${n} available`, rooms: n => `${n} ${n === 1 ? "room" : "rooms"}`, roomI: i => `Room ${i}:`, ppl: n => `${n} ${n === 1 ? "guest" : "guests"}`, less: "One room fewer", more: "One room more",
+    placed: (a, g) => `Guests placed: ${a} of ${g}`, contBtn: "Continue to guest details", final: "Concept preview: this is where the guest enters their details and confirms the booking. Nothing has been sent.",
+    pause: "Pause the slideshow", play: "Play the slideshow", loc: "en-GB"
+  } };
+Object.assign(T.hr, HR); Object.assign(T.en, EN);
+
+const WS = [330, 500, 960, 1280, 1920], url = (k, w) => PHOTOS[k].startsWith("W:") ? (p => `https://upload.wikimedia.org/wikipedia/commons/thumb/${p}/${WS.find(s => s >= w * .9) || 1920}px-${p.split("/").pop()}`)(PHOTOS[k].slice(2)) : `https://images.unsplash.com/${PHOTOS[k]}?auto=format&fit=crop&w=${w}&q=72`;
+const setPhoto = el => { const w = +el.dataset.w, k = el.dataset.photo; el.sizes = w >= 1600 ? "100vw" : "(max-width: 680px) 94vw, 980px"; el.srcset = `${url(k, w / 2)} ${w / 2}w, ${url(k, w)} ${w}w`; el.src = url(k, w); };
+const pl = (n, a, b, c) => { const x = n % 10, y = n % 100; return x === 1 && y !== 11 ? a : x >= 2 && x <= 4 && (y < 12 || y > 14) ? b : c; };
+const $ = id => document.getElementById(id);
+// Each room shows several photos that cross-fade like the hero (illustrative until the hotel sends its own)
+const BATH = ["1797679330651-bdc4ae24a529", "1771681744660-d3ff70bc24a2", "1797673862480-1c2a74229ccb", "1714399417136-d328f3ea14c7", "1687951276836-06efbfda608b", "1619440322305-c1ee69001e1d"], DETAIL = ["1753932847231-7949af383b98", "1532344214108-1b6d425db572", "1630660664869-c9d3cc676880", "1570974802254-4b0ad1a755f5", "1496417263034-38ec4f0b665a"];
+const SHIFT = typeof ROOM_SHIFT === "number" ? ROOM_SHIFT : 0;
+ROOMS.forEach((r, i) => { PHOTOS[r.id + "_b"] = PHOTOS[r.id + "_b"] || "photo-" + BATH[(i + SHIFT) % BATH.length]; PHOTOS[r.id + "_d"] = PHOTOS[r.id + "_d"] || "photo-" + DETAIL[(i + SHIFT) % DETAIL.length]; });
+const figure = r => `<figure class="fade"><img data-photo="${r.id}" data-w="1400" alt="" loading="lazy" class="on"><img data-photo="${r.id}_b" data-w="1000" alt="" loading="lazy"><img data-photo="${r.id}_d" data-w="1000" alt="" loading="lazy"><span class="ticks" aria-hidden="true"><i class="on"></i><i></i><i></i></span><figcaption>${r.tag[lang]}</figcaption></figure>`;
+let lang = DEFAULT_LANG, picks = {};
+const iso = d => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+const day = (s, n = 0) => { const d = new Date(s + "T12:00:00"); d.setDate(d.getDate() + n); return d; };
+const nice = s => day(s).toLocaleDateString(T[lang].loc, { day: "numeric", month: "long" });
+
+function showBar() {
+  const L = T[lang];
+  [["arrive", "in"], ["depart", "out"]].forEach(([id, k]) => {
+    const d = day($(id).value), cap = s => s[0].toUpperCase() + s.slice(1);
+    $(k + "D").textContent = d.getDate();
+    $(k + "M").innerHTML = `${cap(d.toLocaleDateString(L.loc, { month: "long" }))} ${d.getFullYear()}<small>${cap(d.toLocaleDateString(L.loc, { weekday: "long" }))}</small>`;
+  });
+  const g = +$("guests").value;
+  $("gN").textContent = g; $("gT").innerHTML = `${L.gWord(g)}<small>${L.gSub}</small>`;
+}
+const placed = () => Object.values(picks).flat().reduce((s, n) => s + n, 0);
+const priceTag = r => r.p ? T[lang].from(r.p) : `<span class="todo">${T[lang].price}</span>`;
+const total = () => { if (!ROOMS[0].p || !placed()) return ""; const n = Math.round((day($("depart").value) - day($("arrive").value)) / 864e5); return T[lang].total(n * ROOMS.reduce((s, r) => s + r.p * (picks[r.id] || []).length, 0)); };
+function status() { const g = +$("guests").value, p = placed(); $("status").textContent = T[lang].placed(p, g) + total(); $("cont").disabled = p !== g; $("final").hidden = true; }
+function results() {
+  const L = T[lang], a = $("arrive").value, b = $("depart").value;
+  $("resHead").textContent = L.resHead(nice(a), nice(b), Math.round((day(b) - day(a)) / 864e5));
+  $("rows").innerHTML = ROOMS.map(r => { const c = picks[r.id] || []; return `<li data-room="${r.id}"><img src="${url(r.id, 300)}" alt=""><div><strong>${r.name[lang]}</strong><span class="meta">${L.upTo(r.cap)}, ${L.free(r.free)}<br>${priceTag(r)}</span></div>
+    <div class="step"><button type="button" data-d="-1" aria-label="${L.less}: ${r.name[lang]}"${c.length ? "" : " disabled"}>−</button><output>${L.rooms(c.length)}</output><button type="button" data-d="1" aria-label="${L.more}: ${r.name[lang]}"${c.length < r.free ? "" : " disabled"}>+</button></div>
+    <div class="occ">${c.map((g, i) => `<label>${L.roomI(i + 1)} <select data-i="${i}">${[...Array(r.cap)].map((_, n) => `<option value="${n + 1}"${n + 1 === g ? " selected" : ""}>${L.ppl(n + 1)}</option>`).join("")}</select></label>`).join("")}</div></li>`; }).join("");
+  status();
+}
+$("rows").addEventListener("click", e => {
+  const b = e.target.closest(".step button"); if (!b) return;
+  const id = b.closest("li").dataset.room, r = ROOMS.find(x => x.id === id), arr = picks[id] || (picks[id] = []);
+  if (b.dataset.d === "1") arr.push(Math.max(1, Math.min(r.cap, $("guests").value - placed()))); else arr.pop();
+  results();
+  const li = document.querySelector(`[data-room="${id}"]`), again = li.querySelector(`[data-d="${b.dataset.d}"]`);
+  (again.disabled ? li.querySelector(".step button:not(:disabled)") : again).focus();
+});
+$("rows").addEventListener("change", e => { const s = e.target; picks[s.closest("li").dataset.room][s.dataset.i] = +s.value; status(); });
+$("cont").addEventListener("click", () => { $("final").hidden = false; });
+const refresh = () => { showBar(); if (!$("results").hidden) results(); };
+$("arrive").addEventListener("change", () => { if (!$("arrive").value) $("arrive").value = $("arrive").min; $("depart").min = iso(day($("arrive").value, 1)); if ($("depart").value <= $("arrive").value) $("depart").value = $("depart").min; refresh(); });
+$("depart").addEventListener("change", () => { if (!$("depart").value || $("depart").value <= $("arrive").value) $("depart").value = $("depart").min; refresh(); });
+$("guests").addEventListener("change", () => { picks = {}; refresh(); });
+["arrive", "depart"].forEach(id => $(id).addEventListener("click", () => { try { $(id).showPicker(); } catch (e) {} }));
+$("form").addEventListener("submit", e => { e.preventDefault(); $("results").hidden = false; results(); $("results").scrollIntoView({ block: "start" }); });
+
+function render() {
+  const L = T[lang];
+  document.querySelectorAll("[data-i18n]").forEach(el => { el.textContent = L[el.dataset.i18n]; });
+  document.querySelectorAll("[data-i18n-label]").forEach(el => el.setAttribute("aria-label", L[el.dataset.i18nLabel]));
+  $("track").innerHTML = ROOMS.filter(r => PHOTOS[r.id] && !r.listOnly).map(r => `<article class="room">${figure(r)}<h3>${r.name[lang]}</h3><p>${r.d[lang]}<br>${priceTag(r)}</p><a class="btn line" href="#book">${L.choose}</a></article>`).join("");
+  if (typeof extra === "function") extra(L);
+  $("cards").innerHTML = NEAR.map(([k, n, d]) => `<figure><img data-photo="${k}" data-w="800" alt="" loading="lazy"><figcaption><strong>${n[lang]}</strong>${d[lang]}</figcaption></figure>`).join("");
+  $("facts").innerHTML = L.facts.map(([a, b]) => `<div><dt>${a}</dt><dd>${b}</dd></div>`).join("");
+  const g = +$("guests").value || 2;
+  $("guests").innerHTML = [...Array(MAX_GUESTS)].map((_, i) => `<option value="${i + 1}"${i + 1 === g ? " selected" : ""}>${i + 1} ${L.gWord(i + 1)}</option>`).join("");
+  document.querySelectorAll("img[data-photo]:not([src])").forEach(el => { if (!el.classList.contains("slide") || el.classList.contains("on")) setPhoto(el); });
+  if (CAROUSEL) goRoom(room, false); refresh(); pauseIcon();
+}
+function applyLang(n) {
+  lang = n; document.documentElement.lang = n; render();
+  document.querySelectorAll("#langMenu button").forEach(b => { b.setAttribute("aria-current", String(b.dataset.lang === n)); if (b.dataset.lang === n) $("langFlag").innerHTML = b.querySelector("svg").outerHTML; });
+  $("langCode").textContent = n.toUpperCase();
+  try { localStorage.setItem(SLUG+"-lang", n); } catch (e) {}
+}
+function menu(o) { $("langMenu").hidden = !o; $("langNow").setAttribute("aria-expanded", String(o)); }
+$("langNow").addEventListener("click", () => menu($("langMenu").hidden));
+document.querySelectorAll("#langMenu button").forEach(b => b.addEventListener("click", () => { applyLang(b.dataset.lang); menu(false); $("langNow").focus(); }));
+document.addEventListener("click", e => { if (!$("langs").contains(e.target)) menu(false); });
+document.addEventListener("keydown", e => { if (e.key === "Escape" && !$("langMenu").hidden) { menu(false); $("langNow").focus(); } });
+
+// Rooms carousel
+let room = 0;
+const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+function goRoom(i, smooth = true) {
+  room = (i + $("track").children.length) % $("track").children.length; const t = $("track"), el = t.children[room];
+  t.scrollTo({ left: el.offsetLeft - t.offsetLeft - (t.clientWidth - el.offsetWidth) / 2, behavior: smooth && !still ? "smooth" : "instant" }); count();
+}
+const count = () => { $("count").textContent = `${room + 1} / ${$("track").children.length}`; };
+if (CAROUSEL) { $("prev").addEventListener("click", () => goRoom(room - 1)); $("next").addEventListener("click", () => goRoom(room + 1));
+let st; $("track").addEventListener("scroll", () => { clearTimeout(st); st = setTimeout(() => { const t = $("track"), m = t.scrollLeft + t.clientWidth / 2; let best = 0, bd = 1e9; [...t.children].forEach((c, i) => { const d = Math.abs(c.offsetLeft - t.offsetLeft + c.offsetWidth / 2 - m); if (d < bd) { bd = d; best = i; } }); room = best; count(); }, 120); }); }
+
+// Hero slideshow: exterior photos only, slow cross-fade, can be paused
+const slides = [...document.querySelectorAll(".slide")]; let cur = 0, playing = !still;
+{ const b = document.createElement("button"); b.type = "button"; b.className = "pause in"; const a = document.querySelector(".arrows"); a ? a.append(b) : $("track").after(b); }
+function pauseIcon() { document.querySelectorAll(".pause").forEach(b => { b.innerHTML = playing ? '<svg viewBox="0 0 14 14" aria-hidden="true"><path d="M3 1h3v12H3zM8 1h3v12H8z" fill="currentColor"/></svg>' : '<svg viewBox="0 0 14 14" aria-hidden="true"><path d="M3 1l9 6-9 6z" fill="currentColor"/></svg>'; b.setAttribute("aria-label", playing ? T[lang].pause : T[lang].play); }); }
+document.querySelectorAll(".pause").forEach(b => b.addEventListener("click", () => { playing = !playing; pauseIcon(); }));
+addEventListener("load", () => slides.forEach(s => { if (!s.src) setPhoto(s); }));
+setInterval(() => { if (!playing || document.hidden) return; const n = (cur + 1) % slides.length; if (!slides[n].complete || !slides[n].naturalWidth) return; slides[cur].classList.remove("on"); slides[n].classList.add("on"); cur = n; }, 6000);
+// Room photos: one card after the other, so they never all change at once
+let beat = -1;
+setInterval(() => { if (!playing || document.hidden) return; const seen = [...document.querySelectorAll(".fade")].filter(f => { const b = f.getBoundingClientRect(); return b.bottom > 80 && b.top < innerHeight - 80 && b.right > 80 && b.left < innerWidth - 80; }); if (!seen.length) return;
+  beat++; const gap = Math.max(3, seen.length); if (beat % gap >= seen.length) return; const f = seen[beat % gap], im = [...f.querySelectorAll("img")], order = [0, 1, 0, 2]; // bed, bathroom, bed, detail
+  const at = +(f.dataset.at || 0); if (!f.dataset.at && beat % gap % 2 && seen.length > 1) { f.dataset.at = "0"; return; } // neighbours take turns, so beds are always in view
+  const n = order[(at + 1) % 4]; if (!im[n].complete || !im[n].naturalWidth) return; f.dataset.at = (at + 1) % 4; [im, [...f.querySelectorAll(".ticks i")]].forEach(a => a.forEach((x, k) => x.classList.toggle("on", k === n))); }, 1700);
+new IntersectionObserver(([e]) => $("stick").classList.toggle("on", !e.isIntersecting), { rootMargin: "-1px" }).observe($("top"));
+
+$("maps").href = MAPS_URL;
+const t0 = iso(new Date()); $("arrive").min = t0; $("arrive").value = iso(day(t0, 1)); $("depart").min = iso(day(t0, 2)); $("depart").value = iso(day(t0, 3));
+let saved = DEFAULT_LANG; try { saved = localStorage.getItem(SLUG+"-lang") || DEFAULT_LANG; } catch (e) {}
+applyLang(T[saved] ? saved : DEFAULT_LANG);
+
+// A click on a room takes the visitor to it. Nothing moves if the room is already in full view.
+const GOTO = [["#mak [data-i]", "#track > :not([hidden])", 600]];
+function goTo([, sel], from) {
+  const el = document.querySelector(sel); if (!el || Math.abs(scrollY - from) > 4) return;
+  const r = el.getBoundingClientRect(), head = $("stick").offsetHeight + 12, room = innerHeight - head; if (r.top >= head && r.bottom <= innerHeight) return;
+  scrollTo({ top: scrollY + r.top - head - (r.height < room ? (room - r.height) / 2 : 0), behavior: still ? "instant" : "smooth" });
+}
+const goHit = e => GOTO.find(g => e.target.closest && e.target.closest(g[0]));
+document.addEventListener("click", e => { const g = goHit(e), y = scrollY; if (g) setTimeout(() => goTo(g, y), g[2]); }, true);
+document.addEventListener("keydown", e => { if ((e.key === "Enter" || e.key === " ") && !e.target.closest("button")) { const g = goHit(e), y = scrollY; if (g) setTimeout(() => goTo(g, y), g[2]); } }, true);
+
+</script></body></html>
