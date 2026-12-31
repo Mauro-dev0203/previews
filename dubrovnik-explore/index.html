@@ -175,12 +175,12 @@ const PHOTOS = { hero: "P:30238164", p1: "W:6/66/A_view_to_the_Kolo%C4%8Dep_isla
 const T = {
   hr: { nP: "Mjesta", nT: "Izleti", nM: "Trenuci", nC: "Karta", n1: "5,0", n1t: "ocjena na Googleu iz 244 recenzije", n2t: "brodova u floti, u tri veličine", n3t: "gostiju najviše, samo vaše društvo", n4: "0", n4t: "drugih gostiju: brod ne dijelite ni s kim",
     pT: "Kamo plovimo", pP: "Krećemo iz stare luke, ispod gradskih zidina.", pl: [["Elafitski otoci", "Koločep, Lopud i Šipan, s Modrom špiljom na putu."], ["Lokrum", "Otok nasuprot zidinama, poznat iz Igre prijestolja."], ["Cavtat", "Stari grad u mirnom zaljevu."], ["Mljet", "Nacionalni park s dva slana jezera."]],
-    tT: "Usporedite izlete", tP: "Svi su privatni. Brod biramo prema tome koliko vas je.", mT: "Trenuci na moru", mP: "Samo vi, more i skiper koji je ovdje odrastao.", mm: ["Dvoje na pramcu", "Kupanje među stijenama", "Pozdrav s mora", "Dobra volja na palubi", "Samo plutati", "Sunce i mir"],
+    tT: "Usporedite izlete", tP: "Svi su privatni. Upišite koliko vas je i vidjet ćete koji vam brod odgovara.", mT: "Trenuci na moru", mP: "Samo vi, more i skiper koji je ovdje odrastao.", mm: ["Dvoje na pramcu", "Kupanje među stijenama", "Pozdrav s mora", "Dobra volja na palubi", "Samo plutati", "Sunce i mir"],
     cT: "Koliko daleko želite razmotati kartu?", cP: "Što je izlet dalji, to se karta više otvara. Crvena crta počinje u staroj luci.",
     know: ["Quicksilver 555 prima do 4 gosta, Quicksilver 675 do 6, a Atlantic 750 do 8.", "Uz poruku ostavite broj mobitela, tako se najbrže dogovorimo.", "Kad more nije mirno, ista ekipa vozi i kopnom: Pelješac, Crna Gora, Mostar ili Korčula.", "[Cijene izleta i pravila otkazivanja potvrđuje vlasnik]"] },
   en: { nP: "Places", nT: "Trips", nM: "Moments", nC: "The map", n1: "5.0", n1t: "rating on Google from 244 reviews", n2t: "boats in the fleet, in three sizes", n3t: "guests at most, only your own group", n4: "0", n4t: "strangers on board: the boat is never shared",
     pT: "Where we go", pP: "We leave from the old harbour, below the city walls.", pl: [["Elafiti islands", "Koločep, Lopud and Šipan, with the Blue Cave on the way."], ["Lokrum", "The island facing the walls, known from Game of Thrones."], ["Cavtat", "An old town in a calm bay."], ["Mljet", "A national park with two salt lakes."]],
-    tT: "Compare the trips", tP: "All of them are private. We choose the boat by how many you are.", mT: "Moments at sea", mP: "Just you, the sea and a skipper who grew up here.", mm: ["Two at the bow", "A swim among the rocks", "A wave from the sea", "Good mood on deck", "Just floating", "Sun and quiet"],
+    tT: "Compare the trips", tP: "All of them are private. Enter how many you are and see which boat suits you.", mT: "Moments at sea", mP: "Just you, the sea and a skipper who grew up here.", mm: ["Two at the bow", "A swim among the rocks", "A wave from the sea", "Good mood on deck", "Just floating", "Sun and quiet"],
     cT: "How far would you like to unfold the map?", cP: "The farther the trip, the more the map opens. The red line starts in the old harbour.",
     know: ["The Quicksilver 555 takes up to 4 guests, the Quicksilver 675 up to 6 and the Atlantic 750 up to 8.", "Leave a mobile number with your message, it’s the fastest way to agree on details.", "When the sea is rough, the same people take you by road: Pelješac, Montenegro, Mostar or Korčula.", "[Trip prices and cancellation rules to be confirmed by the owner]"] }
 };
@@ -263,6 +263,9 @@ function open(i, quiet) {
   hook(); if (!quiet && innerWidth < 681) setTimeout(() => { const m = $("mapbox"); m.scrollTo({ left: x.id === "mlj" ? 0 : m.scrollWidth, behavior: "smooth" }); }, 800);
 }
 
+// the search also says which boat of the fleet fits the group
+const FIT = [[4, "Quicksilver 555"], [6, "Quicksilver 675"], [8, "Atlantic 750"]], rows0 = getRows;
+getRows = (n, id) => rows0(n, id).map(r => { const b = FIT.find(([c]) => c >= n); return r.off || !b ? r : { ...r, meta: `${b[1]}, ${r.meta}` }; });
 let made = false;
 function special() {
   if (!made) { made = true; $("bgs").innerHTML = OT.map(x => `<img data-photo="${x.id}" data-w="1920" alt="" loading="lazy">`).join(""); $("map").innerHTML = [0, 1, 2, 3].map(k => `<div class="leaf"><svg viewBox="${k * 290} 0 290 436" aria-hidden="true">${world()}</svg></div>`).join(""); setTimeout(() => { $("mapbox").scrollLeft = 9999; }, 900); }
