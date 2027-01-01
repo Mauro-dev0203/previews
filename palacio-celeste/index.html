@@ -1,0 +1,469 @@
+<!DOCTYPE html>
+<html lang="hr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex, nofollow">
+<title>Palacio Celeste, Dubrovnik (design concept)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="preconnect" href="https://images.unsplash.com">
+<link href="https://fonts.googleapis.com/css2?family=Viaoda+Libre&family=Ysabeau+Office:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  
+  * { box-sizing: border-box; }
+  [hidden] { display: none !important; }
+  html { scroll-behavior: smooth; scroll-padding-top: 84px; }
+  body { margin: 0; color: var(--text); background: #fff; font-family: var(--body); font-size: 1.12rem; line-height: 1.65; }
+  img { display: block; max-width: 100%; filter: saturate(.82); }
+  a { color: inherit; }
+  :focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; }
+  .wrap { width: min(1140px, 100% - 2.5rem); margin-inline: auto; }
+  h1, h2, h3 { font-family: var(--display); font-weight: 400; margin: 0; color: var(--main); line-height: 1.15; text-wrap: balance; }
+  h2 { font-size: clamp(1.9rem, 3.4vw, 2.7rem); }
+  h3 { font-size: 1.6rem; }
+  section { padding-block: clamp(4.5rem, 9vw, 7.5rem); }
+  .center { text-align: center; }
+  .center p { max-width: 38rem; margin: 1.3rem auto 0; }
+  .btn { display: inline-flex; align-items: center; justify-content: center; min-height: 48px; font: inherit; font-weight: 600; text-decoration: none; border: 1px solid var(--main); padding: .5rem 1.5rem; cursor: pointer; background: var(--main); color: #fff; }
+  .btn:hover { background: var(--dark); }
+  .btn.line { background: transparent; color: var(--main); }
+  .btn.line:hover { background: var(--main); color: #fff; }
+  .todo { color: #6A4E00; background: #FFF6D6; border: 1px dashed #C79A1B; padding: 0 .35rem; font-size: .92em; }
+
+  .concept { background: var(--main); color: #fff; font-size: .86rem; line-height: 1.45; }
+  .concept .wrap { display: flex; gap: 1rem; align-items: center; justify-content: space-between; padding-block: .45rem; }
+  .langs { position: relative; }
+  .langs button { display: flex; align-items: center; gap: .55rem; font: inherit; font-weight: 600; border: 0; cursor: pointer; }
+  .langs svg { width: 24px; height: 16px; box-shadow: 0 0 0 1px rgba(0,0,0,.18); flex: none; display: block; }
+  .langs .arrow { width: 12px; height: 8px; box-shadow: none; }
+  .lang-now { color: inherit; background: rgba(255,255,255,.12); padding: .4rem .7rem; min-height: 36px; }
+  .lang-now[aria-expanded="true"] .arrow { transform: rotate(180deg); }
+  .lang-menu { position: absolute; right: 0; top: calc(100% + 6px); z-index: 30; min-width: 170px; background: #fff; padding: .3rem; box-shadow: 0 14px 36px rgba(var(--sc),.25); font-size: 1rem; }
+  .lang-menu button { width: 100%; background: transparent; color: var(--main); padding: .6rem .7rem; }
+  .lang-menu button:hover, .lang-menu button[aria-current="true"] { background: var(--pale); }
+
+  .hero { position: relative; height: min(84vh, 800px); min-height: 600px; color: #fff; overflow: hidden; isolation: isolate; background: var(--main); }
+  .slide { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity 1.8s ease; z-index: -2; }
+  .slide.on { opacity: 1; }
+  .hero::after { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(180deg, rgba(var(--sc),.62), rgba(var(--sc),.22) 38%, rgba(var(--sc),.62)); }
+  .top { display: grid; grid-template-columns: 1fr auto 1fr; align-items: start; padding-top: 1.7rem; }
+  .top nav { display: flex; gap: 1.6rem; padding-top: .5rem; }
+  .top nav a { text-decoration: none; font-weight: 500; }
+  .top nav a:hover { text-decoration: underline; text-underline-offset: .35em; }
+  .mark { text-decoration: none; text-align: center; font-family: var(--display); font-size: 2.5rem; letter-spacing: .14em; line-height: 1; padding-left: .14em; }
+  .mark small { display: block; font-family: var(--body); font-size: .95rem; letter-spacing: 0; margin-top: .45rem; }
+  .top .btn { justify-self: end; background: #fff; color: var(--main); border-color: #fff; }
+  .top .btn:hover { background: #fff; }
+  .hero-copy { position: absolute; left: 0; right: 0; bottom: 9.5rem; text-align: center; padding-inline: 1.25rem; }
+  .hero h1 { color: #fff; font-size: clamp(2.4rem, 5.4vw, 4.2rem); }
+  .hero-copy p { margin: .8rem auto 0; max-width: 34rem; font-size: 1.2rem; }
+  .seal { position: absolute; right: max(1.25rem, calc((100% - 1140px) / 2)); top: 31%; width: 158px; height: 158px; border-radius: 50%; background: var(--main); color: #fff; display: grid; place-content: center; text-align: center; font-size: 1.05rem; line-height: 1.25; padding: .8rem; transform: rotate(-7deg); }
+  .seal .todo { margin-top: .4rem; font-size: .74rem; }
+  .pause { position: absolute; left: max(1.25rem, calc((100% - 1140px) / 2)); bottom: 7.6rem; width: 44px; height: 44px; border: 1px solid rgba(255,255,255,.7); background: rgba(var(--sc),.35); color: #fff; cursor: pointer; display: grid; place-content: center; }
+  .pause svg { width: 14px; height: 14px; }
+
+  .book { position: relative; z-index: 2; margin-top: -76px; }
+  form.card { background: #fff; box-shadow: 0 22px 60px rgba(var(--sc),.17); padding: 1.5rem; display: grid; grid-template-columns: 1.15fr 1.15fr 1fr auto; gap: 1rem; align-items: end; }
+  .f > span:first-child { display: block; font-weight: 500; margin-bottom: .35rem; }
+  .pick { position: relative; display: flex; align-items: center; gap: .8rem; height: 76px; border: 1px solid var(--line); padding: 0 1rem; color: var(--main); }
+  .pick:hover { border-color: var(--main); }
+  .pick:focus-within { outline: 3px solid var(--focus); outline-offset: 2px; }
+  .pick b { font-family: var(--display); font-weight: 400; font-size: 2.9rem; line-height: 1; min-width: 1.15em; font-variant-numeric: lining-nums; }
+  .pick i { font-style: normal; line-height: 1.25; font-weight: 600; flex: 1; }
+  .pick i small { display: block; font-weight: 400; color: var(--text); font-size: .98rem; }
+  .pick svg { width: 20px; height: 20px; flex: none; }
+  .pick input, .pick select { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer; font-size: 16px; }
+  form.card .btn { height: 76px; padding-inline: 1.8rem; }
+  .under { margin: .8rem 0 0; font-size: .95rem; text-align: center; }
+
+  .results { border: 1px solid var(--line); padding: 1.7rem; margin-top: 1.6rem; scroll-margin-top: 84px; }
+  .results > h3 { font-size: 1.7rem; }
+  .res-note { margin: .4rem 0 1rem; font-size: 1rem; }
+  .rows { list-style: none; margin: 0; padding: 0; }
+  .rows > li { display: grid; grid-template-columns: 96px 1fr auto; gap: .4rem 1.2rem; align-items: center; padding: 1rem 0; border-top: 1px solid var(--line); }
+  .rows img { width: 96px; height: 72px; object-fit: cover; }
+  .rows strong { display: block; color: var(--main); font-weight: 600; }
+  .rows .meta { font-size: 1rem; line-height: 1.4; }
+  .step { display: flex; align-items: center; gap: .4rem; }
+  .step button { width: 44px; height: 44px; font-size: 1.4rem; line-height: 1; border: 1px solid var(--main); background: #fff; color: var(--main); cursor: pointer; }
+  .step button:disabled { opacity: .35; cursor: not-allowed; }
+  .step output { min-width: 5.6rem; text-align: center; }
+  .occ { grid-column: 2 / -1; display: flex; flex-wrap: wrap; gap: .5rem 1.2rem; }
+  .occ:empty { display: none; }
+  .occ select { font: inherit; min-height: 40px; border: 1px solid var(--line); background: #fff; color: var(--main); padding: 0 .4rem; }
+  .sum { display: flex; flex-wrap: wrap; gap: .8rem 1.4rem; align-items: center; justify-content: space-between; border-top: 1px solid var(--main); padding-top: 1.2rem; }
+  .sum span { font-weight: 600; color: var(--main); }
+  .btn:disabled { background: #DCE2DF; border-color: #DCE2DF; color: #5C6863; cursor: not-allowed; }
+  .final { margin: 1rem 0 0; padding: .8rem 1rem; background: var(--pale); }
+
+  .rooms { background: var(--pale); padding-bottom: clamp(3.5rem, 7vw, 5.5rem); }
+  .track { display: flex; gap: 1.4rem; overflow-x: auto; scroll-snap-type: x mandatory; margin-top: 2.8rem; padding-inline: max(1.25rem, calc((100% - 980px) / 2)); scrollbar-width: none; }
+  .track::-webkit-scrollbar { display: none; }
+  .room { flex: 0 0 min(980px, 100%); scroll-snap-align: center; text-align: center; }
+  .room figure { margin: 0; position: relative; }
+  .room img { width: 100%; height: clamp(300px, 46vw, 540px); object-fit: cover; }
+  .room figcaption { position: absolute; right: 0; bottom: 0; background: var(--main); color: #fff; padding: .55rem 1.1rem; font-weight: 500; }
+  .room h3 { margin-top: 1.6rem; }
+  .room p { margin: .5rem auto 1.3rem; max-width: 34rem; }
+  .arrows { display: flex; justify-content: center; align-items: center; gap: 1.2rem; margin-top: 2rem; }
+  .arrows button { width: 48px; height: 48px; border: 1px solid var(--main); background: transparent; color: var(--main); cursor: pointer; display: grid; place-content: center; }
+  .arrows button:hover { background: var(--main); color: #fff; }
+  .arrows svg { width: 20px; height: 20px; }
+
+  .bf .wrap { display: grid; grid-template-columns: 1.15fr 1fr; gap: clamp(2rem, 6vw, 5rem); align-items: center; }
+  .bf img { width: 100%; aspect-ratio: 5 / 4; object-fit: cover; }
+  .bf p { margin: 1.2rem 0 0; }
+
+  .near { background: var(--pale); }
+  .cards { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 1.6rem; margin-top: 3rem; }
+  .cards figure { margin: 0; }
+  .cards img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; }
+  .cards strong { display: block; font-family: var(--display); font-weight: 400; font-size: 1.45rem; color: var(--main); margin-top: 1rem; line-height: 1.25; }
+
+  .quote p { font-family: var(--display); font-size: clamp(1.5rem, 2.8vw, 2.1rem); line-height: 1.6; }
+  .quote p + p { font-family: var(--body); font-size: 1.05rem; margin-top: 1rem; }
+  .quote { padding-block: clamp(4rem, 7vw, 6rem); }
+
+  .info { border-top: 1px solid var(--line); }
+  .info .wrap { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(2.5rem, 6vw, 5rem); }
+  dl { margin: 1.6rem 0 0; }
+  dl div { display: flex; justify-content: space-between; gap: 1.5rem; padding: .75rem 0; border-top: 1px solid var(--line); }
+  dt { font-weight: 600; color: var(--main); }
+  dd { margin: 0; text-align: right; }
+  .btns { display: flex; flex-wrap: wrap; gap: .8rem; margin-top: 1.6rem; }
+  .small { font-size: .95rem; margin-top: 1rem; }
+
+  footer { background: var(--main); color: #fff; font-size: 1rem; }
+  footer .wrap { padding-block: 2.8rem; display: flex; flex-wrap: wrap; gap: 1.5rem 4rem; justify-content: space-between; }
+  footer strong { display: block; font-family: var(--display); font-weight: 400; font-size: 1.9rem; letter-spacing: .14em; color: #fff; }
+
+  .stick { position: fixed; inset: 0 0 auto; z-index: 20; background: #fff; border-bottom: 1px solid var(--line); transform: translateY(-110%); visibility: hidden; transition: transform .25s, visibility .25s; }
+  .stick.on { transform: none; visibility: visible; }
+  .stick .wrap { display: flex; align-items: center; justify-content: space-between; height: 68px; }
+  .stick .mark { font-size: 1.5rem; color: var(--main); }
+
+  @media (max-width: 1080px) {
+    form.card { grid-template-columns: 1fr 1fr; }
+    form.card .btn { height: 60px; }
+    form.card .f:nth-child(3), form.card .btn { grid-column: auto; }
+    form.card .btn { height: 76px; padding-inline: 1rem; }
+  }
+  @media (max-width: 680px) {
+    body { font-size: 1.08rem; }
+    .top nav { display: none; }
+    .top { grid-template-columns: auto 1fr; align-items: center; }
+    .mark { text-align: left; font-size: 1.9rem; padding: 0; }
+    .hero { min-height: 640px; }
+    .hero-copy { bottom: 8.2rem; }
+    .hero-copy p { font-size: 1.1rem; }
+    .seal { width: 128px; height: 128px; font-size: .92rem; top: 21%; }
+    .pause { bottom: auto; top: 25%; }
+    .book { margin-top: -96px; }
+    form.card { padding: 1rem; gap: .8rem; }
+    .pick { padding: 0 .7rem; gap: .55rem; height: 70px; }
+    .pick b { font-size: 2.2rem; }
+    .pick i, .pick i small { font-size: .92rem; }
+    .pick svg { display: none; }
+    form.card .f:nth-child(3), form.card .btn { grid-column: 1 / -1; }
+    form.card .btn { height: 58px; }
+    .results { padding: 1.2rem; }
+    .rows > li { grid-template-columns: 72px 1fr; }
+    .rows img { width: 72px; }
+    .step, .occ { grid-column: 1 / -1; }
+    .bf .wrap, .info .wrap { grid-template-columns: minmax(0,1fr); }
+    .cards { grid-template-columns: minmax(0,1fr); gap: 2.4rem; }
+    .cards img { aspect-ratio: 1; }
+    .room { flex-basis: 100%; }
+  }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .slide, .stick { transition: none; } }
+  .room .fade { position: relative; overflow: hidden; } .fade img { opacity: 0; transition: opacity 1.4s ease; } .fade img:not(:first-child) { position: absolute; inset: 0; width: 100%; height: 100% !important; } .fade img.on { opacity: 1; }
+  .ticks { position: absolute; left: 1rem; bottom: 1rem; display: flex; gap: 6px; } .ticks i { width: 26px; height: 4px; border-radius: 2px; background: rgba(255,255,255,.55); box-shadow: 0 0 3px rgba(0,0,0,.4); } .ticks i.on { background: #fff; }
+  .pause.in { position: static; margin: 0; background: transparent; border-color: currentColor; color: var(--main); } #track + .pause.in { margin: 2rem auto 0; }
+  @media (prefers-reduced-motion: reduce) { .fade img { transition: none; } }
+
+  .hist .wrap { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: clamp(2rem, 6vw, 5.5rem); align-items: center; } .hist img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; } .hist .open { font-size: 1.32em; line-height: 1.5; color: var(--dark, var(--main)); margin-top: 1.4rem; } .hist p { max-width: 34rem; } .hist .own { margin-top: 1.6rem; } .hist .sig { margin-top: .9rem; } @media (max-width: 860px) { .hist .wrap { grid-template-columns: minmax(0, 1fr); } .hist img { aspect-ratio: 5 / 4; } }
+  .cred { display: block; margin-top: .8rem; font-size: .84rem; line-height: 1.45; } .cred a { text-underline-offset: .2em; }
+  .grid-rooms { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 2rem 1.6rem; margin-top: 2.8rem; }
+  .grid-rooms .room { text-align: left; display: flex; flex-direction: column; align-items: flex-start; }
+  .grid-rooms .room figure { width: 100%; } .grid-rooms .room img { height: auto; aspect-ratio: 4 / 3; }
+  .grid-rooms .room p { margin: .5rem 0 1.2rem; } .grid-rooms .room .btn { margin-top: auto; }
+  .scroll { overflow-x: auto; margin-top: 2.4rem; }
+  table { border-collapse: collapse; width: 100%; min-width: 620px; background: #fff; text-align: left; }
+  th, td { border: 1px solid var(--line); padding: .8rem 1rem; vertical-align: top; } th { color: var(--main); font-weight: 600; }
+  @media (max-width: 680px) { .grid-rooms { grid-template-columns: minmax(0,1fr); } }
+
+  :root { --main: #1F3566; --dark: #12203F; --sc: 14,22,46; --text: #4A5166; --pale: #EEF1F7; --line: #D3D9E6; --focus: #A36A12; --display: 'Viaoda Libre', Georgia, serif; --body: 'Ysabeau Office', system-ui, sans-serif; }
+  body { font-size: 1.14rem; } h1, h2, h3 { font-weight: 400; font-variant-ligatures: none; } h2 { font-size: clamp(2.3rem, 4.800vw, 3.900rem); } h3 { font-size: 1.700rem; } h1, h2, h3 { letter-spacing: 0; line-height: 1.1; } .mark { letter-spacing: 0; padding: 0; } footer strong { letter-spacing: 0; } .seal .todo { font-weight: 400; } .mark { font-size: 3.1rem; font-weight: 400; font-variant-ligatures: none; } .seal { background: #E7C67C; color: #12203F; font-weight: 600; }
+  .planetarij { background: #1B2C57; background: radial-gradient(90% 90% at 25% 50%, #2A4180, #12203F 75%); color: #CBD3E8; } .planetarij h2 { color: #F4DFA8; } .planetarij .lead { color: #CBD3E8; }
+  .orr { display: block; width: 100%; max-width: 620px; height: auto; margin: 0 auto; } .arm, .g1, .g2 { transition: transform 1.5s cubic-bezier(.45,.05,.2,1); } .arm { transform-origin: 300px 300px; cursor: pointer; outline: none; } .arm:focus-visible circle:nth-of-type(2), .crk:focus-visible circle:nth-of-type(2) { stroke: #fff; stroke-width: 4; } .crk { cursor: pointer; outline: none; } .hnd { transform-origin: 86px 514px; transition: transform 1.2s cubic-bezier(.45,.05,.2,1); } .crk:hover .hnd { filter: brightness(1.2); }
+  .solo .duo > .pause.in, .solo .duo > .pause { grid-column: 2; justify-self: center; margin: -3rem 0 0; } @media (max-width: 980px) { .solo .duo > .pause.in, .solo .duo > .pause { grid-column: 1; margin: -1rem 0 0; } }
+  .kinds { display: flex; flex-wrap: wrap; gap: .6rem; margin-top: 1.4rem; } .kinds button { font: inherit; font-weight: 700; line-height: 1.2; color: #F4DFA8; background: rgba(255,255,255,.08); border: 0; border-radius: 6px; padding: .85rem 1.2rem; cursor: pointer; } .kinds button[aria-pressed="true"] { background: #E7C67C; color: #12203F; }
+  .solo.planetarij .room { background: #F8F6F0; color: #4A5166; padding: 1rem 1.2rem .6rem; } .solo.planetarij .room h3 { color: #1F3566; } .planetarij .pause { color: #F4DFA8; } .planetarij .duo { grid-template-columns: 1.15fr 1fr; }
+  .hist img { aspect-ratio: 5 / 4; } @media (max-width: 860px) { .planetarij .duo { grid-template-columns: minmax(0,1fr); } } @media (max-width: 680px) { .mark { font-size: 2.1rem; } } @media (prefers-reduced-motion: reduce) { .arm, .g1, .g2, .hnd { transition: none; } }
+
+  .solo #track { margin: 0; } .solo .room { display: block; text-align: left; } .solo .room img { width: 100%; height: clamp(280px, 34vw, 440px); object-fit: cover; } .solo .room h3 { margin-top: 1.3rem; } .solo .room p { margin: .5rem 0 1.2rem; max-width: 36rem; } .solo .pause.in { margin: 1.2rem 0 0; }
+  .solo .duo { display: grid; grid-template-columns: 1fr 1.25fr; gap: clamp(2rem, 5vw, 4.5rem); align-items: center; margin-top: 2.8rem; } .lead { max-width: 40rem; margin: 1rem 0 0; }
+  @media (max-width: 860px) { .solo .duo { grid-template-columns: minmax(0,1fr); } }
+  .solo.planetarij .duo { grid-template-columns: 1.15fr 1fr; } @media (max-width: 860px) { .solo.planetarij .duo { grid-template-columns: minmax(0,1fr); } }  @media (min-width: 681px) and (max-width: 1080px) { .mark { font-size: 2.05rem; } }
+</style></head><body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+    <!-- Flags -->
+    <symbol id="fl-hr" viewBox="0 0 30 20"><rect width="30" height="20" fill="#171796"/><rect width="30" height="13.33" fill="#fff"/><rect width="30" height="6.67" fill="#FF0000"/><g transform="translate(12 4.5)"><path d="M0 0 H6 V5 Q6 8.5 3 9.5 Q0 8.5 0 5 Z" fill="#fff" stroke="#FF0000" stroke-width=".4"/><g fill="#FF0000"><rect x="0" y="0" width="1.5" height="1.5"/><rect x="3" y="0" width="1.5" height="1.5"/><rect x="1.5" y="1.5" width="1.5" height="1.5"/><rect x="4.5" y="1.5" width="1.5" height="1.5"/><rect x="0" y="3" width="1.5" height="1.5"/><rect x="3" y="3" width="1.5" height="1.5"/><rect x="1.5" y="4.5" width="1.5" height="1.5"/><rect x="4.5" y="4.5" width="1.5" height="1.5"/><rect x="0" y="6" width="1.5" height="1.5"/><rect x="3" y="6" width="1.5" height="1.5"/><rect x="1.5" y="7.5" width="1.5" height="1.5"/></g></g></symbol>
+    <symbol id="fl-gb" viewBox="0 0 60 30"><clipPath id="gbc"><path d="M0 0 V30 H60 V0 Z"/></clipPath><clipPath id="gbt"><path d="M30 15 H60 V30 Z V30 H0 Z H0 V0 Z V0 H60 Z"/></clipPath><g clip-path="url(#gbc)"><path d="M0 0 V30 H60 V0 Z" fill="#012169"/><path d="M0 0 L60 30 M60 0 L0 30" stroke="#fff" stroke-width="6"/><path d="M0 0 L60 30 M60 0 L0 30" clip-path="url(#gbt)" stroke="#C8102E" stroke-width="4"/><path d="M30 0 V30 M0 15 H60" stroke="#fff" stroke-width="10"/><path d="M30 0 V30 M0 15 H60" stroke="#C8102E" stroke-width="6"/></g></symbol>
+    <symbol id="fl-de" viewBox="0 0 5 3"><rect width="5" height="3" fill="#FFCE00"/><rect width="5" height="2" fill="#DD0000"/><rect width="5" height="1" fill="#000"/></symbol>
+
+<symbol id="cal" viewBox="0 0 20 20"><path d="M2.5 4.5h15v13h-15zM2.5 8.5h15M6.5 2v4M13.5 2v4" fill="none" stroke="currentColor" stroke-width="1.4"/></symbol>
+<symbol id="dn" viewBox="0 0 20 20"><path d="M4 7.5l6 6 6-6" fill="none" stroke="currentColor" stroke-width="1.6"/></symbol>
+</defs></svg>
+
+<div class="concept" role="note"><div class="wrap">
+  <span data-i18n="concept"></span>
+  <div class="langs" id="langs">
+    <button type="button" class="lang-now" id="langNow" aria-expanded="false" aria-controls="langMenu" aria-label="Jezik / Language"><span id="langFlag"></span><span id="langCode"></span><svg class="arrow" viewBox="0 0 12 8" aria-hidden="true"><path d="M1.5 1.5 6 6l4.5-4.5" fill="none" stroke="currentColor" stroke-width="2"/></svg></button>
+    <div class="lang-menu" id="langMenu" hidden>
+      <button type="button" data-lang="hr" lang="hr"><svg aria-hidden="true"><use href="#fl-hr"/></svg>Hrvatski</button>
+      <button type="button" data-lang="en" lang="en"><svg aria-hidden="true" viewBox="0 0 60 30" preserveAspectRatio="none"><use href="#fl-gb"/></svg>English</button>
+    </div>
+  </div>
+</div></div>
+
+
+<div class="stick" id="stick"><div class="wrap"><a class="mark" href="#top">Palacio Celeste</a><a class="btn" href="#book" data-i18n="bookBtn"></a></div></div>
+<div class="hero" id="top"><img class="slide on" data-photo="s1" data-w="2000" alt="" fetchpriority=high><img class="slide" data-photo="s2" data-w="2000" alt=""><img class="slide" data-photo="s3" data-w="2000" alt="">
+  <header class="top wrap"><nav aria-label="Main"><a href="#rooms" data-i18n="navRooms"></a><a href="#near" data-i18n="navNear"></a><a href="#info" data-i18n="navInfo"></a></nav>
+  <a class="mark" href="#top">Palacio Celeste<small>Dubrovnik, Old Town</small></a><a class="btn" href="#book" data-i18n="bookBtn"></a></header>
+  <div class="seal"><span data-i18n="seal"></span><span class="todo" data-i18n="sealTodo"></span></div>
+  <div class="hero-copy"><h1 data-i18n="heroTitle"></h1><p data-i18n="heroText"></p></div><button type="button" class="pause" id="pause"></button></div>
+<main><div class="wrap book" id="book">
+  <form class="card" id="form" novalidate>
+    <label class="f"><span data-i18n="inL"></span><span class="pick"><b id="inD"></b><i id="inM"></i><svg aria-hidden="true"><use href="#cal"/></svg><input type="date" id="arrive"></span></label>
+    <label class="f"><span data-i18n="outL"></span><span class="pick"><b id="outD"></b><i id="outM"></i><svg aria-hidden="true"><use href="#cal"/></svg><input type="date" id="depart"></span></label>
+    <label class="f"><span data-i18n="guestsL"></span><span class="pick"><b id="gN"></b><i id="gT"></i><svg aria-hidden="true"><use href="#dn"/></svg><select id="guests"></select></span></label>
+    <button type="submit" class="btn" data-i18n="checkBtn"></button>
+  </form>
+  <p class="under" data-i18n="photoNote"></p>
+  <div class="results" id="results" hidden>
+    <h3 id="resHead"></h3><p class="res-note" data-i18n="resNote"></p>
+    <ul class="rows" id="rows"></ul>
+    <div class="sum"><span id="status" aria-live="polite"></span><button type="button" class="btn" id="cont" data-i18n="contBtn" disabled></button></div>
+    <p class="final" id="final" hidden data-i18n="final"></p>
+  </div>
+</div>
+
+<section class="center intro"><div class="wrap"><h2 data-i18n="introT"></h2><p data-i18n="introP"></p></div></section><section class="solo planetarij" id="rooms"><div class="wrap"><h2 data-i18n="roomsT"></h2><p class="lead" data-i18n="roomsP"></p><div class="duo"><div><svg class="orr" id="orr" viewBox="0 0 640 600"><defs><radialGradient id="sn" cx=".38" cy=".34" r=".75"><stop offset="0" stop-color="#FFF6D2"/><stop offset=".45" stop-color="#F0C55E"/><stop offset="1" stop-color="#A9741C"/></radialGradient><radialGradient id="pa" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#F8E7E0"/><stop offset=".5" stop-color="#C98268"/><stop offset="1" stop-color="#63301F"/></radialGradient><radialGradient id="pb" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#E4F4F6"/><stop offset=".5" stop-color="#6FA7B8"/><stop offset="1" stop-color="#1D4655"/></radialGradient><linearGradient id="br" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F4D78E"/><stop offset=".5" stop-color="#B98A35"/><stop offset="1" stop-color="#7A5518"/></linearGradient></defs>
+<g aria-hidden="true"><circle cx="300" cy="300" r="278" fill="#0E1A36" stroke="url(#br)" stroke-width="14"/><g stroke="#C79E4C" stroke-width="2"><path d="M568.0 300.0L546.0 300.0"/><path d="M566.5 328.0L554.6 326.8"/><path d="M562.1 355.7L550.4 353.2"/><path d="M554.9 382.8L543.5 379.1"/><path d="M544.8 409.0L533.9 404.1"/><path d="M532.1 434.0L513.0 423.0"/><path d="M516.8 457.5L507.1 450.5"/><path d="M499.2 479.3L490.2 471.3"/><path d="M479.3 499.2L471.3 490.2"/><path d="M457.5 516.8L450.5 507.1"/><path d="M434.0 532.1L423.0 513.0"/><path d="M409.0 544.8L404.1 533.9"/><path d="M382.8 554.9L379.1 543.5"/><path d="M355.7 562.1L353.2 550.4"/><path d="M328.0 566.5L326.8 554.6"/><path d="M300.0 568.0L300.0 546.0"/><path d="M272.0 566.5L273.2 554.6"/><path d="M244.3 562.1L246.8 550.4"/><path d="M217.2 554.9L220.9 543.5"/><path d="M191.0 544.8L195.9 533.9"/><path d="M166.0 532.1L177.0 513.0"/><path d="M142.5 516.8L149.5 507.1"/><path d="M120.7 499.2L128.7 490.2"/><path d="M100.8 479.3L109.8 471.3"/><path d="M83.2 457.5L92.9 450.5"/><path d="M67.9 434.0L87.0 423.0"/><path d="M55.2 409.0L66.1 404.1"/><path d="M45.1 382.8L56.5 379.1"/><path d="M37.9 355.7L49.6 353.2"/><path d="M33.5 328.0L45.4 326.8"/><path d="M32.0 300.0L54.0 300.0"/><path d="M33.5 272.0L45.4 273.2"/><path d="M37.9 244.3L49.6 246.8"/><path d="M45.1 217.2L56.5 220.9"/><path d="M55.2 191.0L66.1 195.9"/><path d="M67.9 166.0L87.0 177.0"/><path d="M83.2 142.5L92.9 149.5"/><path d="M100.8 120.7L109.8 128.7"/><path d="M120.7 100.8L128.7 109.8"/><path d="M142.5 83.2L149.5 92.9"/><path d="M166.0 67.9L177.0 87.0"/><path d="M191.0 55.2L195.9 66.1"/><path d="M217.2 45.1L220.9 56.5"/><path d="M244.3 37.9L246.8 49.6"/><path d="M272.0 33.5L273.2 45.4"/><path d="M300.0 32.0L300.0 54.0"/><path d="M328.0 33.5L326.8 45.4"/><path d="M355.7 37.9L353.2 49.6"/><path d="M382.8 45.1L379.1 56.5"/><path d="M409.0 55.2L404.1 66.1"/><path d="M434.0 67.9L423.0 87.0"/><path d="M457.5 83.2L450.5 92.9"/><path d="M479.3 100.8L471.3 109.8"/><path d="M499.2 120.7L490.2 128.7"/><path d="M516.8 142.5L507.1 149.5"/><path d="M532.1 166.0L513.0 177.0"/><path d="M544.8 191.0L533.9 195.9"/><path d="M554.9 217.2L543.5 220.9"/><path d="M562.1 244.3L550.4 246.8"/><path d="M566.5 272.0L554.6 273.2"/></g><g class="g1" style="transform-origin:300px 300px"><path d="M392.0 300.0L401.1 303.8L400.8 308.9L391.3 311.5L390.0 319.1L398.1 324.8L396.8 329.7L386.9 330.3L384.0 337.4L390.8 344.6L388.5 349.1L378.7 347.7L374.4 354.1L379.6 362.5L376.3 366.4L367.1 363.0L361.6 368.4L364.8 377.7L360.8 380.9L352.5 375.5L346.0 379.7L347.3 389.5L342.7 391.7L335.7 384.8L328.4 387.5L327.6 397.4L322.7 398.6L317.2 390.4L309.6 391.5L306.8 401.0L301.7 401.2L298.1 392.0L290.4 391.5L285.6 400.2L280.6 399.3L279.0 389.6L271.6 387.5L265.1 395.0L260.4 393.1L260.8 383.2L254.0 379.7L246.1 385.7L241.9 382.9L244.4 373.3L238.4 368.4L229.5 372.6L225.9 369.0L230.4 360.1L225.6 354.1L215.9 356.4L213.2 352.1L219.4 344.3L216.0 337.4L206.1 337.6L204.3 332.9L211.9 326.6L210.0 319.1L200.3 317.3L199.5 312.3L208.3 307.7L208.0 300.0L198.9 296.2L199.2 291.1L208.7 288.5L210.0 280.9L201.9 275.2L203.2 270.3L213.1 269.7L216.0 262.6L209.2 255.4L211.5 250.9L221.3 252.3L225.6 245.9L220.4 237.5L223.7 233.6L232.9 237.0L238.4 231.6L235.2 222.3L239.2 219.1L247.5 224.5L254.0 220.3L252.7 210.5L257.3 208.3L264.3 215.2L271.6 212.5L272.4 202.6L277.3 201.4L282.8 209.6L290.4 208.5L293.2 199.0L298.3 198.8L301.9 208.0L309.6 208.5L314.4 199.8L319.4 200.7L321.0 210.4L328.4 212.5L334.9 205.0L339.6 206.9L339.2 216.8L346.0 220.3L353.9 214.3L358.1 217.1L355.6 226.7L361.6 231.6L370.5 227.4L374.1 231.0L369.6 239.9L374.4 245.9L384.1 243.6L386.8 247.9L380.6 255.7L384.0 262.6L393.9 262.4L395.7 267.1L388.1 273.4L390.0 280.9L399.7 282.7L400.5 287.7L391.7 292.3Z" fill="#9A732B" stroke="#6B4C16" stroke-width="1.500"/><circle cx="353.4" cy="300.0" r="18.4" fill="#12203F"/><circle cx="316.5" cy="350.7" r="18.4" fill="#12203F"/><circle cx="256.8" cy="331.4" r="18.4" fill="#12203F"/><circle cx="256.8" cy="268.6" r="18.4" fill="#12203F"/><circle cx="316.5" cy="249.2" r="18.4" fill="#12203F"/><circle cx="300" cy="300" r="12.9" fill="#6B4C16"/></g><g class="g2" style="transform-origin:404px 372px"><path d="M438.0 372.0L441.2 375.5L440.5 380.2L436.3 382.5L433.4 389.0L434.5 393.7L431.5 397.3L426.8 397.3L421.0 401.4L419.6 406.0L415.2 407.7L411.1 405.3L404.0 406.0L400.5 409.2L395.8 408.5L393.5 404.3L387.0 401.4L382.3 402.5L378.7 399.5L378.7 394.8L374.6 389.0L370.0 387.6L368.3 383.2L370.7 379.1L370.0 372.0L366.8 368.5L367.5 363.8L371.7 361.5L374.6 355.0L373.5 350.3L376.5 346.7L381.2 346.7L387.0 342.6L388.4 338.0L392.8 336.3L396.9 338.7L404.0 338.0L407.5 334.8L412.2 335.5L414.5 339.7L421.0 342.6L425.7 341.5L429.3 344.5L429.3 349.2L433.4 355.0L438.0 356.4L439.7 360.8L437.3 364.9Z" fill="#B98A35" stroke="#6B4C16" stroke-width="1.500"/><circle cx="423.7" cy="372.0" r="6.8" fill="#12203F"/><circle cx="410.1" cy="390.8" r="6.8" fill="#12203F"/><circle cx="388.0" cy="383.6" r="6.8" fill="#12203F"/><circle cx="388.0" cy="360.4" r="6.8" fill="#12203F"/><circle cx="410.1" cy="353.2" r="6.8" fill="#12203F"/><circle cx="404" cy="372" r="4.8" fill="#6B4C16"/></g><g class="g2" style="transform-origin:214px 402px"><path d="M262.0 402.0L266.7 405.7L266.1 410.7L260.7 413.2L258.3 420.4L261.2 425.6L258.8 429.9L252.8 430.2L247.9 435.9L248.6 441.9L244.7 445.0L239.1 442.9L232.4 446.3L230.7 452.1L225.9 453.4L221.5 449.4L214.0 450.0L210.3 454.7L205.3 454.1L202.8 448.7L195.6 446.3L190.4 449.2L186.1 446.8L185.8 440.8L180.1 435.9L174.1 436.6L171.0 432.7L173.1 427.1L169.7 420.4L163.9 418.7L162.6 413.9L166.6 409.5L166.0 402.0L161.3 398.3L161.9 393.3L167.3 390.8L169.7 383.6L166.8 378.4L169.2 374.1L175.2 373.8L180.1 368.1L179.4 362.1L183.3 359.0L188.9 361.1L195.6 357.7L197.3 351.9L202.1 350.6L206.5 354.6L214.0 354.0L217.7 349.3L222.7 349.9L225.2 355.3L232.4 357.7L237.6 354.8L241.9 357.2L242.2 363.2L247.9 368.1L253.9 367.4L257.0 371.3L254.9 376.9L258.3 383.6L264.1 385.3L265.4 390.1L261.4 394.5Z" fill="#A67C2E" stroke="#6B4C16" stroke-width="1.500"/><circle cx="241.8" cy="402.0" r="9.6" fill="#12203F"/><circle cx="222.6" cy="428.5" r="9.6" fill="#12203F"/><circle cx="191.5" cy="418.4" r="9.6" fill="#12203F"/><circle cx="191.5" cy="385.6" r="9.6" fill="#12203F"/><circle cx="222.6" cy="375.5" r="9.6" fill="#12203F"/><circle cx="214" cy="402" r="6.7" fill="#6B4C16"/></g><circle cx="300" cy="300" r="140" fill="none" stroke="#C79E4C" stroke-opacity=".55" stroke-width="1.500"/><circle cx="300" cy="300" r="212" fill="none" stroke="#C79E4C" stroke-opacity=".55" stroke-width="1.500"/></g>
+<g class="arm" data-i="0" role="button" tabindex="0"><path d="M300 294h140v12H300z" fill="url(#br)"/><circle cx="440" cy="300" r="46" fill="transparent"/><circle cx="440" cy="300" r="34" fill="url(#pa)"/><path d="M409 288c18 8 44 8 62 0M407 306c20 9 46 9 66 0" stroke="#F3D8CC" stroke-opacity=".55" stroke-width="3" fill="none"/></g>
+<g class="arm" data-i="1" role="button" tabindex="0"><path d="M300 295h212v10H300z" fill="url(#br)"/><circle cx="512" cy="300" r="52" fill="transparent"/><circle cx="512" cy="300" r="40" fill="url(#pb)"/><ellipse cx="512" cy="300" rx="62" ry="14" fill="none" stroke="#E7C67C" stroke-width="5" transform="rotate(64 512 300)"/><circle cx="548" cy="250" r="11" fill="url(#sn)"/></g>
+<g aria-hidden="true"><circle cx="300" cy="300" r="44" fill="url(#sn)"/><path d="M560 284h66l10 16-10 16h-66l-12-16z" fill="url(#br)" stroke="#6B4C16" stroke-width="1.500"/></g>
+<g class="crk" id="crk" role="button" tabindex="0"><circle cx="86" cy="514" r="62" fill="transparent"/><circle cx="86" cy="514" r="26" fill="url(#br)" stroke="#6B4C16" stroke-width="2"/><g class="hnd"><path d="M80 514V462h12v52z" fill="url(#br)" stroke="#6B4C16" stroke-width="1.500"/><rect x="74" y="432" width="24" height="34" rx="10" fill="#7C2F2A" stroke="#4D1815" stroke-width="2"/></g></g></svg><div class="kinds" id="kinds"></div></div><div id="track"></div></div></div></section><section class="hist" id="story"><div class="wrap"><img data-photo="hist" data-w="1100" alt="" loading="lazy"><div><h2 data-i18n="hT"></h2><p class="open" data-i18n="h1"></p><p data-i18n="h2"></p><p class="own"><span class="todo" data-i18n="h3"></span></p><p class="sig"><span class="todo" data-i18n="quoteBy"></span></p></div></div></section><section class="near" id="near"><div class="wrap"><div class="center"><h2 data-i18n="nearT"></h2><p data-i18n="nearP"></p></div><div class="cards" id="cards"></div></div></section><section class="info" id="info"><div class="wrap"><div><h2 data-i18n="infoT"></h2><dl id="facts"></dl></div>
+<div><h2 data-i18n="whereT"></h2><p style="margin:1.6rem 0 0">Palacio Celeste<br>Ulica Nikole Božidarevića 2<br>20000 Dubrovnik</p><p data-i18n="whereP"></p><div class="btns"><a class="btn" href="https://wa.me/385912314011" target="_blank" rel="noopener" data-i18n="waBtn"></a><a class="btn line" id="maps" target="_blank" rel="noopener" data-i18n="mapsBtn"></a></div><p class="small" data-i18n="gNote"></p></div></div></section></main>
+<footer><div class="wrap"><div><strong>Palacio Celeste</strong>Ulica Nikole Božidarevića 2, 20000 Dubrovnik<br>+385 91 231 4011</div><div style="max-width:32rem"><span data-i18n="concept"></span> <span data-i18n="photoNote"></span><span class="cred">Wikimedia Commons: <a href="https://commons.wikimedia.org/wiki/File:Dubrovnik_2016-05-26_DSC06252_view_from_the_wall.jpg">Ponor</a> (<a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>), <a href="https://commons.wikimedia.org/wiki/File:View_of_Dubrovnik_from_atop_the_city_walls_%2827%29_%2830056393092%29.jpg">Richard Mortel</a> (<a href="https://creativecommons.org/licenses/by/2.0/">CC BY 2.0</a>), <a href="https://commons.wikimedia.org/wiki/File:Niccol%C3%B2_ragusino_%28nikola_bozidarovic%29%2C_trittico%2C_1500-10_ca.JPG">Sailko</a> (<a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a>).</span></div></div></footer>
+<script>
+const SLUG = "palacio-celeste", NAME = "Palacio Celeste", CAROUSEL = false, MAPS_URL = "https://maps.google.com/maps?cid=12455423604562743319";
+const MAX_GUESTS = 8; const ROOM_SHIFT = 2;
+const PHOTOS = { s1: "W:9/95/Dubrovnik_2016-05-26_DSC06252_view_from_the_wall.jpg", s2: "photo-1757268912393-b193f1a096bd", s3: "photo-1612806016246-13353eda09e7", dlx: "photo-1711059985570-4c32ed12a12c", jun: "photo-1590490360182-c33d57733427", n1: "photo-1757268912393-b193f1a096bd", n2: "photo-1598259218735-3d05c504e64f", n3: "W:e/ec/View_of_Dubrovnik_from_atop_the_city_walls_%2827%29_%2830056393092%29.jpg", hist: "W:3/3f/Niccol%C3%B2_ragusino_%28nikola_bozidarovic%29%2C_trittico%2C_1500-10_ca.JPG" };
+const ROOMS = [
+  { id: "dlx", cap: 2, free: 2, tag: { hr: "2 osobe", en: "2 guests" }, name: { hr: "Deluxe dvokrevetna", en: "Deluxe Double" }, d: { hr: "Bračni krevet, grijani pod, televizor od 40 inča, radni stol, minibar i aparat za kavu. Zvučna izolacija i klima-uređaj.", en: "A double bed, a heated floor, a 40-inch TV, a desk, a minibar and a coffee maker. Soundproofing and air conditioning." } },
+  { id: "jun", cap: 3, free: 1, tag: { hr: "2 + 1 osoba", en: "2 + 1 guests" }, name: { hr: "Deluxe junior suite", en: "Deluxe Junior Suite" }, d: { hr: "Više prostora i kauč na razvlačenje za treću osobu, mali mjesec ovog planeta. Grijani pod, minibar i aparat za kavu.", en: "More space and a sofa bed for a third guest, this planet's little moon. A heated floor, a minibar and a coffee maker." } }
+];
+const NEAR = [
+  ["n1", { hr: "Plaža Buža", en: "Buža beach" }, { hr: "Oko 4 minute pješice", en: "About 4 minutes on foot" }],
+  ["n2", { hr: "Ulice starog grada", en: "The old streets" }, { hr: "Počinju na vašem pragu", en: "They start at your doorstep" }],
+  ["n3", { hr: "Gradske zidine", en: "The city walls" }, { hr: "Šetnja iznad krovova i mora", en: "A walk above the roofs and the sea" }]
+];
+let sel = 0; const only = () => [...$("track").children].forEach((c, i) => { c.hidden = i !== sel; });
+const pickRoom = (box, f) => { const u = () => { only(); box.querySelectorAll("[data-i]").forEach(b => b.setAttribute("aria-pressed", String(+b.dataset.i === sel))); if (f) f(); }; box.querySelectorAll("[data-i]").forEach(b => b.onclick = () => { sel = +b.dataset.i; u(); }); u(); };
+const HR = { photoNote: "Fotografije su ilustrativne (Unsplash i Wikimedia Commons). Na pravoj stranici stoje fotografije vaše kuće, izvana i iznutra.", heroTitle: "Nebo nad starim gradom", heroText: "Mirne sobe za odrasle u staroj jezgri Dubrovnika, četiri minute od kupanja na Buži.",
+  introT: "Palača bez buke", introP: "Zvučna izolacija zadrži grad vani, a grijani pod dočeka bose noge. Kuća je samo za punoljetne goste, pa je i zajutra tiho.",
+  roomsT: "Okrenite nebeski stroj", roomsP: "Povucite crvenu ručku ili dodirnite planet. Kad stane pred kazaljku, otvara se njegova soba.", ck: "Okreni",
+  hT: "Ulica jednog slikara", h1: "Naša ulica nosi ime Nikole Božidarevića, slikara dubrovačke renesanse koji je umro 1517.", h2: "Sačuvalo se vrlo malo njegovih slika. Ova, triptih obitelji Bundić, čuva se u dominikanskom samostanu, u istim gradskim zidinama. Pogledajte lijevo krilo: sveti Vlaho u rukama drži Dubrovnik, onakav kakav je bio prije potresa.", h3: "[Vlasnici dodaju dvije rečenice: što znaju o palači i zašto nosi ime Celeste]",
+  nearT: "U blizini", nearP: "Planeti se okreću oko kuće, a vi oko starog grada.", whereP: "Ulica Nikole Božidarevića 2, u staroj jezgri. Zračna luka je oko 17 km od kuće.",
+  facts: [["Prijava", "14:00 – 24:00"], ["Odjava", "do 10:00"], ["Gosti", "stariji od 18 godina"], ["Plaćanje", "gotovina"], ["U sobama", "grijani pod, TV 40\", minibar, aparat za kavu"], ["Kućni ljubimci", "nisu dopušteni"], ["Broj soba", "<span class='todo'>[potvrđuju vlasnici]</span>"]] };
+const EN = { photoNote: "Photos are illustrative (Unsplash and Wikimedia Commons). The live site shows photos of your house, outside and inside.", heroTitle: "A sky above the Old Town", heroText: "Quiet rooms for adults in the heart of old Dubrovnik, four minutes from a swim at Buža.",
+  introT: "A palace without the noise", introP: "Soundproofing keeps the city outside and a heated floor greets bare feet. The house is for adults only, so the mornings are quiet too.",
+  roomsT: "Turn the heavenly machine", roomsP: "Pull the red handle or touch a planet. When it stops at the pointer, its room opens.", ck: "Turn",
+  hT: "A painter's street", h1: "Our street is named after Nikola Božidarević, a painter of the Dubrovnik Renaissance who died in 1517.", h2: "Very few of his paintings have survived. This one, the triptych of the Bundić family, is kept in the Dominican monastery, inside the same city walls. Look at the left wing: St Blaise is holding Dubrovnik in his hands, as it was before the earthquake.", h3: "[Owners add two sentences: what they know about the palace and why it is called Celeste]",
+  nearT: "Nearby", nearP: "The planets turn around the house, and you around the Old Town.", whereP: "Ulica Nikole Božidarevića 2, in the Old Town. The airport is about 17 km from the house.",
+  facts: [["Check-in", "14:00 – 24:00"], ["Check-out", "by 10:00"], ["Guests", "over 18"], ["Payment", "cash"], ["In the rooms", "heated floor, 40\" TV, minibar, coffee maker"], ["Pets", "not allowed"], ["Number of rooms", "<span class='todo'>[owners to confirm]</span>"]] };
+const AN = [0, 205]; let trn = 0;
+function extra(L) {
+  const box = $("orr"), ar = [...box.querySelectorAll(".arm")]; $("kinds").innerHTML = ROOMS.map((r, i) => `<button type="button" data-i="${i}">${r.name[lang]}</button>`).join("");
+  ar.forEach((g, i) => g.setAttribute("aria-label", ROOMS[i].name[lang])); $("crk").setAttribute("aria-label", L.ck);
+  const all = [...ar, ...$("kinds").children], u = () => { only(); all.forEach(b => b.setAttribute("aria-pressed", String(+b.dataset.i === sel))); ar.forEach((g, i) => { g.style.transform = `rotate(${AN[i]}deg)`; }); box.querySelectorAll(".g1").forEach(g => g.style.transform = `rotate(${trn * 155}deg)`); box.querySelectorAll(".g2").forEach(g => g.style.transform = `rotate(${-trn * 310}deg)`); box.querySelector(".hnd").style.transform = `rotate(${trn * 360}deg)`; };
+  const to = i => { if (i === sel) return; sel = i; trn++; AN[i] = Math.ceil((AN[i] + 1) / 360) * 360; AN[1 - i] += i ? 145 : 165; u(); };
+  all.forEach(b => b.onclick = () => to(+b.dataset.i)); $("crk").onclick = () => to(1 - sel); [...ar, $("crk")].forEach(g => g.onkeydown = e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); g.onclick(); } }); u();
+}
+
+const DEFAULT_LANG = "hr", AUTHOR = "Mauro Nicolau Rossi, Rossi Tech";
+const eur = (n, l) => n.toLocaleString(l);
+const T = { hr: {
+    concept: `Dizajnerski koncept za ${NAME}. Autor koncepta: ${AUTHOR}. Ovo nije službena web stranica objekta.`,
+    photoNote: "Fotografije su ilustrativne (Unsplash). Na pravoj stranici stoje fotografije vaše kuće, izvana i iznutra.",
+    navRooms: "Sobe", navNear: "U blizini", navInfo: "Informacije", bookBtn: "Rezerviraj", seal: "Najbolja cijena izravno kod nas", sealTodo: "[potvrđuju vlasnici]",
+    inL: "Dolazak", outL: "Odlazak", guestsL: "Gosti", checkBtn: "Provjeri dostupnost", gWord: n => pl(n, "gost", "gosta", "gostiju"), gSub: "sobe birate zatim",
+    prev: "Prethodna soba", next: "Sljedeća soba", price: "[cijena po noći]", choose: "Provjeri dostupnost", roomsT: "Sobe",
+    from: p => `od ${p} € po noći`, total: s => `, ukupno od ${eur(s, "hr-HR")} €`,
+    quote: "[Rečenica vlasnika o kući i gostima]", quoteBy: "[Ime vlasnika]",
+    infoT: "Dobro je znati", whereT: "Kako do nas", waBtn: "Pišite na WhatsApp", callBtn: "Nazovite nas", mapsBtn: "Karta i recenzije na Googleu", gNote: "Karta se otvara na Googleu, koji pritom može postaviti kolačiće.",
+    resHead: (a, b, n) => `${a} – ${b}, ${n} ${pl(n, "noć", "noći", "noći")}`, resNote: "Primjer: dostupnost je ovdje izmišljena. Na pravoj stranici sobe i cijene dolaze izravno iz sustava za rezervacije.",
+    upTo: n => `do ${n} ${pl(n, "osobe", "osobe", "osoba")}`, free: n => `slobodno: ${n}`, rooms: n => `${n} ${pl(n, "soba", "sobe", "soba")}`, roomI: i => `Soba ${i}:`, ppl: n => `${n} ${pl(n, "osoba", "osobe", "osoba")}`, less: "Jedna soba manje", more: "Jedna soba više",
+    placed: (a, g) => `Raspoređeno gostiju: ${a} od ${g}`, contBtn: "Nastavi na podatke gosta", final: "Pregled koncepta: u ovom koraku gost upisuje svoje podatke i potvrđuje rezervaciju. Ništa nije poslano.",
+    pause: "Zaustavi izmjenu fotografija", play: "Pokreni izmjenu fotografija", loc: "hr-HR"
+  }, en: {
+    concept: `Design concept for ${NAME}, prepared by ${AUTHOR}. This is not the official website.`,
+    photoNote: "Photos are illustrative (Unsplash). The live site shows photos of your house, outside and inside.",
+    navRooms: "Rooms", navNear: "Nearby", navInfo: "Information", bookBtn: "Book", seal: "Best price when you book with us", sealTodo: "[owners to confirm]",
+    inL: "Check-in", outL: "Check-out", guestsL: "Guests", checkBtn: "Check availability", gWord: n => n === 1 ? "guest" : "guests", gSub: "rooms come next",
+    prev: "Previous room", next: "Next room", price: "[price per night]", choose: "Check availability", roomsT: "Rooms",
+    from: p => `from €${p} per night`, total: s => `, total from €${eur(s, "en-GB")}`,
+    quote: "[A sentence from the owner about the house and its guests]", quoteBy: "[Owner's name]",
+    infoT: "Good to know", whereT: "Find us", waBtn: "Message on WhatsApp", callBtn: "Call us", mapsBtn: "Map and reviews on Google", gNote: "The map opens on Google, which may set cookies.",
+    resHead: (a, b, n) => `${a} – ${b}, ${n} ${n === 1 ? "night" : "nights"}`, resNote: "Example: the availability here is made up. On the live site, rooms and prices come straight from the booking system.",
+    upTo: n => `up to ${n} ${n === 1 ? "guest" : "guests"}`, free: n => `${n} available`, rooms: n => `${n} ${n === 1 ? "room" : "rooms"}`, roomI: i => `Room ${i}:`, ppl: n => `${n} ${n === 1 ? "guest" : "guests"}`, less: "One room fewer", more: "One room more",
+    placed: (a, g) => `Guests placed: ${a} of ${g}`, contBtn: "Continue to guest details", final: "Concept preview: this is where the guest enters their details and confirms the booking. Nothing has been sent.",
+    pause: "Pause the slideshow", play: "Play the slideshow", loc: "en-GB"
+  } };
+Object.assign(T.hr, HR); Object.assign(T.en, EN);
+
+const WS = [330, 500, 960, 1280, 1920], url = (k, w) => PHOTOS[k].startsWith("W:") ? (p => `https://upload.wikimedia.org/wikipedia/commons/thumb/${p}/${WS.find(s => s >= w * .9) || 1920}px-${p.split("/").pop()}`)(PHOTOS[k].slice(2)) : `https://images.unsplash.com/${PHOTOS[k]}?auto=format&fit=crop&w=${w}&q=72`;
+const setPhoto = el => { const w = +el.dataset.w, k = el.dataset.photo; el.sizes = w >= 1600 ? "100vw" : "(max-width: 680px) 94vw, 980px"; el.srcset = `${url(k, w / 2)} ${w / 2}w, ${url(k, w)} ${w}w`; el.src = url(k, w); };
+const pl = (n, a, b, c) => { const x = n % 10, y = n % 100; return x === 1 && y !== 11 ? a : x >= 2 && x <= 4 && (y < 12 || y > 14) ? b : c; };
+const $ = id => document.getElementById(id);
+// Each room shows several photos that cross-fade like the hero (illustrative until the hotel sends its own)
+const BATH = ["1797679330651-bdc4ae24a529", "1771681744660-d3ff70bc24a2", "1797673862480-1c2a74229ccb", "1714399417136-d328f3ea14c7", "1687951276836-06efbfda608b", "1619440322305-c1ee69001e1d"], DETAIL = ["1753932847231-7949af383b98", "1532344214108-1b6d425db572", "1630660664869-c9d3cc676880", "1570974802254-4b0ad1a755f5", "1496417263034-38ec4f0b665a"];
+const SHIFT = typeof ROOM_SHIFT === "number" ? ROOM_SHIFT : 0;
+ROOMS.forEach((r, i) => { PHOTOS[r.id + "_b"] = PHOTOS[r.id + "_b"] || "photo-" + BATH[(i + SHIFT) % BATH.length]; PHOTOS[r.id + "_d"] = PHOTOS[r.id + "_d"] || "photo-" + DETAIL[(i + SHIFT) % DETAIL.length]; });
+const figure = r => `<figure class="fade"><img data-photo="${r.id}" data-w="1400" alt="" loading="lazy" class="on"><img data-photo="${r.id}_b" data-w="1000" alt="" loading="lazy"><img data-photo="${r.id}_d" data-w="1000" alt="" loading="lazy"><span class="ticks" aria-hidden="true"><i class="on"></i><i></i><i></i></span><figcaption>${r.tag[lang]}</figcaption></figure>`;
+let lang = DEFAULT_LANG, picks = {};
+const iso = d => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+const day = (s, n = 0) => { const d = new Date(s + "T12:00:00"); d.setDate(d.getDate() + n); return d; };
+const nice = s => day(s).toLocaleDateString(T[lang].loc, { day: "numeric", month: "long" });
+
+function showBar() {
+  const L = T[lang];
+  [["arrive", "in"], ["depart", "out"]].forEach(([id, k]) => {
+    const d = day($(id).value), cap = s => s[0].toUpperCase() + s.slice(1);
+    $(k + "D").textContent = d.getDate();
+    $(k + "M").innerHTML = `${cap(d.toLocaleDateString(L.loc, { month: "long" }))} ${d.getFullYear()}<small>${cap(d.toLocaleDateString(L.loc, { weekday: "long" }))}</small>`;
+  });
+  const g = +$("guests").value;
+  $("gN").textContent = g; $("gT").innerHTML = `${L.gWord(g)}<small>${L.gSub}</small>`;
+}
+const placed = () => Object.values(picks).flat().reduce((s, n) => s + n, 0);
+const priceTag = r => r.p ? T[lang].from(r.p) : `<span class="todo">${T[lang].price}</span>`;
+const total = () => { if (!ROOMS[0].p || !placed()) return ""; const n = Math.round((day($("depart").value) - day($("arrive").value)) / 864e5); return T[lang].total(n * ROOMS.reduce((s, r) => s + r.p * (picks[r.id] || []).length, 0)); };
+function status() { const g = +$("guests").value, p = placed(); $("status").textContent = T[lang].placed(p, g) + total(); $("cont").disabled = p !== g; $("final").hidden = true; }
+function results() {
+  const L = T[lang], a = $("arrive").value, b = $("depart").value;
+  $("resHead").textContent = L.resHead(nice(a), nice(b), Math.round((day(b) - day(a)) / 864e5));
+  $("rows").innerHTML = ROOMS.map(r => { const c = picks[r.id] || []; return `<li data-room="${r.id}"><img src="${url(r.id, 300)}" alt=""><div><strong>${r.name[lang]}</strong><span class="meta">${L.upTo(r.cap)}, ${L.free(r.free)}<br>${priceTag(r)}</span></div>
+    <div class="step"><button type="button" data-d="-1" aria-label="${L.less}: ${r.name[lang]}"${c.length ? "" : " disabled"}>−</button><output>${L.rooms(c.length)}</output><button type="button" data-d="1" aria-label="${L.more}: ${r.name[lang]}"${c.length < r.free ? "" : " disabled"}>+</button></div>
+    <div class="occ">${c.map((g, i) => `<label>${L.roomI(i + 1)} <select data-i="${i}">${[...Array(r.cap)].map((_, n) => `<option value="${n + 1}"${n + 1 === g ? " selected" : ""}>${L.ppl(n + 1)}</option>`).join("")}</select></label>`).join("")}</div></li>`; }).join("");
+  status();
+}
+$("rows").addEventListener("click", e => {
+  const b = e.target.closest(".step button"); if (!b) return;
+  const id = b.closest("li").dataset.room, r = ROOMS.find(x => x.id === id), arr = picks[id] || (picks[id] = []);
+  if (b.dataset.d === "1") arr.push(Math.max(1, Math.min(r.cap, $("guests").value - placed()))); else arr.pop();
+  results();
+  const li = document.querySelector(`[data-room="${id}"]`), again = li.querySelector(`[data-d="${b.dataset.d}"]`);
+  (again.disabled ? li.querySelector(".step button:not(:disabled)") : again).focus();
+});
+$("rows").addEventListener("change", e => { const s = e.target; picks[s.closest("li").dataset.room][s.dataset.i] = +s.value; status(); });
+$("cont").addEventListener("click", () => { $("final").hidden = false; });
+const refresh = () => { showBar(); if (!$("results").hidden) results(); };
+$("arrive").addEventListener("change", () => { if (!$("arrive").value) $("arrive").value = $("arrive").min; $("depart").min = iso(day($("arrive").value, 1)); if ($("depart").value <= $("arrive").value) $("depart").value = $("depart").min; refresh(); });
+$("depart").addEventListener("change", () => { if (!$("depart").value || $("depart").value <= $("arrive").value) $("depart").value = $("depart").min; refresh(); });
+$("guests").addEventListener("change", () => { picks = {}; refresh(); });
+["arrive", "depart"].forEach(id => $(id).addEventListener("click", () => { try { $(id).showPicker(); } catch (e) {} }));
+$("form").addEventListener("submit", e => { e.preventDefault(); $("results").hidden = false; results(); $("results").scrollIntoView({ block: "start" }); });
+
+function render() {
+  const L = T[lang];
+  document.querySelectorAll("[data-i18n]").forEach(el => { el.textContent = L[el.dataset.i18n]; });
+  document.querySelectorAll("[data-i18n-label]").forEach(el => el.setAttribute("aria-label", L[el.dataset.i18nLabel]));
+  $("track").innerHTML = ROOMS.filter(r => PHOTOS[r.id] && !r.listOnly).map(r => `<article class="room">${figure(r)}<h3>${r.name[lang]}</h3><p>${r.d[lang]}<br>${priceTag(r)}</p><a class="btn line" href="#book">${L.choose}</a></article>`).join("");
+  if (typeof extra === "function") extra(L);
+  $("cards").innerHTML = NEAR.map(([k, n, d]) => `<figure><img data-photo="${k}" data-w="800" alt="" loading="lazy"><figcaption><strong>${n[lang]}</strong>${d[lang]}</figcaption></figure>`).join("");
+  $("facts").innerHTML = L.facts.map(([a, b]) => `<div><dt>${a}</dt><dd>${b}</dd></div>`).join("");
+  const g = +$("guests").value || 2;
+  $("guests").innerHTML = [...Array(MAX_GUESTS)].map((_, i) => `<option value="${i + 1}"${i + 1 === g ? " selected" : ""}>${i + 1} ${L.gWord(i + 1)}</option>`).join("");
+  document.querySelectorAll("img[data-photo]:not([src])").forEach(el => { if (!el.classList.contains("slide") || el.classList.contains("on")) setPhoto(el); });
+  if (CAROUSEL) goRoom(room, false); refresh(); pauseIcon();
+}
+function applyLang(n) {
+  lang = n; document.documentElement.lang = n; render();
+  document.querySelectorAll("#langMenu button").forEach(b => { b.setAttribute("aria-current", String(b.dataset.lang === n)); if (b.dataset.lang === n) $("langFlag").innerHTML = b.querySelector("svg").outerHTML; });
+  $("langCode").textContent = n.toUpperCase();
+  try { localStorage.setItem(SLUG+"-lang", n); } catch (e) {}
+}
+function menu(o) { $("langMenu").hidden = !o; $("langNow").setAttribute("aria-expanded", String(o)); }
+$("langNow").addEventListener("click", () => menu($("langMenu").hidden));
+document.querySelectorAll("#langMenu button").forEach(b => b.addEventListener("click", () => { applyLang(b.dataset.lang); menu(false); $("langNow").focus(); }));
+document.addEventListener("click", e => { if (!$("langs").contains(e.target)) menu(false); });
+document.addEventListener("keydown", e => { if (e.key === "Escape" && !$("langMenu").hidden) { menu(false); $("langNow").focus(); } });
+
+// Rooms carousel
+let room = 0;
+const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+function goRoom(i, smooth = true) {
+  room = (i + $("track").children.length) % $("track").children.length; const t = $("track"), el = t.children[room];
+  t.scrollTo({ left: el.offsetLeft - t.offsetLeft - (t.clientWidth - el.offsetWidth) / 2, behavior: smooth && !still ? "smooth" : "instant" }); count();
+}
+const count = () => { $("count").textContent = `${room + 1} / ${$("track").children.length}`; };
+if (CAROUSEL) { $("prev").addEventListener("click", () => goRoom(room - 1)); $("next").addEventListener("click", () => goRoom(room + 1));
+let st; $("track").addEventListener("scroll", () => { clearTimeout(st); st = setTimeout(() => { const t = $("track"), m = t.scrollLeft + t.clientWidth / 2; let best = 0, bd = 1e9; [...t.children].forEach((c, i) => { const d = Math.abs(c.offsetLeft - t.offsetLeft + c.offsetWidth / 2 - m); if (d < bd) { bd = d; best = i; } }); room = best; count(); }, 120); }); }
+
+// Hero slideshow: exterior photos only, slow cross-fade, can be paused
+const slides = [...document.querySelectorAll(".slide")]; let cur = 0, playing = !still;
+{ const b = document.createElement("button"); b.type = "button"; b.className = "pause in"; const a = document.querySelector(".arrows"); a ? a.append(b) : $("track").after(b); }
+function pauseIcon() { document.querySelectorAll(".pause").forEach(b => { b.innerHTML = playing ? '<svg viewBox="0 0 14 14" aria-hidden="true"><path d="M3 1h3v12H3zM8 1h3v12H8z" fill="currentColor"/></svg>' : '<svg viewBox="0 0 14 14" aria-hidden="true"><path d="M3 1l9 6-9 6z" fill="currentColor"/></svg>'; b.setAttribute("aria-label", playing ? T[lang].pause : T[lang].play); }); }
+document.querySelectorAll(".pause").forEach(b => b.addEventListener("click", () => { playing = !playing; pauseIcon(); }));
+addEventListener("load", () => slides.forEach(s => { if (!s.src) setPhoto(s); }));
+setInterval(() => { if (!playing || document.hidden) return; const n = (cur + 1) % slides.length; if (!slides[n].complete || !slides[n].naturalWidth) return; slides[cur].classList.remove("on"); slides[n].classList.add("on"); cur = n; }, 6000);
+// Room photos: one card after the other, so they never all change at once
+let beat = -1;
+setInterval(() => { if (!playing || document.hidden) return; const seen = [...document.querySelectorAll(".fade")].filter(f => { const b = f.getBoundingClientRect(); return b.bottom > 80 && b.top < innerHeight - 80 && b.right > 80 && b.left < innerWidth - 80; }); if (!seen.length) return;
+  beat++; const gap = Math.max(3, seen.length); if (beat % gap >= seen.length) return; const f = seen[beat % gap], im = [...f.querySelectorAll("img")], order = [0, 1, 0, 2]; // bed, bathroom, bed, detail
+  const at = +(f.dataset.at || 0); if (!f.dataset.at && beat % gap % 2 && seen.length > 1) { f.dataset.at = "0"; return; } // neighbours take turns, so beds are always in view
+  const n = order[(at + 1) % 4]; if (!im[n].complete || !im[n].naturalWidth) return; f.dataset.at = (at + 1) % 4; [im, [...f.querySelectorAll(".ticks i")]].forEach(a => a.forEach((x, k) => x.classList.toggle("on", k === n))); }, 1700);
+new IntersectionObserver(([e]) => $("stick").classList.toggle("on", !e.isIntersecting), { rootMargin: "-1px" }).observe($("top"));
+
+$("maps").href = MAPS_URL;
+const t0 = iso(new Date()); $("arrive").min = t0; $("arrive").value = iso(day(t0, 1)); $("depart").min = iso(day(t0, 2)); $("depart").value = iso(day(t0, 3));
+let saved = DEFAULT_LANG; try { saved = localStorage.getItem(SLUG+"-lang") || DEFAULT_LANG; } catch (e) {}
+applyLang(T[saved] ? saved : DEFAULT_LANG);
+
+</script><script id="sealfix">(() => { // keeps the round badge clear of the title and the text in the hero
+  const q = document.querySelector(".seal"); if (!q) return;
+  const hero = q.closest(".hero") || q.offsetParent, h = hero && hero.querySelector("h1"); if (!h) return;
+  const copy = [h, ...[...h.parentElement.children].filter(e => e.tagName === "P")], top = hero.querySelector("header");
+  const box = () => { const r = q.getBoundingClientRect(), x = (r.left + r.right) / 2, y = (r.top + r.bottom) / 2, a = q.offsetWidth / 2, b = q.offsetHeight / 2; return { l: x - a, r: x + a, t: y - b, b: y + b }; };
+  const lines = e => { const r = document.createRange(); r.selectNodeContents(e); return [...r.getClientRects()].filter(k => k.width > 1); };
+  const hits = (s, g) => copy.flatMap(lines).filter(k => k.left < s.r + g && k.right > s.l - g && k.top < s.b + g && k.bottom > s.t - g);
+  // the words must also stay inside the circle
+  const words = () => {
+    q.style.fontSize = ""; if (getComputedStyle(q).borderRadius !== "50%") return;
+    const keep = q.style.transform, e = q.querySelector("span:not(.todo)"); if (!e) return; q.style.transform = "none";
+    const out = () => { const s = q.getBoundingClientRect(), x = (s.left + s.right) / 2, y = (s.top + s.bottom) / 2, R = s.width / 2 - 4; return lines(e).some(k => { const p = k.height * .18; return Math.max(Math.hypot(k.left - x, k.top + p - y), Math.hypot(k.right - x, k.top + p - y), Math.hypot(k.left - x, k.bottom - p - y), Math.hypot(k.right - x, k.bottom - p - y)) > R; }); };
+    let z = parseFloat(getComputedStyle(q).fontSize); while (out() && z > 11.5) q.style.fontSize = (z -= .5) + "px";
+    q.style.transform = keep;
+  };
+  let busy = 0;
+  const fit = () => {
+    if (busy) return; busy = 1; words();
+    q.style.top = q.style.bottom = hero.style.minHeight = h.style.maxWidth = h.style.marginInline = h.style.textWrap = "";
+    let s = box(); const c = h.getBoundingClientRect();
+    if (hits(s, 6).length) {
+      const mid = getComputedStyle(h).textAlign === "center", x = (c.left + c.right) / 2, room = mid ? 2 * (s.l - 20 - x) : s.l - 20 - c.left;
+      if (room > 440) { h.style.maxWidth = Math.floor(room) + "px"; h.style.textWrap = "balance"; if (mid) h.style.marginInline = "auto"; }
+      s = box(); let k = hits(s, 6);
+      if (k.length) {
+        const up = y => { q.style.bottom = "auto"; q.style.top = q.offsetTop - y + "px"; };
+        const head = top ? Math.max(hero.getBoundingClientRect().top, ...[...top.querySelectorAll("a,button")].filter(e => { const r = e.getBoundingClientRect(); return r.width && r.left < s.r + 8 && r.right > s.l - 8 && r.top < s.b; }).map(e => e.getBoundingClientRect().bottom)) : hero.getBoundingClientRect().top;
+        const want = s.b + 10 - Math.min(...k.map(r => r.top)), can = Math.max(0, s.t - head - 10);
+        up(Math.min(want, can));
+        if (want > can) { const y = q.offsetTop; hero.style.minHeight = hero.offsetHeight + Math.ceil(want - can) + "px"; q.style.top = y + "px"; }
+      }
+    }
+    busy = 0;
+  };
+  fit(); addEventListener("load", fit); document.fonts && document.fonts.ready.then(fit); let w = innerWidth; addEventListener("resize", () => { fit(); });
+  new MutationObserver(fit).observe(h, { childList: true, characterData: true, subtree: true });
+})();</script>
+</body></html>
