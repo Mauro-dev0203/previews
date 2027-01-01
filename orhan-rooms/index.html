@@ -432,4 +432,41 @@ const goHit = e => GOTO.find(g => e.target.closest && e.target.closest(g[0]));
 document.addEventListener("click", e => { const g = goHit(e), y = scrollY; if (g) setTimeout(() => goTo(g, y), g[2]); }, true);
 document.addEventListener("keydown", e => { if ((e.key === "Enter" || e.key === " ") && !e.target.closest("button")) { const g = goHit(e), y = scrollY; if (g) setTimeout(() => goTo(g, y), g[2]); } }, true);
 
-</script></body></html>
+</script><script id="sealfix">(() => { // keeps the round badge clear of the title and the text in the hero
+  const q = document.querySelector(".seal"); if (!q) return;
+  const hero = q.closest(".hero") || q.offsetParent, h = hero && hero.querySelector("h1"); if (!h) return;
+  const copy = [h, ...[...h.parentElement.children].filter(e => e.tagName === "P")], top = hero.querySelector("header");
+  const box = () => { const r = q.getBoundingClientRect(), x = (r.left + r.right) / 2, y = (r.top + r.bottom) / 2, a = q.offsetWidth / 2, b = q.offsetHeight / 2; return { l: x - a, r: x + a, t: y - b, b: y + b }; };
+  const lines = e => { const r = document.createRange(); r.selectNodeContents(e); return [...r.getClientRects()].filter(k => k.width > 1); };
+  const hits = (s, g) => copy.flatMap(lines).filter(k => k.left < s.r + g && k.right > s.l - g && k.top < s.b + g && k.bottom > s.t - g);
+  // the words must also stay inside the circle
+  const words = () => {
+    q.style.fontSize = ""; if (getComputedStyle(q).borderRadius !== "50%") return;
+    const keep = q.style.transform, e = q.querySelector("span:not(.todo)"); if (!e) return; q.style.transform = "none";
+    const out = () => { const s = q.getBoundingClientRect(), x = (s.left + s.right) / 2, y = (s.top + s.bottom) / 2, R = s.width / 2 - 4; return lines(e).some(k => { const p = k.height * .18; return Math.max(Math.hypot(k.left - x, k.top + p - y), Math.hypot(k.right - x, k.top + p - y), Math.hypot(k.left - x, k.bottom - p - y), Math.hypot(k.right - x, k.bottom - p - y)) > R; }); };
+    let z = parseFloat(getComputedStyle(q).fontSize); while (out() && z > 11.5) q.style.fontSize = (z -= .5) + "px";
+    q.style.transform = keep;
+  };
+  let busy = 0;
+  const fit = () => {
+    if (busy) return; busy = 1; words();
+    q.style.top = q.style.bottom = hero.style.minHeight = h.style.maxWidth = h.style.marginInline = h.style.textWrap = "";
+    let s = box(); const c = h.getBoundingClientRect();
+    if (hits(s, 6).length) {
+      const mid = getComputedStyle(h).textAlign === "center", x = (c.left + c.right) / 2, room = mid ? 2 * (s.l - 20 - x) : s.l - 20 - c.left;
+      if (room > 440) { h.style.maxWidth = Math.floor(room) + "px"; h.style.textWrap = "balance"; if (mid) h.style.marginInline = "auto"; }
+      s = box(); let k = hits(s, 6);
+      if (k.length) {
+        const up = y => { q.style.bottom = "auto"; q.style.top = q.offsetTop - y + "px"; };
+        const head = top ? Math.max(hero.getBoundingClientRect().top, ...[...top.querySelectorAll("a,button")].filter(e => { const r = e.getBoundingClientRect(); return r.width && r.left < s.r + 8 && r.right > s.l - 8 && r.top < s.b; }).map(e => e.getBoundingClientRect().bottom)) : hero.getBoundingClientRect().top;
+        const want = s.b + 10 - Math.min(...k.map(r => r.top)), can = Math.max(0, s.t - head - 10);
+        up(Math.min(want, can));
+        if (want > can) { const y = q.offsetTop; hero.style.minHeight = hero.offsetHeight + Math.ceil(want - can) + "px"; q.style.top = y + "px"; }
+      }
+    }
+    busy = 0;
+  };
+  fit(); addEventListener("load", fit); document.fonts && document.fonts.ready.then(fit); let w = innerWidth; addEventListener("resize", () => { fit(); });
+  new MutationObserver(fit).observe(h, { childList: true, characterData: true, subtree: true });
+})();</script>
+</body></html>
