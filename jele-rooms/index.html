@@ -176,6 +176,7 @@
   .pause.in { position: static; margin: 0; background: transparent; border-color: currentColor; color: var(--main); } #track + .pause.in { margin: 2rem auto 0; }
   @media (prefers-reduced-motion: reduce) { .fade img { transition: none; } }
 
+  .hist .wrap { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: clamp(2rem, 6vw, 5.5rem); align-items: center; } .hist img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; } .hist .open { font-size: 1.32em; line-height: 1.5; color: var(--dark, var(--main)); margin-top: 1.4rem; } .hist p { max-width: 34rem; } .hist .own { margin-top: 1.6rem; } .hist .sig { margin-top: .9rem; } @media (max-width: 860px) { .hist .wrap { grid-template-columns: minmax(0, 1fr); } .hist img { aspect-ratio: 5 / 4; } }
   .cred { display: block; margin-top: .8rem; font-size: .84rem; line-height: 1.45; } .cred a { text-underline-offset: .2em; }
   .grid-rooms { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 2rem 1.6rem; margin-top: 2.8rem; }
   .grid-rooms .room { text-align: left; display: flex; flex-direction: column; align-items: flex-start; }
@@ -196,6 +197,8 @@
   .solo #track { margin: 0; } .solo .room { display: block; text-align: left; } .solo .room img { width: 100%; height: clamp(280px, 34vw, 440px); object-fit: cover; } .solo .room h3 { margin-top: 1.3rem; } .solo .room p { margin: .5rem 0 1.2rem; max-width: 36rem; } .solo .pause.in { margin: 1.2rem 0 0; }
   .solo .duo { display: grid; grid-template-columns: 1fr 1.25fr; gap: clamp(2rem, 5vw, 4.5rem); align-items: center; margin-top: 2.8rem; } .lead { max-width: 40rem; margin: 1rem 0 0; }
   @media (max-width: 860px) { .solo .duo { grid-template-columns: minmax(0,1fr); } }
+
+  .hist img { aspect-ratio: 5 / 4; }
 </style></head><body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
     <!-- Flags -->
@@ -241,9 +244,9 @@
   </div>
 </div>
 
-<section class="center intro"><div class="wrap"><h2 data-i18n="introT"></h2><p data-i18n="introP"></p></div></section><section class="solo crates" id="rooms"><div class="wrap"><h2 data-i18n="roomsT"></h2><p class="lead" data-i18n="roomsP"></p><div class="duo"><div class="stack" id="stack"></div><div id="track"></div></div><p class="small" id="fruitN"></p></div></section><section class="bf"><div class="wrap"><img data-photo="bf" data-w="1100" alt="" loading="lazy"><div><h2 data-i18n="bfT"></h2><p data-i18n="bfP"></p></div></div></section><section class="near" id="near"><div class="wrap"><div class="center"><h2 data-i18n="nearT"></h2><p data-i18n="nearP"></p></div><div class="cards" id="cards"></div></div></section><section class="center quote"><div class="wrap"><p><span class="todo" data-i18n="quote"></span></p><p><span class="todo" data-i18n="quoteBy"></span></p></div></section><section class="info" id="info"><div class="wrap"><div><h2 data-i18n="infoT"></h2><dl id="facts"></dl></div>
+<section class="center intro"><div class="wrap"><h2 data-i18n="introT"></h2><p data-i18n="introP"></p></div></section><section class="solo crates" id="rooms"><div class="wrap"><h2 data-i18n="roomsT"></h2><p class="lead" data-i18n="roomsP"></p><div class="duo"><div class="stack" id="stack"></div><div id="track"></div></div><p class="small" id="fruitN"></p></div></section><section class="bf"><div class="wrap"><img data-photo="bf" data-w="1100" alt="" loading="lazy"><div><h2 data-i18n="bfT"></h2><p data-i18n="bfP"></p></div></div></section><section class="hist" id="story"><div class="wrap"><img data-photo="hist" data-w="1100" alt="" loading="lazy"><div><h2 data-i18n="hT"></h2><p class="open" data-i18n="h1"></p><p data-i18n="h2"></p><p class="own"><span class="todo" data-i18n="h3"></span></p><p class="sig"><span class="todo" data-i18n="quoteBy"></span></p></div></div></section><section class="near" id="near"><div class="wrap"><div class="center"><h2 data-i18n="nearT"></h2><p data-i18n="nearP"></p></div><div class="cards" id="cards"></div></div></section><section class="info" id="info"><div class="wrap"><div><h2 data-i18n="infoT"></h2><dl id="facts"></dl></div>
 <div><h2 data-i18n="whereT"></h2><p style="margin:1.6rem 0 0">Jele Rooms<br>Ul. generala Janka Bobetka 1<br>20000 Dubrovnik</p><p data-i18n="whereP"></p><div class="btns"><a class="btn" href="https://wa.me/385959024839" target="_blank" rel="noopener" data-i18n="waBtn"></a><a class="btn line" id="maps" target="_blank" rel="noopener" data-i18n="mapsBtn"></a></div><p class="small" data-i18n="gNote"></p></div></div></section></main>
-<footer><div class="wrap"><div><strong>Jele Rooms</strong>Ul. generala Janka Bobetka 1, 20000 Dubrovnik<br>+385 95 902 4839</div><div style="max-width:32rem"><span data-i18n="concept"></span> <span data-i18n="photoNote"></span></div></div></footer>
+<footer><div class="wrap"><div><strong>Jele Rooms</strong>Ul. generala Janka Bobetka 1, 20000 Dubrovnik<br>+385 95 902 4839</div><div style="max-width:32rem"><span data-i18n="concept"></span> <span data-i18n="photoNote"></span><span class="cred">Wikimedia Commons: <a href="https://commons.wikimedia.org/wiki/File:Dubrovnik_in_December01.JPG">Pawel Drozd</a> (<a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a>).</span></div></div></footer>
 <script>
 const SLUG = "jele-rooms", NAME = "Jele Rooms", CAROUSEL = false, MAPS_URL = "https://www.google.com/maps/search/?api=1&query=Jele+Rooms+Dubrovnik&query_place_id=ChIJW71dgyh1TBMRak9TG1nT30I";
 const MAX_GUESTS = 14; const ROOM_SHIFT = 2;
@@ -277,6 +280,8 @@ const FR = ['<circle cx="100" cy="62" r="42" fill="#F28C28"/><circle cx="86" cy=
 function extra(L) {
   $("stack").innerHTML = ROOMS.map((r, i) => `<button type="button" class="crate" data-i="${i}" style="--c:${CC[i]}"><span class="lab"><svg viewBox="40 0 140 120" aria-hidden="true">${FR[i]}</svg><span><b>${L.names[i]}</b><i>${r.name[lang]}</i></span></span></button>`).join(""); pickRoom($("stack")); $("fruitN").innerHTML = mk(L.fruitN);
 }
+PHOTOS.hist = "W:2/2e/Dubrovnik_in_December01.JPG"; Object.assign(HR, {"hT": "Ne baca se ni kora", "h1": "Gorke naranče oduvijek krase dubrovačke vrtove. Od njihove kore nastaju arancini, slatki štapići uvaljani u šećer.", "h2": "Za njih treba strpljenja. Kora se danima namače, svaki dan u svježoj vodi, pa se kuha sa šećerom i suši. U dubrovačkim su se kućama spremali za Božić i Novu godinu, kad gosti dolaze u posjet. Kod nas gosti dolaze cijelo ljeto, pa naranče imaju pune ruke posla.", "h3": "[Vlasnici dodaju dvije rečenice: tko je Jele i koje voće raste u vrtu]", "photoNote": "Fotografije su ilustrativne (Unsplash i Wikimedia Commons). Na pravoj stranici stoje fotografije vaše kuće, izvana i iznutra."}); Object.assign(EN, {"hT": "Not even the peel goes to waste", "h1": "Bitter oranges have always brightened Dubrovnik's gardens. Their peel becomes arancini, sweet sticks rolled in sugar.", "h2": "They take patience. The peel soaks for days, in fresh water every day, then it is cooked with sugar and left to dry. Dubrovnik homes made them for Christmas and New Year, when guests came to visit. Ours come all summer long, so the oranges have their hands full.", "h3": "[Owners add two sentences: who Jele is and which fruit grows in the garden]", "photoNote": "Photos are illustrative (Unsplash and Wikimedia Commons). The live site shows photos of your house, outside and inside."});
+
 
 const DEFAULT_LANG = "hr", AUTHOR = "Mauro Nicolau Rossi, Rossi Tech";
 const eur = (n, l) => n.toLocaleString(l);
