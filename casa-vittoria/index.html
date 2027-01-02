@@ -201,6 +201,11 @@
   .plan .ticks { left: auto; right: 1rem; } .plan .room figcaption { right: auto; left: 0; font-family: var(--display); font-size: 1.35rem; }
   .steps { list-style: none; margin: 1.6rem 0 0; padding: 0; } .steps li { border-top: 1px solid var(--line); padding: .85rem 0; } .steps strong { color: var(--main); display: block; font-weight: 600; }
   @media (max-width: 680px) { .mark { font-size: 1.45rem; } .hero-copy { right: 1.25rem; } .pause { top: auto; bottom: 7.4rem; } .hero-copy { bottom: 11rem; } .seal { width: 122px; height: 122px; } .plan::before { width: 100%; height: 70px; } .plan .room { grid-template-columns: minmax(0,1fr); padding-bottom: 1.8rem; } .plan .room h3, .plan .room p, .plan .room .btn { margin-left: 0; } .plan .room h3 { margin-top: 1rem; } .plan .room img { height: 240px; } }
+
+  [hidden] { display: none !important; }
+  .help { margin-top: 1.2rem; padding: 1.3rem 1.4rem; background: var(--pale); border: 1px solid var(--line); text-align: left; } .help h4 { margin: 0 0 .4rem; font: inherit; font-size: 1.15em; font-weight: 600; } .help p { margin: 0; } .help .btns { display: flex; flex-wrap: wrap; gap: .6rem; margin-top: .9rem; } .help .btn { white-space: normal; max-width: 100%; overflow-wrap: break-word; } @media (max-width: 480px) { .help { padding: 1rem; } .help .btn { padding-inline: .9rem; } } .help .or { margin-top: 1.1rem; }
+  .serv ul { list-style: none; margin: 1.8rem 0 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 250px), 1fr)); gap: 0 2.4rem; text-align: left; } .serv li { border-top: 1px solid var(--line); padding: .9rem 0; } .serv li b { display: block; font-weight: 600; } .serv li span { display: block; }
+  .rows li.off strong, .rows li.off img { opacity: .55; } .rows em { font-style: normal; font-weight: 600; } #status small { display: block; font-size: .92em; font-weight: 400; margin-top: .25rem; } .cancel { margin: 1rem 0 0; text-align: left; } .cancel ul { margin: .3rem 0; padding-left: 1.1rem; } .cancel p { margin: 0; }
 </style></head><body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
     <!-- Flags -->
@@ -240,48 +245,48 @@
   <p class="under" data-i18n="photoNote"></p>
   <div class="results" id="results" hidden>
     <h3 id="resHead"></h3><p class="res-note" data-i18n="resNote"></p>
-    <ul class="rows" id="rows"></ul>
-    <div class="sum"><span id="status" aria-live="polite"></span><button type="button" class="btn" id="cont" data-i18n="contBtn" disabled></button></div>
-    <p class="final" id="final" hidden data-i18n="final"></p>
+    <div class="help" id="help" role="status" hidden></div><ul class="rows" id="rows"></ul>
+    <div class="sum" id="sum"><span id="status" aria-live="polite"></span><button type="button" class="btn" id="cont" data-i18n="contBtn" disabled></button></div>
+    <div class="cancel" id="cancel" hidden></div><p class="final" id="final" hidden data-i18n="final"></p>
   </div>
 </div>
 
-<section class="center intro"><div class="wrap"><h2 data-i18n="introT"></h2><p data-i18n="introP"></p></div></section><section class="house" id="rooms"><div class="wrap"><div class="center"><h2 data-i18n="roomsT"></h2><p data-i18n="roomsP"></p></div><div class="plan" id="track"></div></div></section><section class="bf"><div class="wrap"><img data-photo="bf" data-w="1100" alt="" loading="lazy"><div><h2 data-i18n="arrT"></h2><ol class="steps" id="steps"></ol></div></div></section><section class="hist" id="story"><div class="wrap"><img data-photo="hist" data-w="1100" alt="" loading="lazy"><div><h2 data-i18n="hT"></h2><p class="open" data-i18n="h1"></p><p data-i18n="h2"></p><p class="own"><span class="todo" data-i18n="h3"></span></p><p class="sig"><span class="todo" data-i18n="quoteBy"></span></p></div></div></section><section class="near" id="near"><div class="wrap"><div class="center"><h2 data-i18n="nearT"></h2><p data-i18n="nearP"></p></div><div class="cards" id="cards"></div></div></section><section class="info" id="info"><div class="wrap"><div><h2 data-i18n="infoT"></h2><dl id="facts"></dl></div>
+<section class="center intro"><div class="wrap"><h2 data-i18n="introT"></h2><p data-i18n="introP"></p></div></section><section class="house" id="rooms"><div class="wrap"><div class="center"><h2 data-i18n="roomsT"></h2><p data-i18n="roomsP"></p></div><div class="plan" id="track"></div></div></section><section class="bf"><div class="wrap"><img data-photo="bf" data-w="1100" alt="" loading="lazy"><div><h2 data-i18n="arrT"></h2><ol class="steps" id="steps"></ol></div></div></section><section class="hist" id="story"><div class="wrap"><img data-photo="hist" data-w="1100" alt="" loading="lazy"><div><h2 data-i18n="hT"></h2><p class="open" data-i18n="h1"></p><p data-i18n="h2"></p></div></div></section><section class="near" id="near"><div class="wrap"><div class="center"><h2 data-i18n="nearT"></h2><p data-i18n="nearP"></p></div><div class="cards" id="cards"></div></div></section><section class="serv" id="services" hidden><div class="wrap"><h2 data-i18n="svT"></h2><ul id="svL"></ul></div></section><section class="info" id="info"><div class="wrap"><div><h2 data-i18n="infoT"></h2><dl id="facts"></dl></div>
 <div><h2 data-i18n="whereT"></h2><p style="margin:1.6rem 0 0">Casa Vittoria<br>R. Devescovija 8<br>52210 Rovinj</p><p data-i18n="whereP"></p><div class="btns"><a class="btn" href="https://wa.me/385917987635" target="_blank" rel="noopener" data-i18n="waBtn"></a><a class="btn line" id="maps" target="_blank" rel="noopener" data-i18n="mapsBtn"></a></div><p class="small" data-i18n="gNote"></p></div></div></section></main>
 <footer><div class="wrap"><div><strong>Casa Vittoria</strong>R. Devescovija 8, 52210 Rovinj<br>+385 91 798 7635</div><div style="max-width:32rem"><span data-i18n="concept"></span> <span data-i18n="photoNote"></span><span class="cred">Wikimedia Commons: <a href="https://commons.wikimedia.org/wiki/File:Rovinj_Saint_Euphemia_tower.jpg">Arnoldius</a> (<a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>).</span></div></div></footer>
 <script>
 const SLUG = "casa-vittoria", NAME = "Casa Vittoria", CAROUSEL = false, MAPS_URL = "https://www.google.com/maps/search/?api=1&query=Casa+Vittoria+Rovinj&query_place_id=ChIJ-XIZYoHAfEcRAu1Xm9upiXM";
-const MAX_GUESTS = 12; const ROOM_SHIFT = 0;
+const ROOM_SHIFT = 0;
 const PHOTOS = { s1: "photo-1643808633183-b63758c46938", s2: "photo-1566767554680-354fe35c19e8", s3: "photo-1692203954951-dda98db554c5",
   king: "photo-1614590370666-22e7beade570", double: "photo-1634207521799-5616b235ac74", deluxe: "photo-1560448075-57d0285fc59b", studio: "photo-1612152605347-f93296cb657d", lower: "photo-1600210491305-7396500b5b31", family: "photo-1671739961395-0ffd4b450a47",
   bf: "photo-1659598446220-915775f3c942", n1: "photo-1566683526668-41847f90ac64", n2: "photo-1704446181913-592ffe9a8621", n3: "photo-1784563103220-b180a902e415" };
 const ROOMS = [
-  { id: "king", p: 101, cap: 2, free: 1, tag: { hr: "4. kat", en: "4th floor" }, name: { hr: "Deluxe King soba", en: "Deluxe King Room" }, d: { hr: "28 m² pod krovom, krevet 180 × 200 cm, krovni prozor u kupaonici.", en: "28 m² under the roof, a 180 × 200 cm bed and a roof window in the bathroom." } },
-  { id: "double", p: 92, cap: 2, free: 1, tag: { hr: "3. kat", en: "3rd floor" }, name: { hr: "Deluxe dvokrevetna soba", en: "Deluxe Double Room" }, d: { hr: "26 m², krevet 160 × 200 cm i posebno velika kupaonica s prozorom.", en: "26 m², a 160 × 200 cm bed and an extra-large bathroom with a window." } },
-  { id: "deluxe", p: 80, cap: 2, free: 1, tag: { hr: "2. kat", en: "2nd floor" }, name: { hr: "Deluxe soba", en: "Deluxe Room" }, d: { hr: "24 m², krevet 160 × 200 cm, drveni pod i kutak za sjedenje.", en: "24 m², a 160 × 200 cm bed, a wooden floor and a sitting area." } },
-  { id: "studio", p: 111, cap: 2, free: 1, tag: { hr: "1. kat", en: "1st floor" }, name: { hr: "Deluxe studio", en: "Deluxe Studio" }, d: { hr: "39 m² za dvoje, s kuhinjom i garderobom.", en: "39 m² for two, with a kitchen and a walk-in wardrobe." } },
-  { id: "lower", p: 80, cap: 2, free: 1, tag: { hr: "1. kat", en: "1st floor" }, name: { hr: "Deluxe soba, prvi kat", en: "Deluxe Room, first floor" }, d: { hr: "23 m², krevet 160 × 200 cm, najmanje stuba do vrata.", en: "23 m², a 160 × 200 cm bed and the fewest stairs to climb." } },
-  { id: "family", p: 180, cap: 4, free: 1, tag: { hr: "1. kat", en: "1st floor" }, name: { hr: "Deluxe obiteljska soba", en: "Deluxe Family Room" }, d: { hr: "Dvije povezane sobe, 23 i 39 m², s dvije kupaonice i kuhinjom. Za četvero.", en: "Two connected rooms, 23 and 39 m², with two bathrooms and a kitchen. For four." } }
+  { id: "king", p: 101, cap: 2, n: 1, cx: 5, late: 1, tag: { hr: "4. kat", en: "4th floor" }, name: { hr: "Deluxe King soba", en: "Deluxe King Room" }, d: { hr: "28 m² pod krovom, krevet 180 × 200 cm, krovni prozor u kupaonici.", en: "28 m² under the roof, a 180 × 200 cm bed and a roof window in the bathroom." } },
+  { id: "double", p: 92, cap: 2, n: 1, cx: 5, late: 1, tag: { hr: "3. kat", en: "3rd floor" }, name: { hr: "Deluxe dvokrevetna soba", en: "Deluxe Double Room" }, d: { hr: "26 m², krevet 160 × 200 cm i posebno velika kupaonica s prozorom.", en: "26 m², a 160 × 200 cm bed and an extra-large bathroom with a window." } },
+  { id: "deluxe", p: 80, cap: 2, n: 1, cx: 5, late: 1, tag: { hr: "2. kat", en: "2nd floor" }, name: { hr: "Deluxe soba", en: "Deluxe Room" }, d: { hr: "24 m², krevet 160 × 200 cm, drveni pod i kutak za sjedenje.", en: "24 m², a 160 × 200 cm bed, a wooden floor and a sitting area." } },
+  { id: "studio", p: 111, cap: 2, n: 1, sp: ["studio"], cx: 14, late: 1, tag: { hr: "1. kat", en: "1st floor" }, name: { hr: "Deluxe studio", en: "Deluxe Studio" }, d: { hr: "39 m² za dvoje, s kuhinjom i garderobom.", en: "39 m² for two, with a kitchen and a walk-in wardrobe." } },
+  { id: "lower", p: 80, cap: 2, n: 1, sp: ["lower"], cx: 5, late: 1, tag: { hr: "1. kat", en: "1st floor" }, name: { hr: "Deluxe soba, prvi kat", en: "Deluxe Room, first floor" }, d: { hr: "23 m², krevet 160 × 200 cm, najmanje stuba do vrata.", en: "23 m², a 160 × 200 cm bed and the fewest stairs to climb." } },
+  { id: "family", p: 180, cap: 4, n: 1, sp: ["studio", "lower"], cx: 14, late: 1, tag: { hr: "1. kat", en: "1st floor" }, name: { hr: "Deluxe obiteljska soba", en: "Deluxe Family Room" }, d: { hr: "Dvije povezane sobe, 23 i 39 m², s dvije kupaonice i kuhinjom. Za četvero.", en: "Two connected rooms, 23 and 39 m², with two bathrooms and a kitchen. For four." } }
 ];
 const NEAR = [
   ["n1", { hr: "Ulice starog grada", en: "Old town streets" }, { hr: "Počinju pred vratima, bez automobila", en: "They start at the door, with no cars" }],
   ["n2", { hr: "Sveta Eufemija", en: "St Euphemia" }, { hr: "Bazilika na vrhu grada, oko 400 m", en: "The basilica at the top of the town, about 400 m" }],
   ["n3", { hr: "Luka", en: "The harbour" }, { hr: "Nekoliko minuta pješice", en: "A few minutes on foot" }]
 ];
-const HR = { seal: "Rezervirajte izravno po najboljoj cijeni", heroTitle: "Kuća iz 18. stoljeća usred Rovinja", heroText: "Šest soba na četiri kata, 50 metara od glavnog trga.",
+const HR = { seal: "Rezervirajte izravno po najboljoj cijeni", heroTitle: "Kuća iz 18. stoljeća usred Rovinja", heroText: "Sobe na četiri kata, 50 metara od glavnog trga.",
   introT: "Mirna ulica, a sve je blizu", introP: "Casa Vittoria stoji u kaldrmiranoj ulici starog grada. More je dvije minute od vrata, a trgovine, galerije i restorani su iza ugla.",
   roomsT: "Kuća, kat po kat", roomsP: "Svaka soba ima vlastitu kupaonicu, klima-uređaj, hladnjak i aparat za kavu. Do katova vode samo stube.",
   arrT: "Dolazak u grad bez automobila", steps: [["Rezervirajte parkirno mjesto", "Privatno parkiralište je besplatno, ali broj mjesta je ograničen."], ["Ostavite automobil", "Od parkirališta do kuće ima 7 minuta hoda. Mjesto je slobodno od prijave."], ["Prijavite se", "Od 15:00 do 21:00. Javite nam kada stižete."]],
   nearT: "U blizini", nearP: "Od kuće krećete pješice.", whereP: "Stari grad, zona bez automobila.",
-  facts: [["Prijava", "15:00 – 21:00"], ["Odjava", "do 11:00"], ["Otkazivanje", "besplatno do 5 dana prije dolaska"], ["Parkiranje", "besplatno uz rezervaciju, 7 min hoda"], ["Dizalo", "nema ga"], ["Kava, čaj i voda", "uključeni"], ["Pušenje", "nije dopušteno"], ["Doručak", "<span class='todo'>[potvrđuju vlasnici]</span>"]] };
-const EN = { seal: "Book direct for the best price", heroTitle: "An 18th-century house in the heart of Rovinj", heroText: "Six rooms over four floors, 50 metres from the main square.",
+  facts: [["Prijava", "15:00 – 21:00"], ["Odjava", "do 11:00"], ["Otkazivanje", "besplatno do 5 dana prije dolaska"], ["Parkiranje", "besplatno uz rezervaciju, 7 min hoda"], ["Dizalo", "nema ga"], ["Pušenje", "nije dopušteno"]] };
+const EN = { seal: "Book direct for the best price", heroTitle: "An 18th-century house in the heart of Rovinj", heroText: "Rooms over four floors, 50 metres from the main square.",
   introT: "A quiet street with everything close", introP: "Casa Vittoria stands on a cobbled street in the old town. The sea is two minutes from the door, and shops, galleries and restaurants are around the corner.",
   roomsT: "The house, floor by floor", roomsP: "Every room has its own bathroom, air conditioning, a fridge and a coffee machine. The floors are reached by stairs only.",
   arrT: "Arriving in a car-free town", steps: [["Reserve a parking space", "Private parking is free, but spaces are limited."], ["Leave the car", "The house is a 7-minute walk away. Your space is ready from check-in time."], ["Check in", "From 15:00 to 21:00. Let us know when you arrive."]],
   nearT: "Nearby", nearP: "You can start walking from the door.", whereP: "Old town, car-free zone.",
-  facts: [["Check-in", "15:00 – 21:00"], ["Check-out", "by 11:00"], ["Cancellation", "free up to 5 days before arrival"], ["Parking", "free if reserved, 7 min walk"], ["Lift", "none"], ["Coffee, tea and water", "included"], ["Smoking", "not allowed"], ["Breakfast", "<span class='todo'>[owners to confirm]</span>"]] };
+  facts: [["Check-in", "15:00 – 21:00"], ["Check-out", "by 11:00"], ["Cancellation", "free up to 5 days before arrival"], ["Parking", "free if reserved, 7 min walk"], ["Lift", "none"], ["Smoking", "not allowed"]] };
 function extra(L) { $("steps").innerHTML = L.steps.map(([a, b]) => `<li><strong>${a}</strong>${b}</li>`).join(""); }
-PHOTOS.hist = "W:7/78/Rovinj_Saint_Euphemia_tower.jpg"; Object.assign(HR, {"hT": "Susjeda koja pokazuje vjetar", "h1": "Naša je kuća iz 18. stoljeća. U istom je stoljeću iznad krovova dovršena i crkva svete Eufemije, građena od 1725. do 1736.", "h2": "Zvonik je još stariji i nalik je onome na Trgu svetog Marka u Veneciji. Na vrhu stoji bakreni kip svetice koji se okreće s vjetrom. Pogledajte ga ujutro, pa odlučite hoćete li na more ili u galerije.", "h3": "[Vlasnici dodaju dvije rečenice: tko je nekad živio u kući i od kada u njoj primaju goste]", "photoNote": "Fotografije su ilustrativne (Unsplash i Wikimedia Commons). Na pravoj stranici stoje fotografije vaše kuće, izvana i iznutra."}); Object.assign(EN, {"hT": "The neighbour who shows the wind", "h1": "Our house dates from the 18th century. In that same century the church of St Euphemia, built between 1725 and 1736, was finished above the rooftops.", "h2": "The bell tower is older still, and looks much like the one on St Mark's Square in Venice. At the top stands a copper statue of the saint that turns with the wind. Look up at her in the morning, then decide between the sea and the galleries.", "h3": "[Owners add two sentences: who used to live in the house and since when they have welcomed guests]", "photoNote": "Photos are illustrative (Unsplash and Wikimedia Commons). The live site shows photos of your house, outside and inside."});
+PHOTOS.hist = "W:7/78/Rovinj_Saint_Euphemia_tower.jpg"; Object.assign(HR, {"hT": "Susjeda koja pokazuje vjetar", "h1": "Naša je kuća iz 18. stoljeća. U istom je stoljeću iznad krovova dovršena i crkva svete Eufemije, građena od 1725. do 1736.", "h2": "Zvonik je još stariji i nalik je onome na Trgu svetog Marka u Veneciji. Na vrhu stoji bakreni kip svetice koji se okreće s vjetrom. Pogledajte ga ujutro, pa odlučite hoćete li na more ili u galerije.", "photoNote": "Fotografije su ilustrativne (Unsplash i Wikimedia Commons). Na pravoj stranici stoje fotografije vaše kuće, izvana i iznutra."}); Object.assign(EN, {"hT": "The neighbour who shows the wind", "h1": "Our house dates from the 18th century. In that same century the church of St Euphemia, built between 1725 and 1736, was finished above the rooftops.", "h2": "The bell tower is older still, and looks much like the one on St Mark's Square in Venice. At the top stands a copper statue of the saint that turns with the wind. Look up at her in the morning, then decide between the sea and the galleries.", "photoNote": "Photos are illustrative (Unsplash and Wikimedia Commons). The live site shows photos of your house, outside and inside."});
 
 
 const DEFAULT_LANG = "hr", AUTHOR = "Mauro Nicolau Rossi, Rossi Tech";
@@ -289,11 +294,11 @@ const eur = (n, l) => n.toLocaleString(l);
 const T = { hr: {
     concept: `Dizajnerski koncept za ${NAME}. Autor koncepta: ${AUTHOR}. Ovo nije službena web stranica objekta.`,
     photoNote: "Fotografije su ilustrativne (Unsplash). Na pravoj stranici stoje fotografije vaše kuće, izvana i iznutra.",
-    navRooms: "Sobe", navNear: "U blizini", navInfo: "Informacije", bookBtn: "Rezerviraj", seal: "Najbolja cijena izravno kod nas", sealTodo: "[potvrđuju vlasnici]",
+    navRooms: "Sobe", navNear: "U blizini", navInfo: "Informacije", bookBtn: "Rezerviraj", seal: "Najbolja cijena izravno kod nas", sealTodo: "",
     inL: "Dolazak", outL: "Odlazak", guestsL: "Gosti", checkBtn: "Provjeri dostupnost", gWord: n => pl(n, "gost", "gosta", "gostiju"), gSub: "sobe birate zatim",
-    prev: "Prethodna soba", next: "Sljedeća soba", price: "[cijena po noći]", choose: "Provjeri dostupnost", roomsT: "Sobe",
+    prev: "Prethodna soba", next: "Sljedeća soba", price: "", choose: "Provjeri dostupnost", roomsT: "Sobe",
     from: p => `od ${p} € po noći`, total: s => `, ukupno od ${eur(s, "hr-HR")} €`,
-    quote: "[Rečenica vlasnika o kući i gostima]", quoteBy: "[Ime vlasnika]",
+    quote: "", quoteBy: "",
     infoT: "Dobro je znati", whereT: "Kako do nas", waBtn: "Pišite na WhatsApp", callBtn: "Nazovite nas", mapsBtn: "Karta i recenzije na Googleu", gNote: "Karta se otvara na Googleu, koji pritom može postaviti kolačiće.",
     resHead: (a, b, n) => `${a} – ${b}, ${n} ${pl(n, "noć", "noći", "noći")}`, resNote: "Primjer: dostupnost je ovdje izmišljena. Na pravoj stranici sobe i cijene dolaze izravno iz sustava za rezervacije.",
     upTo: n => `do ${n} ${pl(n, "osobe", "osobe", "osoba")}`, free: n => `slobodno: ${n}`, rooms: n => `${n} ${pl(n, "soba", "sobe", "soba")}`, roomI: i => `Soba ${i}:`, ppl: n => `${n} ${pl(n, "osoba", "osobe", "osoba")}`, less: "Jedna soba manje", more: "Jedna soba više",
@@ -302,11 +307,11 @@ const T = { hr: {
   }, en: {
     concept: `Design concept for ${NAME}, prepared by ${AUTHOR}. This is not the official website.`,
     photoNote: "Photos are illustrative (Unsplash). The live site shows photos of your house, outside and inside.",
-    navRooms: "Rooms", navNear: "Nearby", navInfo: "Information", bookBtn: "Book", seal: "Best price when you book with us", sealTodo: "[owners to confirm]",
+    navRooms: "Rooms", navNear: "Nearby", navInfo: "Information", bookBtn: "Book", seal: "Best price when you book with us", sealTodo: "",
     inL: "Check-in", outL: "Check-out", guestsL: "Guests", checkBtn: "Check availability", gWord: n => n === 1 ? "guest" : "guests", gSub: "rooms come next",
-    prev: "Previous room", next: "Next room", price: "[price per night]", choose: "Check availability", roomsT: "Rooms",
+    prev: "Previous room", next: "Next room", price: "", choose: "Check availability", roomsT: "Rooms",
     from: p => `from €${p} per night`, total: s => `, total from €${eur(s, "en-GB")}`,
-    quote: "[A sentence from the owner about the house and its guests]", quoteBy: "[Owner's name]",
+    quote: "", quoteBy: "",
     infoT: "Good to know", whereT: "Find us", waBtn: "Message on WhatsApp", callBtn: "Call us", mapsBtn: "Map and reviews on Google", gNote: "The map opens on Google, which may set cookies.",
     resHead: (a, b, n) => `${a} – ${b}, ${n} ${n === 1 ? "night" : "nights"}`, resNote: "Example: the availability here is made up. On the live site, rooms and prices come straight from the booking system.",
     upTo: n => `up to ${n} ${n === 1 ? "guest" : "guests"}`, free: n => `${n} available`, rooms: n => `${n} ${n === 1 ? "room" : "rooms"}`, roomI: i => `Room ${i}:`, ppl: n => `${n} ${n === 1 ? "guest" : "guests"}`, less: "One room fewer", more: "One room more",
@@ -325,6 +330,28 @@ const SHIFT = typeof ROOM_SHIFT === "number" ? ROOM_SHIFT : 0;
 ROOMS.forEach((r, i) => { PHOTOS[r.id + "_b"] = PHOTOS[r.id + "_b"] || "photo-" + BATH[(i + SHIFT) % BATH.length]; PHOTOS[r.id + "_d"] = PHOTOS[r.id + "_d"] || "photo-" + DETAIL[(i + SHIFT) % DETAIL.length]; });
 const figure = r => `<figure class="fade"><img data-photo="${r.id}" data-w="1400" alt="" loading="lazy" class="on"><img data-photo="${r.id}_b" data-w="1000" alt="" loading="lazy"><img data-photo="${r.id}_d" data-w="1000" alt="" loading="lazy"><span class="ticks" aria-hidden="true"><i class="on"></i><i></i><i></i></span><figcaption>${r.tag[lang]}</figcaption></figure>`;
 let lang = DEFAULT_LANG, picks = {};
+const REACH = {"wa": "385917987635", "mail": "casavittoria.rv@gmail.com", "tel": "+385 91 798 7635"}; const SERVICES = [{"hr": ["Kava, čaj i boca vode", ""], "en": ["Coffee, tea and a bottle of water", ""]}, {"hr": ["Wi-Fi i satelitska TV", ""], "en": ["Wi-Fi and satellite TV", ""]}, {"hr": ["Klima-uređaj", ""], "en": ["Air conditioning", ""]}, {"hr": ["Toaletni pribor", ""], "en": ["Toiletries", ""]}];
+for (const l of ["hr", "en"]) Object.assign(T[l], ({"hr": {"svT": "Uključeno u boravak"}, "en": {"svT": "Included in your stay"}})[l]);
+// ---- Model 4 (January 2027), shared by houses and boats ----
+// Nothing unconfirmed is ever shown: a text with [brackets] disappears, together with a title or box it leaves alone.
+const todoIn = s => /\[[^\]]*\]/.test(String(s)), noTodo = s => todoIn(s) ? (String(s).match(/[^.!?]+[.!?]*\s*/g) || []).filter(x => !todoIn(x)).join("").trim() : s;
+const CLEAN = { hr: new Set(), en: new Set() };
+for (const l of ["hr", "en"]) for (const [k, v] of Object.entries(T[l])) {
+  if (typeof v === "string" && (!v || todoIn(v))) { T[l][k] = noTodo(v); if (!T[l][k]) CLEAN[l].add(k); }
+  if (Array.isArray(v) && ["facts", "know"].includes(k)) T[l][k] = v.filter(x => ![].concat(x).some(todoIn));
+}
+function tidy() {
+  document.querySelectorAll("[data-gone]").forEach(e => { e.hidden = false; e.removeAttribute("data-gone"); });
+  const gone = e => { e.hidden = true; e.dataset.gone = ""; };
+  document.querySelectorAll("[data-i18n]").forEach(e => { if (!CLEAN[lang].has(e.dataset.i18n)) return; gone(e);
+    for (let p = e.parentElement; p && p.tagName !== "MAIN" && p.tagName !== "BODY"; p = p.parentElement) { if ([...p.querySelectorAll("img,svg,input,select,ul,dl,button,[id]")].length || [...p.childNodes].some(c => c.nodeType === 3 ? c.textContent.trim() : !c.hidden)) break; gone(p); } });
+}
+// The first date offered: a day in June that is still ahead
+const juneDay = () => { const d = new Date(), y = d.getFullYear(), m = d.getMonth(), p = n => String(n).padStart(2, "0"); return m < 5 ? `${y}-06-01` : m === 5 && d.getDate() < 28 ? `${y}-06-${p(d.getDate() + 1)}` : `${y + 1}-06-01`; };
+// Ways to write to the company, from its own site
+const reach = quiet => { const b = []; if (REACH.wa) b.push(`<a class="btn${quiet ? " line" : ""}" href="https://wa.me/${REACH.wa}" target="_blank" rel="noopener">WhatsApp</a>`); if (REACH.mail) b.push(`<a class="btn line" href="mailto:${REACH.mail}">${REACH.mail.replace("@", "<wbr>@")}</a>`); if (REACH.tel) b.push(`<a class="btn line" href="tel:+${REACH.tel.replace(/\D/g, "")}">${REACH.tel}</a>`); return `<div class="btns">${b.join("")}</div>`; };
+const help = (title, text, acts = "") => { const h = $("help"); h.hidden = !title; h.innerHTML = title ? `<h4>${title}</h4><p>${text}</p>${acts ? `<div class="btns">${acts}</div>` : ""}<p class="or">${T[lang].orAsk}</p>${reach(!!acts)}` : ""; };
+function services() { const s = $("services"); if (!s) return; s.hidden = !SERVICES.length; $("svL").innerHTML = SERVICES.map(x => `<li><b>${x[lang][0]}</b>${x[lang][1] ? `<span>${x[lang][1]}</span>` : ""}</li>`).join(""); }
 const iso = d => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
 const day = (s, n = 0) => { const d = new Date(s + "T12:00:00"); d.setDate(d.getDate() + n); return d; };
 const nice = s => day(s).toLocaleDateString(T[lang].loc, { day: "numeric", month: "long" });
@@ -336,28 +363,72 @@ function showBar() {
     $(k + "D").textContent = d.getDate();
     $(k + "M").innerHTML = `${cap(d.toLocaleDateString(L.loc, { month: "long" }))} ${d.getFullYear()}<small>${cap(d.toLocaleDateString(L.loc, { weekday: "long" }))}</small>`;
   });
-  const g = +$("guests").value;
-  $("gN").textContent = g; $("gT").innerHTML = `${L.gWord(g)}<small>${L.gSub}</small>`;
+  const g = group();
+  $("gN").textContent = g === Infinity ? `${MAX_GUESTS + 1}+` : g; $("gT").innerHTML = `${L.gWord(g === Infinity ? MAX_GUESTS + 1 : g)}<small>${L.gSub}</small>`;
 }
+// ---- Booking ----
+// Room: cap = confirmed guests, n = confirmed number of such rooms, sp = the physical spaces it takes, cx = days for free cancellation.
+// Two rooms that name the same space are never sold together, and their guests are never counted twice.
+Object.assign(T.hr, { bigOpt: n => `${n}+ gostiju`, bigT: "Veća grupa? Javite nam se", bigP: n => `U kući ima mjesta za najviše ${n} ${pl(n, "gosta", "gosta", "gostiju")}.`, orAsk: "Ili nam pišite:",
+  noT: "Nema dovoljno mjesta za te datume", noP: (c, g) => c ? `Slobodno je mjesta za ${c}, a vas je ${g}. Neke su sobe već rezervirane.` : "Sve su sobe već rezervirane.", near: "Slobodno za vašu grupu:", shares: a => `Ne može uz odabrano: ${a}. To je isti prostor.`, taken: "Zauzeto u tim datumima", part: "Dio ovog smještaja već je rezerviran", askN: "Dostupnost potvrdite s nama",
+  add: n => `${n === 1 ? "Još jedan gost nema sobu" : `Još ${n} ${pl(n, "gost nema", "gosta nemaju", "gostiju nema")} sobu`}. Dodajte sobu ili promijenite broj osoba u sobi.`, less2: "U sobama je više osoba nego gostiju. Uklonite sobu ili smanjite broj osoba.",
+  cx: n => `Besplatno otkazivanje do ${n} ${pl(n, "dan", "dana", "dana")} prije dolaska`, cxDate: d => `besplatno do ${d}`, cxLate: "za ovaj dolazak više nije besplatno", cxT: "Otkazivanje", cxAfter: "Nakon tog roka naplaćuje se cijeli iznos.", cxFact: a => `besplatno do ${a.join(" ili ")} dana prije dolaska${a.length > 1 ? ", ovisno o sobi" : ""}` });
+Object.assign(T.en, { bigOpt: n => `${n}+ guests`, bigT: "Larger group? Write to us", bigP: n => `The house sleeps ${n} guests at most.`, orAsk: "Or write to us:",
+  noT: "Not enough room on those dates", noP: (c, g) => c ? `There is room for ${c}, and there are ${g} of you. Some rooms are already booked.` : "Every room is already booked.", near: "Free for your group:", shares: a => `Can’t be combined with your ${a}. It is the same space.`, taken: "Booked on those dates", part: "Part of this room is already booked", askN: "Please confirm availability with us",
+  add: n => `${n === 1 ? "One guest still has no room" : `${n} guests still have no room`}. Add a room or change how many people are in one.`, less2: "The rooms hold more people than your group. Remove a room or lower the number.",
+  cx: n => `Free cancellation up to ${n} ${n === 1 ? "day" : "days"} before arrival`, cxDate: d => `free until ${d}`, cxLate: "no longer free for this arrival date", cxT: "Cancellation", cxAfter: "After that, the full amount is charged.", cxFact: a => `free up to ${a.join(" or ")} days before arrival${a.length > 1 ? ", depending on the room" : ""}` });
+for (const r of ROOMS) for (const l of ["hr", "en"]) for (const k of ["tag", "d"]) if (r[k]) r[k][l] = noTodo(r[k][l]);
+const UNITS = ROOMS.flatMap(r => [...Array(r.n || 0)].map((_, k) => ({ r, sp: r.sp || [r.id + k] }))), SPACES = [...new Set(UNITS.flatMap(u => u.sp))];
+const clash = (a, b) => a.sp.some(s => b.sp.includes(s));
+const most = us => { if (!us.length) return 0; const [u, ...rest] = us, apart = rest.filter(v => !clash(u, v)); return apart.length === rest.length ? u.r.cap + most(rest) : Math.max(most(rest), u.r.cap + most(apart)); };
+const MAX_GUESTS = most(UNITS);
+// Example calendar: each space is taken one night in 29. The live site asks the booking system instead.
+const sold = (s, d) => (Math.round(d / 864e5) + SPACES.indexOf(s) * 3) % 29 === 0;
+const nightsOf = (a, b) => Math.round((day(b) - day(a)) / 864e5);
+const openOn = (a, b) => UNITS.filter(u => u.sp.every(s => [...Array(nightsOf(a, b))].every((_, i) => !sold(s, day(a, i)))));
 const placed = () => Object.values(picks).flat().reduce((s, n) => s + n, 0);
-const priceTag = r => r.p ? T[lang].from(r.p) : `<span class="todo">${T[lang].price}</span>`;
-const total = () => { if (!ROOMS[0].p || !placed()) return ""; const n = Math.round((day($("depart").value) - day($("arrive").value)) / 864e5); return T[lang].total(n * ROOMS.reduce((s, r) => s + r.p * (picks[r.id] || []).length, 0)); };
-function status() { const g = +$("guests").value, p = placed(); $("status").textContent = T[lang].placed(p, g) + total(); $("cont").disabled = p !== g; $("final").hidden = true; }
+const group = () => $("guests").value === "more" ? Infinity : +$("guests").value;
+const takenUnits = () => { const op = openOn($("arrive").value, $("depart").value); return ROOMS.flatMap(r => op.filter(u => u.r === r).slice(0, (picks[r.id] || []).length)); };
+const priceTag = r => r.p ? T[lang].from(r.p) : "";
+const total = () => { const on = ROOMS.filter(r => (picks[r.id] || []).length); if (!on.length || on.some(r => !r.p)) return ""; return T[lang].total(nightsOf($("arrive").value, $("depart").value) * on.reduce((s, r) => s + r.p * picks[r.id].length, 0)); };
+function cancelLines() {
+  const L = T[lang], a = $("arrive").value, on = ROOMS.filter(r => r.cx && (picks[r.id] || []).length); if (!on.length) return "";
+  const until = r => { const d = day(a, -r.cx); return d < day(iso(new Date())) ? L.cxLate : L.cxDate(d.toLocaleDateString(L.loc, { day: "numeric", month: "long", year: "numeric" })); };
+  return `<b>${L.cxT}</b><ul>${on.map(r => `<li>${r.name[lang]}: ${until(r).replace(/\.$/, "")}.</li>`).join("")}</ul>${on.every(r => r.late) ? `<p>${L.cxAfter}</p>` : ""}`;
+}
+function status() {
+  const L = T[lang], g = group(), p = placed(); $("status").innerHTML = L.placed(p, g) + total() + (p < g ? `<small>${L.add(g - p)}</small>` : p > g ? `<small>${L.less2}</small>` : "");
+  $("cont").disabled = p !== g; $("final").hidden = true; const c = cancelLines(); $("cancel").hidden = !c; $("cancel").innerHTML = c;
+}
 function results() {
-  const L = T[lang], a = $("arrive").value, b = $("depart").value;
-  $("resHead").textContent = L.resHead(nice(a), nice(b), Math.round((day(b) - day(a)) / 864e5));
-  $("rows").innerHTML = ROOMS.map(r => { const c = picks[r.id] || []; return `<li data-room="${r.id}"><img src="${url(r.id, 300)}" alt=""><div><strong>${r.name[lang]}</strong><span class="meta">${L.upTo(r.cap)}, ${L.free(r.free)}<br>${priceTag(r)}</span></div>
-    <div class="step"><button type="button" data-d="-1" aria-label="${L.less}: ${r.name[lang]}"${c.length ? "" : " disabled"}>−</button><output>${L.rooms(c.length)}</output><button type="button" data-d="1" aria-label="${L.more}: ${r.name[lang]}"${c.length < r.free ? "" : " disabled"}>+</button></div>
+  const L = T[lang], a = $("arrive").value, b = $("depart").value, g = group(), show = on => ["rows", "sum"].forEach(i => { $(i).hidden = !on; });
+  $("resHead").textContent = L.resHead(nice(a), nice(b), nightsOf(a, b)); $("final").hidden = true; $("cancel").hidden = true; help();
+  if (g === Infinity) { picks = {}; show(false); help(L.bigT, L.bigP(MAX_GUESTS)); $("help").querySelector(".or").hidden = true; return; }
+  const op = openOn(a, b), can = most(op);
+  if (can < g) { // explain, offer the nearest dates with room for everyone, or a message
+    picks = {}; show(false); const n = nightsOf(a, b), free = [];
+    for (let k = 1; k < 120 && free.length < 2; k++) for (const s of [k, -k]) { const x = iso(day(a, s)), y = iso(day(x, n)); if (x >= $("arrive").min && free.length < 2 && most(openOn(x, y)) >= g) free.push([x, y]); }
+    help(L.noT, L.noP(can, g) + (free.length ? " " + L.near : ""), free.map(([x, y]) => `<button type="button" class="btn" data-a="${x}" data-b="${y}">${nice(x)} – ${nice(y)}</button>`).join("")); return;
+  }
+  for (const r of ROOMS) if ((picks[r.id] || []).length > op.filter(u => u.r === r).length) picks = {};
+  show(true); const mine = takenUnits();
+  $("rows").innerHTML = ROOMS.map(r => {
+    const c = picks[r.id] || [], all = op.filter(u => u.r === r), left = all.filter(u => !mine.includes(u) && !mine.some(m => clash(m, u))).length, rival = [...new Set(mine.filter(m => m.r !== r && UNITS.some(u => u.r === r && clash(u, m))).map(m => m.r.name[lang]))];
+    const why = c.length || left ? "" : !r.n ? L.askN : !all.length ? (r.sp && r.sp.length > 1 ? L.part : L.taken) : rival.length ? L.shares(rival.join(", ")) : "";
+    const facts = [`${L.upTo(r.cap)}${left ? ", " + L.free(left) : ""}`, priceTag(r), r.cx ? L.cx(r.cx) : "", why && `<em>${why}</em>`].filter(Boolean).join("<br>");
+    return `<li data-room="${r.id}"${why ? ' class="off"' : ""}><img src="${url(r.id, 300)}" alt=""><div><strong>${r.name[lang]}</strong><span class="meta">${facts}</span></div>
+    <div class="step"><button type="button" data-d="-1" aria-label="${L.less}: ${r.name[lang]}"${c.length ? "" : " disabled"}>−</button><output>${L.rooms(c.length)}</output><button type="button" data-d="1" aria-label="${L.more}: ${r.name[lang]}"${left ? "" : " disabled"}>+</button></div>
     <div class="occ">${c.map((g, i) => `<label>${L.roomI(i + 1)} <select data-i="${i}">${[...Array(r.cap)].map((_, n) => `<option value="${n + 1}"${n + 1 === g ? " selected" : ""}>${L.ppl(n + 1)}</option>`).join("")}</select></label>`).join("")}</div></li>`; }).join("");
   status();
 }
+$("help").addEventListener("click", e => { const b = e.target.closest("[data-a]"); if (!b) return; $("arrive").value = b.dataset.a; $("depart").min = iso(day(b.dataset.a, 1)); $("depart").value = b.dataset.b; refresh(); $("results").scrollIntoView({ block: "start" }); });
 $("rows").addEventListener("click", e => {
   const b = e.target.closest(".step button"); if (!b) return;
   const id = b.closest("li").dataset.room, r = ROOMS.find(x => x.id === id), arr = picks[id] || (picks[id] = []);
-  if (b.dataset.d === "1") arr.push(Math.max(1, Math.min(r.cap, $("guests").value - placed()))); else arr.pop();
+  if (b.dataset.d === "1") arr.push(Math.max(1, Math.min(r.cap, group() - placed()))); else arr.pop();
   results();
   const li = document.querySelector(`[data-room="${id}"]`), again = li.querySelector(`[data-d="${b.dataset.d}"]`);
-  (again.disabled ? li.querySelector(".step button:not(:disabled)") : again).focus();
+  (again.disabled ? li.querySelector(".step button:not(:disabled)") || $("cont") : again).focus();
 });
 $("rows").addEventListener("change", e => { const s = e.target; picks[s.closest("li").dataset.room][s.dataset.i] = +s.value; status(); });
 $("cont").addEventListener("click", () => { $("final").hidden = false; });
@@ -372,12 +443,14 @@ function render() {
   const L = T[lang];
   document.querySelectorAll("[data-i18n]").forEach(el => { el.textContent = L[el.dataset.i18n]; });
   document.querySelectorAll("[data-i18n-label]").forEach(el => el.setAttribute("aria-label", L[el.dataset.i18nLabel]));
-  $("track").innerHTML = ROOMS.filter(r => PHOTOS[r.id] && !r.listOnly).map(r => `<article class="room">${figure(r)}<h3>${r.name[lang]}</h3><p>${r.d[lang]}<br>${priceTag(r)}</p><a class="btn line" href="#book">${L.choose}</a></article>`).join("");
+  $("track").innerHTML = ROOMS.filter(r => PHOTOS[r.id] && !r.listOnly).map(r => `<article class="room">${figure(r)}<h3>${r.name[lang]}</h3><p>${[r.d[lang], priceTag(r), r.cx && L.cx(r.cx)].filter(Boolean).join("<br>")}</p><a class="btn line" href="#book">${L.choose}</a></article>`).join("");
   if (typeof extra === "function") extra(L);
   $("cards").innerHTML = NEAR.map(([k, n, d]) => `<figure><img data-photo="${k}" data-w="800" alt="" loading="lazy"><figcaption><strong>${n[lang]}</strong>${d[lang]}</figcaption></figure>`).join("");
-  $("facts").innerHTML = L.facts.map(([a, b]) => `<div><dt>${a}</dt><dd>${b}</dd></div>`).join("");
-  const g = +$("guests").value || 2;
-  $("guests").innerHTML = [...Array(MAX_GUESTS)].map((_, i) => `<option value="${i + 1}"${i + 1 === g ? " selected" : ""}>${i + 1} ${L.gWord(i + 1)}</option>`).join("");
+  const cxs = [...new Set(ROOMS.map(r => r.cx).filter(Boolean))].sort((a, b) => a - b);
+  $("facts").innerHTML = L.facts.filter(f => !/^(Otkazivanje|Cancellation)$/.test(f[0])).concat(cxs.length ? [[L.cxT, L.cxFact(cxs)]] : []).map(([a, b]) => `<div><dt>${a}</dt><dd>${b}</dd></div>`).join("");
+  const g = $("guests").value || "2";
+  $("guests").innerHTML = [...Array(MAX_GUESTS)].map((_, i) => `<option value="${i + 1}">${i + 1} ${L.gWord(i + 1)}</option>`).join("") + `<option value="more">${L.bigOpt(MAX_GUESTS + 1)}</option>`; $("guests").value = g;
+  services(); tidy();
   document.querySelectorAll("img[data-photo]:not([src])").forEach(el => { if (!el.classList.contains("slide") || el.classList.contains("on")) setPhoto(el); });
   if (CAROUSEL) goRoom(room, false); refresh(); pauseIcon();
 }
@@ -420,7 +493,7 @@ setInterval(() => { if (!playing || document.hidden) return; const seen = [...do
 new IntersectionObserver(([e]) => $("stick").classList.toggle("on", !e.isIntersecting), { rootMargin: "-1px" }).observe($("top"));
 
 $("maps").href = MAPS_URL;
-const t0 = iso(new Date()); $("arrive").min = t0; $("arrive").value = iso(day(t0, 1)); $("depart").min = iso(day(t0, 2)); $("depart").value = iso(day(t0, 3));
+const t0 = iso(new Date()); $("arrive").min = t0; $("arrive").value = juneDay(); $("depart").min = iso(day($("arrive").value, 1)); $("depart").value = iso(day($("arrive").value, 2));
 let saved = DEFAULT_LANG; try { saved = localStorage.getItem(SLUG+"-lang") || DEFAULT_LANG; } catch (e) {}
 applyLang(T[saved] ? saved : DEFAULT_LANG);
 
