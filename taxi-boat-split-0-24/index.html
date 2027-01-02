@@ -234,7 +234,7 @@ const sky = h => { let i = 0; while (SKY[i + 1][0] < h) i++; const [a, p] = SKY[
 function tick() {
   const L = T[lang], r = R[isl], a = hour + r[2] / 60, c = sky(hour), lum = (c[0] * .3 + c[1] * .59 + c[2] * .11); $("sat").style.background = `rgb(${c})`; $("skyH").style.color = lum > 128 ? "#131313" : "#fff";
   $("hand").setAttribute("transform", `rotate(${hour * 15} 300 300)`); $("run").setAttribute("d", arc(hour, a, 168)); $("fer").setAttribute("d", r[1] ? arc(hour, hour + 7, 132) : "");
-  $("cT").textContent = hm(hour); $("cS").textContent = L.at; $("hour").value = hour; const z = x => x >= 24 ? ` <small style="font:500 1rem var(--body)">${L.next}</small>` : "";
+  $("cT").textContent = hm(hour); $("cS").textContent = L.at; $("hour").value = hour; const z = x => x >= 24 ? ` <small style="font:500 1rem var(--body)">${L.nxd}</small>` : "";
   $("res2").innerHTML = `<div><dt><i style="background:#FFC90E"></i>${L.arr(r[3])}</dt><dd>${hm(a)}${z(a)}</dd></div>` + (r[1] ? `<div class="fer"><dt><i style="background:#C9C7BC"></i>${L.fer}</dt><dd>${hm(hour + 7)}${z(hour + 7)}</dd></div>` : "");
   document.querySelectorAll("#isl button").forEach((b, i) => b.setAttribute("aria-pressed", String(i === isl))); $("goR").dataset.tour = r[0];
 }
